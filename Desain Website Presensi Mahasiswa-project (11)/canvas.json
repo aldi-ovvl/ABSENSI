@@ -1,0 +1,37 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Dashboard Admin",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Dosen.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Dashboard Dosen",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Mahasiswa.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 800,
+      "title": "Dashboard Mahasiswa",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

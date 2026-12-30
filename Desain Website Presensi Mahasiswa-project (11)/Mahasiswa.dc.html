@@ -1,0 +1,424 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Dashboard Mahasiswa</title><script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script></head><body><x-dc><helmet><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet"><style>body{margin:0}h1,h2,p{margin:0}*{box-sizing:border-box}button,input,select{font:inherit}
+.cq{container-type:inline-size;width:100%}
+.app{position:relative;display:flex;min-height:var(--vh,100vh);overflow:hidden;background:linear-gradient(135deg,#fff,#FBEFF2 55%,#FBEFF2);color:#4A0B1F;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px}
+.side{width:264px;flex:none;margin:12px 0 12px 12px;padding:24px 16px;display:flex;flex-direction:column;gap:6px;color:#fff;border-radius:22px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(160deg,rgba(138,21,56,.96),rgba(166,30,77,.92) 60%,rgba(184,52,95,.88));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(138,21,56,.25)}
+.brand{font-size:22px;font-weight:800}.role{margin-bottom:18px!important}
+.nl{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:12px;color:#fff;text-decoration:none}
+.nl.on{background:rgba(255,255,255,.24);font-weight:600}.nl.out{margin-top:auto}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+.top,.ov{display:none}
+.main{flex:1;min-width:0;width:100%;max-width:1400px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px;overflow-wrap:anywhere}
+h1{font-size:28px;line-height:1.3}h2{font-size:18px}.sub{color:#5F4B51}
+.card{min-width:0;background:rgba(255,255,255,.82);border:1px solid #F0CDD7;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 20px rgba(138,21,56,.07)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}.stat{gap:4px}.num{font-size:30px;font-weight:800}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.code{font-size:52px;font-weight:800;letter-spacing:8px;color:#8A1538}.time{font-size:44px;font-weight:800}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.grow{flex:1 1 240px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:600}
+.in{width:100%;min-width:0;height:48px;border:1px solid #F0CDD7;border-radius:12px;padding:0 14px;background:#fff;color:#4A0B1F;font-size:16px}
+.sel{min-width:130px}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;border:1px solid #F0CDD7;background:#fff;color:#4A0B1F;cursor:pointer}
+.pri{border:0;background:linear-gradient(100deg,#8A1538,#A61E4D);color:#fff}
+.tw{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tb{width:100%;min-width:540px;border-collapse:collapse;overflow-wrap:normal}
+.tb th,.tb td{padding:13px 10px;border-bottom:1px solid #F0CDD7;text-align:left;white-space:nowrap}.tb th{color:#5F4B51;font-size:13px}
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+.hero{padding:72px;display:flex;flex-direction:column;justify-content:center;gap:20px;color:#fff;background:linear-gradient(145deg,#8A1538,#A61E4D 55%,#B8345F)}
+.big{font-size:48px;font-weight:800;line-height:1.2}.lead{font-size:19px;line-height:1.7}
+.center{display:flex;align-items:center;justify-content:center;padding:24px}.form{width:100%;max-width:400px;gap:18px}
+@container (max-width:1199px){.side{width:220px}.main{padding:26px}}
+@container (max-width:991px){
+.side{position:absolute;top:0;bottom:0;left:0;z-index:30;width:280px;max-width:85%;margin:0;border-radius:0 22px 22px 0;overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .22s,visibility .22s;padding-top:max(24px,env(safe-area-inset-top))}
+.side.open{transform:none;visibility:visible}
+.ov.open{display:block;position:absolute;inset:0;z-index:20;border:0;background:rgba(74,11,31,.45)}
+.top{display:flex;align-items:center;gap:12px;margin:10px 10px 0;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid #F0CDD7;box-shadow:0 6px 18px rgba(138,21,56,.1);font-weight:800}
+.menu{width:46px;padding:0;display:flex;align-items:center;justify-content:center}}
+@container (max-width:767px){
+.main{padding:18px 14px max(24px,env(safe-area-inset-bottom));gap:16px}h1{font-size:23px}.card{padding:16px}
+.duo,.login{grid-template-columns:minmax(0,1fr)}.login{align-content:start}
+.hero{padding:40px 22px;gap:10px}.big{font-size:30px}.lead{font-size:15px}
+.bar>.btn,.acts>.btn{flex:1 1 140px}.bar .grow{flex-basis:100%}
+.code{font-size:38px;letter-spacing:5px}.time{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.side{transition:none!important}}
+.ovm{position:fixed;inset:0;z-index:50;background:rgba(74,11,31,.5);display:flex;align-items:flex-start;justify-content:center;padding:16px}
+.modal{width:100%;max-width:520px;max-height:calc(var(--vh,100vh) - 32px);overflow:auto;background:#fff}
+textarea.in{height:180px;padding:12px;font-size:13px}
+.msg{padding:12px 16px;border-radius:12px;background:#FBEFF2;border:1px solid #F0CDD7;font-weight:600}
+.td .btn{margin-right:6px}a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+button.nl{border:0;background:none;text-align:left;cursor:pointer;width:100%}button.nl.on{background:rgba(255,255,255,.24)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 12px 0;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid #F0CDD7;box-shadow:0 6px 18px rgba(138,21,56,.1);font-weight:800}
+.menu{width:46px;padding:0}.roles{display:flex;gap:6px;margin-left:auto}.roles .btn{padding:0 14px}
+@container (min-width:992px){.side.open{display:none}}
+@container (max-width:991px){.top{margin:10px 10px 0}}
+@container (max-width:767px){.roles{width:100%}.roles .btn{flex:1;padding:0 6px}}
+.banner{background:linear-gradient(120deg,#B8345F,#8A1538);color:#fff;border-radius:22px;padding:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 14px 34px rgba(138,21,56,.25)}
+.banner .btn{border:0;color:#4A0B1F}.kpi{font-size:32px;font-weight:800;letter-spacing:2px}
+.track{height:10px;border-radius:9px;background:#FBEFF2;overflow:hidden}.track div{height:100%;background:linear-gradient(120deg,#B8345F,#8A1538)}
+.line{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}.app{overflow:clip}
+.tabs,.more,.top .outm{display:none}
+.pv{position:fixed;top:20px;right:24px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #F0CDD7;background:#fff;color:#8A1538;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.phone{position:relative;transform:translateZ(0);width:390px;max-width:100%;height:min(844px,calc(100vh - 84px));margin:72px auto 12px;overflow:hidden;border:8px solid #4A0B1F;border-radius:40px;box-sizing:content-box;--vh:min(844px,calc(100vh - 84px))}
+.phone .scroll{height:100%;overflow:auto}
+@media (max-width:767px){.pv{display:none}}
+@container (max-width:767px){
+.side,.ov,.top .menu{display:none}
+.top .outm{display:block;margin-left:auto}
+.tabs{display:flex;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;margin:auto 12px calc(12px + env(safe-area-inset-bottom));padding:6px;gap:2px;border-radius:28px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(138,21,56,.25)}
+.tab{flex:1;min-width:0;min-height:54px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:22px;background:none;color:#5F4B51;font-size:11px;font-weight:600;cursor:pointer}
+.tab.on{background:linear-gradient(120deg,#8A1538,#A61E4D);color:#fff}
+.more{display:flex;flex-direction:column;gap:4px;position:fixed;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:25;width:220px;padding:8px;border-radius:22px;background:rgba(255,255,255,.95);border:1px solid #F0CDD7;box-shadow:0 12px 32px rgba(138,21,56,.28)}
+.main{padding-bottom:20px}}
+.on-s{}.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#FBEFF2;color:#5F4B51;align-self:flex-start}
+.badge.live{background:#DCF7E6;color:#11663A}
+.banner.off{background:#fff;color:#4A0B1F;border:2px dashed #F0CDD7;box-shadow:none}.banner.off .btn{background:#FBEFF2}
+.state{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:18px;border:2px dashed #F0CDD7;background:#fff}
+.state.live{border:2px solid #7FD3A1;background:#F3FCF6}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.flow{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.flow span{color:#5F4B51;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:5px 10px;border-radius:999px;background:#FBEFF2;color:#4A0B1F;font-size:12px;font-weight:600}
+@container (max-width:767px){
+.tab{font-size:10.5px;line-height:1.15;text-align:center}
+.tw{overflow:visible}.tb{display:block;min-width:0}.tb thead{display:none}.tb tbody{display:flex;flex-direction:column;gap:10px}
+.tb tr{display:block;padding:6px 14px;border:1px solid #F0CDD7;border-radius:14px;background:#fff}
+.tb td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;white-space:normal;text-align:right}
+.tb tr td:last-child{border-bottom:0}
+.tb td::before{content:attr(data-label);flex:none;text-align:left;font-size:12px;font-weight:700;color:#5F4B51}
+.tb td .sel{width:auto;max-width:190px}.td{display:flex;gap:6px}.td .btn{margin:0}}
+.id{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.ava{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#8A1538,#B8345F)}
+.cta{min-height:60px;font-size:17px;border-radius:20px;box-shadow:0 12px 26px rgba(138,21,56,.32)}
+.ring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;align-self:center}.ring span{width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.kodebox{width:100%;max-width:460px;align-self:center;text-align:center;align-items:stretch}.kin{width:100%;min-width:0;height:76px;border:2px solid #F0CDD7;border-radius:18px;background:#fff;color:#8A1538;text-align:center;text-transform:uppercase;font-size:30px;font-weight:800;letter-spacing:6px}
+.res{padding:14px;border-radius:14px;font-weight:700;background:#DCF7E6;color:#11663A}.res.bad{background:#FDE8E8;color:#9B1C1C}
+@container (max-width:767px){
+.tab.on{background:#FBEFF2;color:#8A1538}
+.tab.kode,.tab.kode.on{background:none;color:#8A1538;justify-content:flex-end;padding-bottom:6px}
+.tab.kode svg{box-sizing:content-box;padding:15px;margin-top:-32px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#A61E4D,#8A1538);border:4px solid #fff;box-shadow:0 8px 20px rgba(138,21,56,.45)}
+.tab{font-size:12px}}
+.app{color:#4A0B1F;background:radial-gradient(900px 500px at 100% 0,rgba(199,91,125,.16),transparent),radial-gradient(700px 500px at 20% 100%,rgba(166,30,77,.10),transparent),#FFFAFB}
+.side{background:rgba(255,255,255,.72);color:#4A0B1F;border:1px solid #fff;box-shadow:0 12px 40px rgba(138,21,56,.12)}
+.logo{display:flex;align-items:center;gap:10px}.logo b{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;background:linear-gradient(135deg,#8A1538,#B8345F)}.logo span{font-weight:800;font-size:16px}
+.side .nl{gap:12px;color:#5F4B51;font-weight:600}.side .nl.on{background:linear-gradient(100deg,#8A1538,#A61E4D);color:#fff;box-shadow:0 8px 18px rgba(138,21,56,.28)}
+.top{position:relative;z-index:12}.top .who{margin-left:auto;display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;text-align:right;min-height:46px;color:#4A0B1F}
+.who small{display:block;font-size:12px;font-weight:500;color:#5F4B51}.av{width:42px;height:42px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;background:linear-gradient(135deg,#A61E4D,#C75B7D)}
+.drop{position:absolute;right:8px;top:calc(100% + 8px);width:230px;padding:14px;border-radius:18px;background:#fff;border:1px solid #F0CDD7;box-shadow:0 16px 36px rgba(138,21,56,.2);display:flex;flex-direction:column;gap:8px;font-weight:500}
+.hi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}.hi h1{font-size:32px;letter-spacing:-.5px}
+.pill{display:inline-flex;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid #F0CDD7;font-size:13px;font-weight:700}.pill.ok{background:#E3F7EB;border-color:#BFE9CF;color:#11663A}
+.hero{}.hcard{position:relative;overflow:hidden;border-radius:28px;padding:30px;color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(125deg,#8A1538,#A61E4D 60%,#B8345F);box-shadow:0 20px 44px rgba(138,21,56,.28)}
+.hcard h2{font-size:26px;line-height:1.3;margin:8px 0}.hcard .btn{border:0;color:#8A1538;margin-top:18px;min-height:52px;display:inline-flex;align-items:center;gap:10px}
+.glass{padding:22px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(12px)}.clock{font-size:44px;font-weight:800;letter-spacing:1px}
+.kpis{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:16px}.kpi2{padding:20px;border-radius:22px;background:#fff;border:1px solid #F0CDD7;box-shadow:0 8px 24px rgba(138,21,56,.07);display:flex;flex-direction:column;gap:8px}
+.kpi2 i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#FBEFF2;color:#8A1538}.kpi2 .num{font-size:34px}
+.bar2{height:8px;border-radius:8px;background:#F0CDD7;overflow:hidden}.bar2 div{height:100%;border-radius:8px;background:linear-gradient(90deg,#8A1538,#C75B7D)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.day{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;margin-top:14px}.day>strong{padding-top:18px;color:#8A1538}
+.lesson{padding:18px;border-radius:20px;background:#fff;border:1px solid #F0CDD7;border-left:5px solid #A61E4D;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.line small,.lesson small,.rec small{color:#5F4B51;font-size:13px}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #F0CDD7}
+.st{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#E3F7EB;color:#11663A}.st.I,.st.S{background:#FFF1D6;color:#8A5300}.st.A{background:#FDE8E8;color:#9B1C1C}
+@container (max-width:1199px){.kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:767px){.hcard{grid-template-columns:minmax(0,1fr);padding:22px;border-radius:24px}.hcard .btn{width:100%;justify-content:center}.hi h1{font-size:25px}.who .txt{display:none}.kpis{gap:10px}.kpi2{padding:14px}.kpi2:first-child{grid-column:1/-1}.day{grid-template-columns:minmax(0,1fr);gap:6px}.day>strong{padding:0}}
+.izin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}.st.M{background:#FFF1D6;color:#8A5300}.st.D{background:#E3F7EB;color:#11663A}.st.T{background:#FDE8E8;color:#9B1C1C}
+.file{width:100%;min-width:0;padding:10px;border:2px dashed #F0CDD7;border-radius:14px;background:#fff;font-size:14px}
+@container (max-width:1199px){.izin{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:767px){.tab[aria-label="Izin"]{flex:2}}
+.ov,.top .menu{display:none}
+.logo{display:flex;align-items:center;gap:12px;white-space:nowrap}.logo b{width:44px;height:44px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;letter-spacing:.5px;background:linear-gradient(135deg,#8A1538,#B8345F);box-shadow:0 6px 14px rgba(138,21,56,.28)}.logo span{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.top{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:9px 14px;border-radius:18px;background:rgba(255,255,255,.85);border:1px solid #F0CDD7;box-shadow:0 6px 18px rgba(138,21,56,.1)}
+.side{position:sticky;top:12px;align-self:flex-start;height:calc(var(--vh,100vh) - 24px);overflow-y:auto}
+.side .nl{flex:none;gap:12px}.side .nl.out{margin-top:auto}.side .nl svg{flex:none}
+@container (min-width:768px) and (max-width:991px){
+.side{position:sticky;top:10px;bottom:auto;left:auto;transform:none;visibility:visible;width:104px;max-width:none;height:calc(var(--vh,100vh) - 20px);margin:10px 0 10px 10px;padding:14px 8px;border-radius:22px}
+.side .role{display:none}.side .nl{flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:6px 2px;font-size:11px;line-height:1.2;text-align:center}
+.main{padding:20px 16px}}
+@container (max-width:767px){.top{margin:10px 10px 0;padding:8px 10px}.logo b{width:40px;height:40px}.logo span{font-size:15px}}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px}.rico{width:60px;height:60px;flex:none;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#8A1538;background:linear-gradient(135deg,#FBEFF2,#FBEFF2);border:1px solid #fff;box-shadow:0 10px 24px rgba(138,21,56,.16)}
+.rhead .acts{margin-left:auto}.rhead .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.course{border-radius:26px;padding:26px;color:#fff;background:linear-gradient(125deg,#8A1538,#A61E4D);box-shadow:0 18px 40px rgba(138,21,56,.26);display:flex;flex-direction:column;gap:18px}.course .in{max-width:340px;border:0}.course h2{font-size:25px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.meta div{padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}.meta small{display:block;font-size:12px;opacity:.85}
+.sum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:16px}.pct{font-size:46px;font-weight:800;letter-spacing:-1px}.sum .bar2{position:relative;height:10px}.sum .bar2 div.ok{background:linear-gradient(90deg,#1E9E5A,#4CC98A)}.sum .bar2 div.no{background:linear-gradient(90deg,#D64545,#F08080)}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quad .kpi2{padding:16px;justify-content:center}
+.kpi2 i.H{background:#E3F7EB;color:#11663A}.kpi2 i.I{background:#E4EEFF;color:#1D4FA8}.kpi2 i.S{background:#FFF5CC;color:#7A5B00}.kpi2 i.A{background:#FDE8E8;color:#9B1C1C}
+.riw .st.I{background:#E4EEFF;color:#1D4FA8}.riw .st.S{background:#FFF5CC;color:#7A5B00}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.riw .tb{min-width:0}.riw .tb th,.riw .tb td{white-space:normal;padding:16px 10px}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.pager .btn{min-width:46px;padding:0 14px;margin-left:6px}
+.riw{display:flex;flex-direction:column;gap:20px}
+.rhead>div:nth-child(2){flex:1;min-width:0}.quad .kpi2{grid-column:auto}
+@container (max-width:991px){.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}}
+@container (max-width:1199px){.sum{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:767px){.course{padding:20px}.course .in{max-width:none}.quad{grid-template-columns:1fr 1fr}.tools{grid-template-columns:minmax(0,1fr)}.rhead .acts{width:100%;margin:0}.rhead .acts .btn{flex:1}.meta{grid-template-columns:minmax(0,1fr)}.riw .tb td{padding:9px 0}.pager>div:last-child{width:100%;display:flex;justify-content:center}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.trio .kpi2{grid-column:auto;padding:14px 16px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch}.kgrid .kodebox{max-width:none;justify-content:center;padding:32px}.kgrid .course{justify-content:center}
+@container (max-width:991px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:767px){.trio{gap:8px}.trio .kpi2{padding:12px}.kgrid .kodebox{padding:20px}.kin{font-size:26px;height:68px}}
+.modal .field{flex:none}.lg{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:var(--vh,100vh)}
+.lbrand{position:relative;overflow:hidden;margin:14px;border-radius:30px;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#fff;background:radial-gradient(520px 380px at 95% 5%,rgba(199,91,125,.55),transparent),linear-gradient(145deg,#8A1538,#A61E4D 55%,#B8345F)}
+.lb{display:flex;align-items:center;gap:14px}.lb b{width:56px;height:56px;flex:none;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#fff;color:#8A1538;font-size:13px}.lb strong{display:block;font-size:20px}.lb span{font-size:13px;opacity:.9}
+.lbrand h2{font-size:34px;line-height:1.3;max-width:460px}.art{width:100%;max-width:440px;height:auto;align-self:center}
+.lside{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.lcard{width:100%;max-width:430px;padding:36px;border-radius:28px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border:1px solid #fff;box-shadow:0 24px 60px rgba(138,21,56,.14);display:flex;flex-direction:column;gap:16px;animation:naik .45s ease both}
+.lcard h1{font-size:27px}.hai{color:#8A1538;font-weight:800}.lbl{font-weight:700;font-size:14px;margin-bottom:7px;display:block}
+.inw{display:flex;align-items:center;gap:10px;height:54px;padding:0 6px 0 16px;border-radius:16px;border:1.5px solid #F0CDD7;background:#fff;color:#5F4B51;transition:border-color .2s,box-shadow .2s}.inw:focus-within{border-color:#8A1538;box-shadow:0 0 0 4px rgba(138,21,56,.14);color:#8A1538}.inw.bad{border-color:#D64545}
+.inw input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;color:#4A0B1F;height:100%}.eye{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:none;color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.err{color:#9B1C1C;font-size:13px;font-weight:600;margin-top:6px}.alert{padding:13px 16px;border-radius:14px;background:#FDECEC;border:1px solid #F6C7C7;color:#9B1C1C;font-weight:600;font-size:14px}
+.masuk{min-height:54px;border:0;border-radius:16px;font-weight:800;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(100deg,#8A1538,#A61E4D);box-shadow:0 12px 26px rgba(138,21,56,.3);transition:transform .18s,box-shadow .18s}.masuk:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(138,21,56,.4)}.demo{font-size:13px;color:#5F4B51;text-align:center}
+@keyframes naik{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lcard{animation:none}.masuk{transition:none}}
+@container (max-width:991px){.lbrand{padding:28px}.lbrand h2{font-size:25px}.lcard{padding:26px}}
+@container (max-width:767px){.lg{grid-template-columns:minmax(0,1fr);align-content:start}.lbrand{margin:10px 10px 0;padding:22px;border-radius:24px}.lbrand h2,.art{display:none}.lside{padding:18px 14px 28px;align-items:flex-start}.lcard{padding:22px;border-radius:24px}.lcard h1{font-size:23px}}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:start}
+.pcard{overflow:hidden;border-radius:26px;background:rgba(255,255,255,.9);border:1px solid #F0CDD7;box-shadow:0 16px 40px rgba(138,21,56,.12);display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 22px 24px;text-align:center}
+.pcard .cover{align-self:stretch;margin:0 -22px;height:110px;background:linear-gradient(125deg,#8A1538,#A61E4D 60%,#B8345F)}
+.foto{width:128px;height:128px;flex:none;margin-top:-64px;border-radius:50%;border:5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff;background:linear-gradient(135deg,#A61E4D,#C75B7D);background-size:cover;background-position:center;box-shadow:0 10px 24px rgba(138,21,56,.25)}
+.pcard .btn{align-self:stretch}.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid #F0CDD7;background:#fff;min-width:0;overflow-wrap:anywhere}.item i{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#FBEFF2;color:#8A1538}.item small{display:block;color:#5F4B51;font-size:12px}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}.form2 .in[readonly]{background:#FBEFF2;color:#5F4B51}.form2 .wide{grid-column:1/-1}.err{color:#9B1C1C;font-size:13px;font-weight:600}
+.okbox{padding:14px 18px;border-radius:16px;background:#E3F7EB;border:1px solid #BFE9CF;color:#11663A;font-weight:700}.upl{position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;align-self:stretch}.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}.upl:focus-within{outline:3px solid #A61E4D}
+button.who{border:0;background:none;cursor:pointer;min-height:46px;color:inherit}.av{background-size:cover;background-position:center}
+@container (max-width:1099px){.pf{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:767px){.info,.form2{grid-template-columns:minmax(0,1fr)}.form2 .acts .btn{flex:1;min-height:52px}.foto{width:108px;height:108px;margin-top:-54px}}
+.pcard .badge{align-self:center}.onlyhp{display:none}
+@container (max-width:767px){.onlyhp{display:block;width:100%}.tabs{gap:0;margin-left:10px;margin-right:10px;padding:6px 4px}.tab{font-size:11px;min-height:56px}.tab[aria-label="Izin"]{flex:1}.tab svg{width:22px;height:22px}}
+.gps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:16px;border:1.5px dashed #F0CDD7;background:#FBEFF2;text-align:left}.gps.on{border:1.5px solid #7FD3A1;background:#F3FCF6}.gps small{display:block;color:#5F4B51}.gps .btn{min-height:46px}
+@container (max-width:767px){.gps .btn{width:100%}}
+</style></helmet><div class="{{frame}}"><div class="{{scroll}}"><div class="cq"><div class="app">
+<sc-if value="{{isLogin}}"><div class="lg"><div class="lbrand"><div class="lb"><b>UJMK</b><div><strong>PRESENSI UJMK</strong><span>Sistem Informasi Presensi Mahasiswa</span></div></div><svg xmlns="http://www.w3.org/2000/svg" class="art" viewBox="0 0 420 260" role="img" aria-label="Ilustrasi presensi perkuliahan"><ellipse cx="210" cy="240" rx="170" ry="12" fill="#000" opacity=".12"></ellipse><rect x="80" y="60" width="260" height="160" rx="16" fill="#fff" opacity=".96"></rect><rect x="56" y="220" width="308" height="14" rx="7" fill="#F0CDD7"></rect><rect x="100" y="80" width="90" height="10" rx="5" fill="#8A1538"></rect><g fill="#FBEFF2"><rect x="100" y="106" width="220" height="28" rx="9"></rect><rect x="100" y="142" width="220" height="28" rx="9"></rect><rect x="100" y="178" width="220" height="28" rx="9"></rect></g><g fill="none" stroke="#1E9E5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M112 120l6 6 10-11M112 156l6 6 10-11"></path></g><g fill="#E0A6B7"><rect x="142" y="116" width="120" height="8" rx="4"></rect><rect x="142" y="152" width="92" height="8" rx="4"></rect><rect x="142" y="188" width="104" height="8" rx="4"></rect></g><path d="M330 20l62 24-62 24-62-24z" fill="#4A0B1F"></path><path d="M298 58v20c16 14 48 14 64 0V58l-32 12z" fill="#6E1430"></path><path d="M386 46v30" stroke="#FFD36B" stroke-width="4" stroke-linecap="round"></path><g><rect x="24" y="30" width="86" height="80" rx="16" fill="#C75B7D"></rect><g fill="#fff"><rect x="40" y="46" width="54" height="10" rx="4"></rect><circle cx="48" cy="72" r="5"></circle><circle cx="67" cy="72" r="5"></circle><circle cx="86" cy="72" r="5"></circle><circle cx="48" cy="92" r="5"></circle><circle cx="67" cy="92" r="5"></circle></g></g></svg><h2>Kehadiran kuliah yang tercatat rapi dan mudah dipantau.</h2></div>
+<div class="lside"><div class="lcard"><div><p class="hai">Selamat Datang</p><h1>Masuk sebagai Mahasiswa</h1><p class="sub">Masuk untuk mengakses jadwal kuliah dan melakukan presensi.</p></div><sc-if value="{{lg.err}}"><div class="alert" role="alert">{{lg.err}}</div></sc-if>
+<div><label class="lbl">NIM atau username</label><div class="{{lg.uc}}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"></path></svg><input aria-label="NIM atau username" placeholder="Masukkan NIM atau username" autocomplete="username" value="{{lg.u}}" onChange="{{lg.setU}}" onKeyDown="{{lg.key}}"></div><sc-if value="{{lg.eu}}"><p class="err">{{lg.eu}}</p></sc-if></div>
+<div><label class="lbl">Kata sandi</label><div class="{{lg.pc}}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V8a4 4 0 018 0v3"></path></svg><input aria-label="Kata sandi" placeholder="Masukkan kata sandi" autocomplete="current-password" type="{{lg.type}}" value="{{lg.p}}" onChange="{{lg.setP}}" onKeyDown="{{lg.key}}"><button type="button" class="eye" aria-label="{{lg.eyeLabel}}" onClick="{{lg.eye}}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{lg.icon}}"></path></svg></button></div><sc-if value="{{lg.ep}}"><p class="err">{{lg.ep}}</p></sc-if></div>
+<button type="button" class="masuk" onClick="{{lg.submit}}">Masuk</button><p class="sub demo">Lupa kata sandi? Hubungi admin prodi.</p><p class="demo">Akun contoh: 24TI087 · sandi 123456</p></div></div></div></sc-if>
+<sc-if value="{{inApp}}"><nav class="side" aria-label="Navigasi utama"><p class="role">{{who}}</p><sc-for list="{{menu}}" as="m"><button type="button" class="{{m.c}}" onClick="{{m.go}}"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"></path></svg>{{m.t}}</button></sc-for><button type="button" class="nl out" onClick="{{logout}}">Keluar</button></nav><div class="col"><header class="top"><div class="logo"><b>UJMK</b><span>PRESENSI UJMK</span></div><button type="button" class="who" aria-label="Menu profil" aria-expanded="{{profOpen}}" onClick="{{profToggle}}"><span class="txt">{{me.name}}<small>{{me.nim}} · Teknik Informatika</small></span><span class="av" style="{{foto}}">{{avText}}</span><span aria-hidden="true">▾</span></button><sc-if value="{{prof}}"><div class="drop"><strong>{{me.name}}</strong><span>{{me.nim}}</span><span>Teknik Informatika · Semester 5</span><button type="button" class="btn pri" onClick="{{goProfil}}">Profil Saya</button><button type="button" class="btn" onClick="{{logout}}">Keluar</button></div></sc-if></header><main class="main"><sc-if value="{{showHead}}"><div><h1>{{title}}</h1><p class="sub">{{sub}}</p></div></sc-if><sc-if value="{{banner}}"><div class="{{banner.c}}"><div><p>{{banner.label}}</p><p class="kpi">{{banner.big}}</p><p>{{banner.note}}</p></div><button type="button" class="btn" onClick="{{banner.go}}">{{banner.cta}}</button></div></sc-if><sc-if value="{{stats}}"><div class="stats"><sc-for list="{{stats}}" as="s"><div class="card stat"><p class="sub">{{s.l}}</p><p class="num">{{s.n}}</p></div></sc-for></div></sc-if><sc-if value="{{code}}"><div class="card"><p class="sub">Kode sesi aktif</p><p class="code">{{code}}</p><p class="time">{{left}}</p></div></sc-if><sc-if value="{{msg}}"><p class="msg" role="status">{{msg}}</p></sc-if><sc-if value="{{fields}}"><div class="card"><div class="bar"><sc-for list="{{fields}}" as="f"><div class="field grow"><label>{{f.l}}</label><sc-if value="{{f.sel}}"><select class="in" aria-label="{{f.l}}" value="{{f.v}}" onChange="{{f.set}}"><sc-for list="{{f.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></sc-if><sc-if value="{{f.inp}}"><input class="in" aria-label="{{f.l}}" type="{{f.type}}" value="{{f.v}}" onChange="{{f.set}}"></sc-if></div></sc-for></div></div></sc-if><sc-if value="{{buttons}}"><div class="acts"><sc-for list="{{buttons}}" as="b"><button type="button" class="{{b.c}}" onClick="{{b.go}}">{{b.t}}</button></sc-for></div></sc-if><sc-if value="{{d}}"><div class="hi"><div><p class="sub">Selamat datang,</p><h1>{{me.name}}</h1><p class="sub">NIM {{me.nim}} · Teknik Informatika</p></div><div class="chips"><span class="pill ok">● Mahasiswa Aktif</span><span class="pill">TA 2026/2027</span><span class="pill">Semester 5 · Ganjil</span></div></div>
+<div class="hcard"><div><p>{{d.flag}}</p><h2>{{d.mk}}</h2><p>{{d.info}}</p><button type="button" class="btn" onClick="{{d.go}}"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM7 12h.01M12 12h.01M17 12h.01"></path></svg>Masukkan Kode Presensi</button></div><div class="glass"><p>{{d.clockLabel}}</p><p class="clock">{{d.clock}}</p><p>{{d.state}}</p></div></div>
+<div class="kpis"><sc-for list="{{d.kpi}}" as="k"><div class="kpi2"><i><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.d}}"></path></svg></i><p class="sub">{{k.l}}</p><p class="num">{{k.n}}</p><div class="bar2"><div style="width:{{k.w}}"></div></div></div></sc-for></div>
+<div class="cols"><section><h2>Jadwal Kuliah Mingguan</h2><sc-for list="{{d.days}}" as="h"><div class="day"><strong>{{h.day}}</strong><div><sc-for list="{{h.items}}" as="x"><div class="lesson"><div class="line"><strong>{{x.mk}}</strong><strong>{{x.time}}</strong></div><small>{{x.dosen}} · Kelas {{x.kelas}} · Pertemuan {{x.meet}}</small><div class="line"><small>Kehadiran</small><strong>{{x.p}}</strong></div><div class="bar2"><div style="width:{{x.p}}"></div></div></div></sc-for></div></div></sc-for></section>
+<section class="card"><h2>Presensi Terbaru</h2><div><sc-for list="{{d.recent}}" as="r"><div class="rec"><div><strong>{{r.mk}}</strong><br><small>{{r.date}} · {{r.time}}</small></div><span class="{{r.c}}">{{r.st}}</span></div></sc-for></div><button type="button" class="btn" onClick="{{d.all}}">Lihat semua riwayat</button></section></div></sc-if>
+<sc-if value="{{iz}}"><div class="rhead"><div class="rico"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 14l2 2 4-4"></path></svg></div><div><h1>Pengajuan Izin</h1><p class="sub">Ajukan izin atau sakit dan pantau statusnya.</p></div></div><div class="trio"><sc-for list="{{iz.sum}}" as="k"><div class="kpi2"><p class="sub">{{k.l}}</p><p class="num">{{k.n}}</p><span class="{{k.c}}" style="align-self:flex-start">●</span></div></sc-for></div><div class="izin"><div class="card"><h2>Form Pengajuan</h2><div class="field"><label>{{iz.jenis.l}}</label><select class="in" aria-label="{{iz.jenis.l}}" value="{{iz.jenis.v}}" onChange="{{iz.jenis.set}}"><sc-for list="{{iz.jenis.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div><div class="field"><label>{{iz.mk.l}}</label><select class="in" aria-label="{{iz.mk.l}}" value="{{iz.mk.v}}" onChange="{{iz.mk.set}}"><sc-for list="{{iz.mk.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div><div class="field"><label>{{iz.tgl.l}}</label><select class="in" aria-label="{{iz.tgl.l}}" value="{{iz.tgl.v}}" onChange="{{iz.tgl.set}}"><sc-for list="{{iz.tgl.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div><div class="field"><label>Alasan izin atau sakit</label><input class="in" aria-label="Alasan" value="{{iz.alasan.v}}" onChange="{{iz.alasan.set}}"></div><div class="field"><label>Bukti pendukung (opsional)</label><input class="file" type="file" aria-label="Bukti pendukung" accept="image/*,.pdf" onChange="{{iz.file}}"></div><sc-if value="{{iz.res}}"><p class="msg" role="status">{{iz.res}}</p></sc-if><button type="button" class="btn pri cta" onClick="{{iz.send}}">Kirim Pengajuan</button></div>
+<div class="card"><h2>Riwayat Pengajuan</h2><div><sc-for list="{{iz.list}}" as="r"><div class="rec"><div><strong>{{r.jenis}} · {{r.mk}}</strong><br><small>{{r.tgl}} · {{r.alasan}}</small><br><small>Bukti: {{r.bukti}}</small></div><span class="{{r.c}}">{{r.st}}</span></div></sc-for></div></div></div></sc-if>
+<sc-if value="{{rw}}"><div class="riw"><div class="rhead"><div class="rico"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v5h5M12 8v4l3 2"></path></svg></div><div><h1>Riwayat Presensi</h1><p class="sub">Lihat dan pantau seluruh catatan kehadiran perkuliahan.</p></div><div class="acts"><button type="button" class="btn" onClick="{{rw.unduh}}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Unduh Rekap</button><button type="button" class="btn" onClick="{{rw.cetak}}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"></path></svg>Cetak Rekap</button></div></div>
+<div class="course"><select class="in" aria-label="Pilih mata kuliah" value="{{rw.mk.v}}" onChange="{{rw.mk.set}}"><sc-for list="{{rw.mk.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><div><p>{{rw.kode}}</p><h2>{{rw.nama}}</h2></div><div class="meta"><div><small>Dosen pengampu</small><strong>{{rw.dosen}}</strong></div><div><small>Kelas</small><strong>{{rw.kelas}}</strong></div><div><small>Jumlah SKS</small><strong>{{rw.sks}}</strong></div><div><small>Jadwal</small><strong>{{rw.jadwal}}</strong></div></div></div>
+<div class="sum"><div class="card"><p class="sub">Persentase kehadiran</p><div class="line"><span class="pct">{{rw.pct}}</span><span class="{{rw.okCls}}" style="align-self:center">{{rw.okText}}</span></div><div class="bar2"><div class="{{rw.barCls}}" style="width:{{rw.pct}}"></div></div><p class="sub">Minimal kehadiran 75% · {{rw.basis}}</p></div>
+<div class="quad"><sc-for list="{{rw.stat}}" as="k"><div class="kpi2"><i class="{{k.c}}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.d}}"></path></svg></i><p class="sub">{{k.l}}</p><p class="num">{{k.n}}</p></div></sc-for></div></div>
+<div class="card"><h2>Rincian Riwayat Kehadiran</h2><div class="tools"><input class="in" aria-label="Cari riwayat" placeholder="Cari materi, tanggal, atau pertemuan" value="{{rw.q.v}}" onChange="{{rw.q.set}}"><select class="in" aria-label="Filter mata kuliah" value="{{rw.mk.v}}" onChange="{{rw.mk.set}}"><sc-for list="{{rw.mk.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><select class="in" aria-label="Filter status kehadiran" value="{{rw.st.v}}" onChange="{{rw.st.set}}"><sc-for list="{{rw.st.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div>
+<div class="tw"><table class="tb"><thead><tr><th>Pertemuan</th><th>Tanggal Pelaksanaan</th><th>Materi Perkuliahan</th><th>Status Kehadiran</th><th>Waktu Masuk</th><th>Metode Presensi</th></tr></thead><tbody><sc-for list="{{rw.rows}}" as="r"><tr><td data-label="Pertemuan"><strong>{{r.n}}</strong></td><td data-label="Tanggal">{{r.tgl}}</td><td data-label="Materi">{{r.materi}}</td><td data-label="Status"><span class="{{r.c}}">{{r.st}}</span></td><td data-label="Waktu masuk">{{r.jam}}</td><td data-label="Metode">{{r.cara}}</td></tr></sc-for></tbody></table></div>
+<sc-if value="{{rw.kosong}}"><p class="sub">Tidak ada data yang cocok.</p></sc-if><div class="pager"><p class="sub">{{rw.info}}</p><div><sc-for list="{{rw.pages}}" as="p"><button type="button" class="{{p.c}}" aria-label="{{p.a}}" onClick="{{p.go}}">{{p.t}}</button></sc-for></div></div></div></div></sc-if>
+<sc-if value="{{kode}}"><div class="rhead"><div class="rico"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM7 12h.01M12 12h.01M17 12h.01"></path></svg></div><div><h1>Kode Presensi</h1><p class="sub">Masukkan kode sesi yang dibagikan dosen di kelas.</p></div></div><div class="kgrid"><div class="card kodebox"><h2>Masukkan kode dari dosen</h2><input class="kin" aria-label="Kode sesi" maxlength="6" placeholder="••••••" value="{{kode.v}}" onChange="{{kode.set}}"><div class="{{kode.gps.c}}"><div><strong>{{kode.gps.t}}</strong><small>{{kode.gps.d}}</small></div><button type="button" class="btn" aria-pressed="{{kode.gps.p}}" onClick="{{kode.gps.go}}">{{kode.gps.b}}</button></div><button type="button" class="btn pri cta" onClick="{{kode.go}}">Konfirmasi Presensi</button><sc-if value="{{kode.res}}"><div class="{{kode.cls}}" role="alert">{{kode.res}}</div></sc-if><p class="sub">Contoh kode kedaluwarsa: OLD123</p></div><div class="course"><p>{{kode.flag}}</p><h2>{{kode.mk}}</h2><p>{{kode.info}}</p><div class="glass"><p>Sisa waktu</p><p class="clock">{{kode.clock}}</p><p>{{kode.state}}</p></div></div></div></sc-if>
+<sc-if value="{{pf}}"><div class="rhead"><div class="rico"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 13a3 3 0 100-6 3 3 0 000 6zM6 18c1-3 11-3 12 0"></path></svg></div><div><h1>Profil Saya</h1><p class="sub">Kelola informasi akun Anda.</p></div></div></sc-if><sc-if value="{{pf}}"><sc-if value="{{pf.ok}}"><div class="okbox" role="status">✓ Perubahan profil berhasil disimpan.</div></sc-if><div class="pf"><div class="pcard"><div class="cover"></div><div class="foto" style="{{pf.foto}}">{{pf.init}}</div><h2>{{pf.name}}</h2><p class="sub">{{pf.idLabel}} {{pf.uid}}</p><span class="badge live">● {{pf.status}}</span>
+<sc-if value="{{pf.view}}"><button type="button" class="btn pri" onClick="{{pf.mulai}}">Edit Profil</button><button type="button" class="btn" onClick="{{logout}}">Keluar</button></sc-if>
+<sc-if value="{{pf.editing}}"><label class="btn upl">Ganti foto profil<input type="file" accept="image/*" aria-label="Ganti foto profil" onChange="{{pf.file}}"></label><p class="sub">JPG atau PNG, maksimal 2 MB</p><sc-if value="{{pf.fotoErr}}"><span class="err" role="alert">{{pf.fotoErr}}</span></sc-if></sc-if></div>
+<sc-if value="{{pf.view}}"><div class="card"><h2>Informasi Profil</h2><div class="info"><sc-for list="{{pf.items}}" as="x"><div class="item"><i><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.d}}"></path></svg></i><div><small>{{x.l}}</small><strong>{{x.v}}</strong></div></div></sc-for></div></div></sc-if>
+<sc-if value="{{pf.editing}}"><div class="card"><h2>Edit Profil</h2><div class="form2"><div class="field"><label>Nama lengkap</label><input class="in" type="text" aria-label="Nama lengkap" value="{{pf.nama.v}}" onChange="{{pf.nama.set}}"><sc-if value="{{pf.nama.err}}"><span class="err" role="alert">{{pf.nama.err}}</span></sc-if></div><div class="field"><label>{{pf.idLabel}} (tidak dapat diubah)</label><input class="in" aria-label="{{pf.idLabel}}" readonly="readonly" value="{{pf.uid}}"></div><div class="field"><label>Email</label><input class="in" type="email" aria-label="Email" value="{{pf.email.v}}" onChange="{{pf.email.set}}"><sc-if value="{{pf.email.err}}"><span class="err" role="alert">{{pf.email.err}}</span></sc-if></div><div class="field"><label>Nomor telepon</label><input class="in" type="tel" aria-label="Nomor telepon" value="{{pf.hp.v}}" onChange="{{pf.hp.set}}"><sc-if value="{{pf.hp.err}}"><span class="err" role="alert">{{pf.hp.err}}</span></sc-if></div><div class="field"><label>Username (tidak dapat diubah)</label><input class="in" aria-label="Username" readonly="readonly" value="{{pf.uid}}"></div><p class="sub wide">Username mengikuti {{pf.idLabel}} karena dipakai untuk masuk.</p><div class="acts wide"><button type="button" class="btn pri" onClick="{{pf.simpan}}">Simpan Perubahan</button><button type="button" class="btn" onClick="{{pf.batal}}">Batal</button></div></div></div></sc-if></div></sc-if>
+<sc-if value="{{status}}"><div class="{{status.c}}" role="status"><span class="{{status.badge}}">{{status.flag}}</span><strong>{{status.title}}</strong><p class="sub">{{status.note}}</p></div></sc-if><sc-if value="{{links}}"><h2>{{linksTitle}}</h2><div class="links"><sc-for list="{{links}}" as="k"><div class="card"><span class="{{k.badge}}">{{k.flag}}</span><h2>{{k.mk}}</h2><div class="flow"><span>Kelas</span><strong>{{k.kelas}}</strong><span>Dosen</span><strong>{{k.dosen}}</strong><span>Jadwal</span><strong>{{k.jadwal}}</strong><span>{{k.metric}}</span><strong>{{k.value}}</strong></div><div class="chips"><sc-for list="{{k.people}}" as="p"><span class="chip">{{p}}</span></sc-for></div></div></sc-for></div></sc-if><sc-for list="{{tables}}" as="t"><div class="card"><h2>{{t.title}}</h2><div class="tw"><table class="tb"><thead><tr><sc-for list="{{t.head}}" as="h"><th>{{h}}</th></sc-for></tr></thead><tbody><sc-for list="{{t.rows}}" as="r"><tr><sc-for list="{{r.cells}}" as="c"><td data-label="{{c.h}}"><sc-if value="{{c.text}}"><span>{{c.v}}</span></sc-if><sc-if value="{{c.sel}}"><select class="in sel" aria-label="{{c.l}}" value="{{c.v}}" onChange="{{c.set}}"><sc-for list="{{c.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></sc-if><sc-if value="{{c.acts}}"><div class="td"><sc-for list="{{c.acts}}" as="b"><button type="button" class="{{b.c}}" onClick="{{b.go}}">{{b.t}}</button></sc-for></div></sc-if></td></sc-for></tr></sc-for></tbody></table></div><sc-if value="{{t.empty}}"><p class="sub">Belum ada data.</p></sc-if></div></sc-for><sc-if value="{{bars}}"><div class="card"><h2>{{barsTitle}}</h2><sc-for list="{{bars}}" as="b"><div><div class="line"><span>{{b.l}}</span><strong>{{b.n}}</strong></div><div class="track"><div style="{{b.w}}"></div></div></div></sc-for></div></sc-if></main><sc-if value="{{more}}"><div class="more"><sc-for list="{{more}}" as="m"><button type="button" class="{{m.c}}" onClick="{{m.go}}">{{m.t}}</button></sc-for></div></sc-if><nav class="tabs" aria-label="Navigasi bawah"><sc-for list="{{tabs}}" as="n"><button type="button" class="{{n.c}}" aria-label="{{n.t}}" onClick="{{n.go}}"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg><span>{{n.t}}</span></button></sc-for></nav></div></sc-if>
+<sc-if value="{{modal}}"><div class="ovm"><div class="card modal" role="dialog" aria-label="{{modal.title}}"><h2>{{modal.title}}</h2><p>{{modal.text}}</p><sc-for list="{{modal.fields}}" as="f"><div class="field grow"><label>{{f.l}}</label><sc-if value="{{f.sel}}"><select class="in" aria-label="{{f.l}}" value="{{f.v}}" onChange="{{f.set}}"><sc-for list="{{f.opts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></sc-if><sc-if value="{{f.inp}}"><input class="in" aria-label="{{f.l}}" type="{{f.type}}" value="{{f.v}}" onChange="{{f.set}}"></sc-if></div></sc-for><sc-if value="{{modal.csv}}"><textarea class="in" readonly="readonly" aria-label="Isi laporan" value="{{modal.csv}}"></textarea><a class="btn" href="{{modal.href}}" download="laporan-presensi.csv">Unduh berkas CSV</a></sc-if><sc-if value="{{modal.err}}"><p class="msg">{{modal.err}}</p></sc-if><div class="acts"><sc-for list="{{modal.buttons}}" as="b"><button type="button" class="{{b.c}}" onClick="{{b.go}}">{{b.t}}</button></sc-for></div></div></div></sc-if>
+</div></div></div></div></x-dc><script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+const ST={H:'Hadir',I:'Izin',S:'Sakit',A:'Alfa'};
+const MENU={Admin:[['ad-dash','Dashboard'],['ad-mhs','Data Mahasiswa'],['ad-dsn','Data Dosen'],['ad-mk','Mata Kuliah'],['ad-kls','Kelas'],['ad-akun','Akun Pengguna'],['ad-lap','Laporan Presensi']],Dosen:[['ds-dash','Dashboard'],['ds-sesi','Sesi Presensi'],['ds-hadir','Daftar Kehadiran'],['ds-rekap','Rekap Presensi']],Mahasiswa:[['mh-dash','Home'],['mh-riw','Riwayat'],['mh-izin','Izin'],['mh-input','Kode'],['mh-profil','Profil Saya']]};
+const DEF={Admin:'admin',Dosen:'0801018501',Mahasiswa:'24TI087'};
+const ENT={mhs:['Mahasiswa',['NIM','Nama','Kelas']],dsn:['Dosen',['NIDN','Nama']],mk:['Mata Kuliah',['Kode','Nama','SKS']],kls:['Kelas',['Kelas','Mata kuliah','Dosen','Jadwal']],akun:['Akun Pengguna',['Username','Nama','Peran','Kata sandi']]};
+const R=(...v)=>v;
+const opts=(a)=>a.map((x)=>Array.isArray(x)?{v:x[0],t:x[1]}:{v:x,t:x});
+const date=(base,i)=>new Date(Date.parse(base)+i*6048e5).toISOString().slice(0,10);
+const pct=(a)=>a.length?Math.round(a.filter((x)=>x==='H').length/a.length*100)+'%':'-';
+const text=(v)=>({text:true,v:String(v)});
+const row=(...v)=>({cells:v.map((x)=>typeof x==='object'?x:text(x))});
+const table=(title,head,rows)=>({title,head,rows,empty:!rows.length});
+const TABS=[['mh-dash', 'Home'], ['mh-riw', 'Riwayat'], ['mh-input', 'Kode'], ['mh-izin', 'Izin'], ['mh-profil', 'Profil']],ICON={'profil': 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 13a3 3 0 100-6 3 3 0 000 6zM6 18c1-3 11-3 12 0', 'mk':'M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zM4 19a2 2 0 012-2h13','kls':'M3 21h18M5 21V5h14v16M9 9h2M13 9h2M9 13h2M13 13h2','akun':'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4','izin': 'M6 3h9l4 4v14H6zM9 14l2 2 4-4', 'dash': 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', 'mhs': 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0', 'dsn': 'M3 4h18v12H3zM8 21h8M12 16v5', 'lap': 'M6 3h9l4 4v14H6zM9 12h7M9 16h7', 'more': 'M5 12h.01M12 12h.01M19 12h.01', 'sesi': 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 3', 'hadir': 'M4 4h16v16H4zM8 12l3 3 5-6', 'rekap': 'M5 21V11M12 21V4M19 21v-7', 'input': 'M3 7h18v10H3zM7 12h.01M12 12h.01M17 12h.01', 'riw': 'M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v5h5M12 8v4l3 2'};
+class Component extends DCLogic {
+constructor(p){super(p);
+const mhs=[R('24TI087','M. Naufal Ziqri','TI 24'),R('24TI088','Mahardi Saputra','TI 24'),R('24TI090','Muh. Aldi Maulana','TI 24'),R('24TI091','Muh. Hasan Azhari','TI 24')];
+const dsn=[R('0801018501','Dosen Contoh A'),R('0802028602','Dosen Contoh B'),R('0803038703','Dosen Contoh C')];
+const hist=(a)=>Object.fromEntries(mhs.map((m,i)=>[m[0],a[i].split('')]));
+const K=(id,v,base,h)=>({id,v,base,n:h[0].length,h:hist(h)});
+this.state={open:false,from:null,page:null,user:null,msg:'',q:'',modal:null,f:{},
+mhs:mhs.map((v,i)=>({id:'m'+i,v})),dsn:dsn.map((v,i)=>({id:'d'+i,v})),
+mk:[R('MPPL','Manajemen Proyek PL','3'),R('BD','Basis Data','3'),R('PW','Pemrograman Web','3')].map((v,i)=>({id:'c'+i,v})),
+kls:[K('k0',['TI 24','Manajemen Proyek PL','Dosen Contoh A','Sabtu 08.00'],'2026-11-28',['HHHH','HHHH','HHSA','HHIH']),K('k1',['TI 24','Basis Data','Dosen Contoh B','Selasa 10.00'],'2026-11-24',['HHHHA','HHHHH','HHHAH','HHHHH']),K('k2',['TI 24','Pemrograman Web','Dosen Contoh C','Rabu 13.00'],'2026-11-25',['HHHI','HHHH','HAHH','HHHH'])],
+akun:[R('admin','Admin Prodi','Admin','123456'),...dsn.map((d)=>R(d[0],d[1],'Dosen','123456')),...mhs.map((m)=>R(m[0],m[1],'Mahasiswa','123456'))].map((v,i)=>({id:'a'+i,v})),
+times:{},live:{k:'k0',code:'7KQ2M9',end:Date.now()+9e5,rec:{'24TI088':{s:'H',w:'08.01'},'24TI091':{s:'H',w:'08.05'}}},old:['OLD123']};}
+componentDidMount(){this.timer=setInterval(()=>{const l=this.state.live;if(l&&Date.now()>l.end)this.endSession();else this.forceUpdate();},1000);}
+componentWillUnmount(){clearInterval(this.timer);}
+endSession(){const{live,kls,old,times}=this.state;if(!live)return;const t={...times};
+const next=kls.map((c)=>{if(c.id!==live.k)return c;const h={...c.h};this.members(c).forEach((m)=>{const n=m.v[0],r=live.rec[n];h[n]=[...this.marks(c,n),r?r.s:'A'];if(r)t[c.id+n+c.n]=r.w;});return{...c,h,n:c.n+1};});
+this.setState({kls:next,times:t,live:null,old:[...old,live.code],msg:'Sesi ditutup. Yang belum presensi tercatat Alfa.'});}
+members(c){return this.state.mhs.filter((m)=>m.v[2]===c.v[0]);}
+marks(c,n){const a=c.h[n]||[];return Array.from({length:c.n},(_,i)=>a[i]||'-');}
+go(p){this.setState({prof:false,edit:null,tersimpan:false,more:false,page:p,from:this.props.start,open:false,msg:'',q:'',modal:null,f:{}});}
+field(l,key,o,type){const f=this.state.f;return{l,type:type||'text',v:f[key]??(o?o[0]&&(Array.isArray(o[0])?o[0][0]:o[0]):''),sel:!!o,inp:!o,opts:opts(o||[]),set:(e)=>this.setState({f:{...this.state.f,[key]:e.target.value},msg:''})};}
+btn(t,go,pri){return{t,go,c:pri?'btn pri':'btn'};}
+report(title,head,rows,print){const csv=[head,...rows].map((r)=>r.map((x)=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+this.setState({modal:{title,text:print?'Pratinjau laporan untuk dicetak.':'Data laporan (bisa disalin).',csv,href:'data:text/csv;charset=utf-8,'+encodeURIComponent(csv),print,fields:[],buttons:[...(print?[this.btn('Cetak',()=>window.print(),true)]:[]),this.btn('Tutup',()=>this.setState({modal:null}))]}});}
+edit(ent,item){const names=ENT[ent][1];const s=this.state;
+const choices={mhs:{2:['TI 24','TI 25']},kls:{0:['TI 24','TI 25'],1:s.mk.map((x)=>x.v[1]),2:s.dsn.map((x)=>x.v[1])},akun:{2:['Admin','Dosen','Mahasiswa']}}[ent]||{};
+const v=item?[...item.v]:names.map((_,i)=>choices[i]?choices[i][0]:'');this.setState({modal:{ent,id:item&&item.id,v,choices}});}
+save(){const s=this.state,{ent,id,v}=s.modal;const list=s[ent];const fail=(err)=>this.setState({modal:{...this.state.modal,err}});
+if(v.some((x)=>!String(x).trim()))return fail('Semua kolom wajib diisi.');
+const dup=ent==='kls'?(x)=>x.v[0]===v[0]&&x.v[1]===v[1]:(x)=>x.v[0]===v[0];if(list.some((x)=>x.id!==id&&dup(x)))return fail('Data dengan kunci yang sama sudah ada.');
+const prev=list.find((x)=>x.id===id);const nid=id||ent+Date.now();const item=prev?{...prev,v}:{id:nid,v,...(ent==='kls'?{base:'2026-12-26',n:0,h:{}}:{})};
+const out={modal:null,msg:'Data disimpan.',[ent]:prev?list.map((x)=>x.id===id?item:x):[...list,item]};
+const role={mhs:'Mahasiswa',dsn:'Dosen'}[ent];
+if(role){const had=prev&&s.akun.find((a)=>a.v[0]===prev.v[0]);out.akun=had?s.akun.map((a)=>a===had?{...a,v:[v[0],v[1],role,a.v[3]]}:a):[...s.akun,{id:'a'+nid,v:[v[0],v[1],role,'123456']}];if(!prev)out.msg='Data disimpan. Akun dibuat dengan sandi 123456.';}
+const col={dsn:2,mk:1}[ent];if(col&&prev)out.kls=s.kls.map((c)=>c.v[col]===prev.v[1]?{...c,v:c.v.map((x,i)=>i===col?v[1]:x)}:c);
+if(ent==='mhs'&&prev&&prev.v[0]!==v[0])out.kls=s.kls.map((c)=>({...c,h:{...c.h,[v[0]]:c.h[prev.v[0]]}}));
+this.setState(out);}
+remove(ent,item){const s=this.state;const close=this.btn('Batal',()=>this.setState({modal:null}));
+const used={dsn:2,mk:1}[ent];const block=(used&&s.kls.some((c)=>c.v[used]===item.v[1]))?'Masih dipakai pada data Kelas.':(ent==='akun'&&item.v[0]===s.user)?'Akun yang sedang dipakai tidak bisa dihapus.':'';
+const yes=this.btn('Hapus',()=>{const out={modal:null,msg:'Data dihapus.',[ent]:s[ent].filter((x)=>x.id!==item.id)};if(ent==='mhs'||ent==='dsn')out.akun=s.akun.filter((a)=>a.v[0]!==item.v[0]);if(ent==='kls'&&s.live&&s.live.k===item.id)out.live=null;this.setState(out);},true);
+this.setState({modal:{title:'Hapus data?',text:block||item.v[0]+' · '+item.v[1],fields:[],buttons:block?[close]:[close,yes]}});}
+renderVals(){const s=this.state,f=s.f,start=this.props.start||'mh-dash';
+const page=(s.from===this.props.start&&s.page)||start;
+const role='Mahasiswa';
+const acc=s.akun.find((a)=>a.v[0]===s.user&&a.v[2]===role)||s.akun.find((a)=>a.v[0]===DEF[role])||s.akun.find((a)=>a.v[2]===role)||{v:['','-']};
+const me=acc.v[0],name=acc.v[1];
+const o={banner:null,bars:null,barsTitle:'',isLogin:page==='login',inApp:page!=='login',openClass:s.open?'open':'',toggle:()=>this.setState({open:!s.open}),close:()=>this.setState({open:false}),logout:()=>{this.setState({user:null});this.go('login');},who:role+' · '+name,msg:s.msg,stats:null,fields:null,buttons:null,tables:[],code:null,modal:null,sub:'Data contoh',
+menu:MENU[role].map(([p,t])=>({t,c:p===page?'nl on':'nl',go:()=>this.go(p)}))};
+o.title=(MENU[role].find((m)=>m[0]===page)||['','Masuk'])[1];
+const live=s.live,lk=live&&s.kls.find((c)=>c.id===live.k);
+const left=live?Math.max(0,Math.floor((live.end-Date.now())/1000)):0;const clock=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+const label=(c)=>c.v[1]+' · '+c.v[0];
+const st=(l,n)=>({l,n});
+const mine=role==='Dosen'?s.kls.filter((c)=>c.v[2]===name):s.kls.filter((c)=>(s.mhs.find((m)=>m.v[0]===me)||{v:[]}).v[2]===c.v[0]);
+const pick=()=>{const fl=this.field('Kelas & mata kuliah','cls',mine.map((c)=>[c.id,label(c)]));o.fields=[fl];return mine.find((c)=>c.id===fl.v);};
+const recap=(c)=>this.members(c).map((m)=>[m.v[0],m.v[1],...this.marks(c,m.v[0]).map((x)=>ST[x]||'-'),pct(this.marks(c,m.v[0]))]);
+if(o.isLogin){o.fields=[this.field('NIM / NIDN / Username','u'),this.field('Kata sandi','p',null,'password')];
+o.buttons=[this.btn('Masuk',()=>{const a=this.state.akun.find((x)=>x.v[0]===(this.state.f.u||'').trim()&&x.v[3]===this.state.f.p&&x.v[2]===role);if(!a)return this.setState({msg:'Akun atau kata sandi salah.'});this.setState({user:a.v[0]});this.go({Admin:'ad-dash',Dosen:'ds-dash',Mahasiswa:'mh-dash'}[a.v[2]]);},true)];}
+else if(page==='ad-dash'){o.stats=[st('Mahasiswa',s.mhs.length),st('Dosen',s.dsn.length),st('Mata kuliah',s.mk.length),st('Kelas',s.kls.length)];}
+else if(page==='ad-lap'){const fk=this.field('Kelas','lk',['Semua',...new Set(s.kls.map((c)=>c.v[0]))]),fm=this.field('Mata kuliah','lm',['Semua',...s.mk.map((m)=>m.v[1])]),a=this.field('Dari tanggal','da',null,'date'),b=this.field('Sampai tanggal','db',null,'date');o.fields=[fk,fm,a,b];
+const head=['Kelas','Mata kuliah','NIM','Nama','Hadir','Izin','Sakit','Alfa','Persentase'];const rows=[];
+s.kls.filter((c)=>(fk.v==='Semua'||c.v[0]===fk.v)&&(fm.v==='Semua'||c.v[1]===fm.v)).forEach((c)=>this.members(c).forEach((m)=>{const x=this.marks(c,m.v[0]).filter((_,i)=>{const d=date(c.base,i);return(!a.v||d>=a.v)&&(!b.v||d<=b.v);});if(x.length)rows.push([c.v[0],c.v[1],m.v[0],m.v[1],...['H','I','S','A'].map((k)=>x.filter((y)=>y===k).length),pct(x)]);}));
+o.buttons=[this.btn('Unduh laporan',()=>this.report('Laporan presensi',head,rows),true),this.btn('Cetak laporan',()=>this.report('Laporan presensi',head,rows,true))];o.tables=[table('Hasil laporan',head,rows.map((r)=>row(...r)))];}
+else if(role==='Admin'){const ent=page.slice(3),[t,head]=ENT[ent];const q={l:'Cari',type:'text',inp:true,v:s.q,set:(e)=>this.setState({q:e.target.value})};o.fields=[q];o.title='Kelola '+t;
+o.buttons=[this.btn('+ Tambah '+t.toLowerCase(),()=>this.edit(ent),true)];
+o.tables=[table('Data '+t.toLowerCase(),[...head.slice(0,ent==='akun'?3:head.length),...(ent==='kls'?['Peserta']:[]),'Aksi'],s[ent].filter((x)=>x.v.slice(0,3).join(' ').toLowerCase().includes(s.q.toLowerCase())).map((x)=>row(...x.v.slice(0,ent==='akun'?3:x.v.length),...(ent==='kls'?[this.members(x).length+' mahasiswa']:[]),{acts:[this.btn('Edit',()=>this.edit(ent,x)),this.btn('Hapus',()=>this.remove(ent,x))]})))];}
+else if(page==='ds-dash'){o.stats=[st('Mata kuliah',new Set(mine.map((c)=>c.v[1])).size),st('Kelas diajar',new Set(mine.map((c)=>c.v[0])).size),st('Sesi aktif',lk&&mine.includes(lk)?1:0)];o.tables=[table('Jadwal & presensi',['Mata kuliah','Kelas','Jadwal','Pertemuan selesai'],mine.map((c)=>row(c.v[1],c.v[0],c.v[3],c.n)))];}
+else if(page==='ds-sesi'){const c=pick(),t=this.field('Batas waktu (menit)','min',['15','5','10','30']);
+if(lk&&mine.includes(lk)){o.fields=null;o.code=live.code;o.left='Sisa '+clock;o.sub=label(lk)+' · Pertemuan '+(lk.n+1);o.buttons=[this.btn('Perpanjang 5 menit',()=>this.setState({live:{...live,end:live.end+3e5}})),this.btn('Tutup sesi',()=>this.endSession(),true)];}
+else{o.fields.push(t);o.buttons=[this.btn('Buat kode & buka sesi',()=>{if(!c)return;if(this.state.live)return this.setState({msg:'Masih ada sesi lain yang aktif.'});this.setState({live:{k:c.id,code:Math.random().toString(36).slice(2,8).toUpperCase().padEnd(6,'7'),end:Date.now()+t.v*6e4,rec:{}},msg:'Sesi dibuka.'});},true)];}}
+else if(page==='ds-hadir'){const c=pick();if(c){const isLive=live&&live.k===c.id;
+const meet=this.field('Pertemuan','meet'+c.id,Array.from({length:c.n+(isLive?1:0)},(_,i)=>[String(i),'Pertemuan '+(i+1)]).reverse());o.fields.push(meet);const i=Number(meet.v),now=isLive&&i===c.n;
+o.tables=[table('Daftar kehadiran',['NIM','Nama','Presensi','Status (koreksi)'],meet.opts.length?this.members(c).map((m)=>{const n=m.v[0],r=now&&live.rec[n],v=now?(r?r.s:'-'):this.marks(c,n)[i];
+return row(n,m.v[1],v==='-'?'Belum presensi':'Sudah tercatat',{sel:true,l:'Status '+m.v[1],v,opts:opts([['-','Belum'],...Object.entries(ST)]),set:(e)=>{const x=e.target.value,cur=this.state;
+if(now){const rec={...cur.live.rec};if(x==='-')delete rec[n];else rec[n]={s:x,w:r?r.w:'Koreksi'};this.setState({live:{...cur.live,rec}});}
+else this.setState({kls:cur.kls.map((k)=>{if(k.id!==c.id)return k;const a=this.marks(k,n);a[i]=x;return{...k,h:{...k.h,[n]:a}};})});}});}):[])];}}
+else if(page==='ds-rekap'){const c=pick();if(c){const head=['NIM','Nama',...Array.from({length:c.n},(_,i)=>'P'+(i+1)),'Persentase'],rows=recap(c);o.sub=label(c);
+o.buttons=[this.btn('Unduh laporan',()=>this.report('Rekap '+label(c),head,rows),true),this.btn('Cetak laporan',()=>this.report('Rekap '+label(c),head,rows,true))];o.tables=[table('Rekap per pertemuan',head,rows.map((r)=>row(...r)))];}}
+else{const open=lk&&mine.includes(lk),done=open&&live.rec[me];
+if(page==='mh-dash'){o.title='Home';o.sub='Halo, '+name;o.stats=mine.map((c)=>st(c.v[1],pct(this.marks(c,me))));
+o.msg=open?'Sesi aktif: '+lk.v[1]+' · sisa '+clock+(done?' · sudah presensi':''):'Tidak ada sesi presensi aktif.';
+if(open&&!done)o.buttons=[this.btn('Input kode presensi',()=>this.go('mh-input'),true)];o.tables=[table('Jadwal kuliah',['Mata kuliah','Dosen','Jadwal'],mine.map((c)=>row(c.v[1],c.v[2],c.v[3])))];}
+else if(page==='mh-input'){o.sub=open?lk.v[1]+' · sisa '+clock:'Masukkan kode dari dosen. Contoh kedaluwarsa: OLD123';o.fields=[this.field('Kode sesi','kode')];
+o.buttons=[this.btn('Kirim presensi',()=>{const cur=this.state,l=cur.live,k=(cur.f.kode||'').trim().toUpperCase();let msg;
+if(cur.old.includes(k)||(l&&k===l.code&&Date.now()>l.end))msg='Kode kedaluwarsa. Sesi sudah ditutup.';
+else if(!l||k!==l.code||!mine.some((c)=>c.id===l.k))msg='Kode salah. Periksa kembali.';
+else if(l.rec[me])msg='Kode benar, tetapi Anda sudah presensi di sesi ini.';
+else{const w=new Date().toTimeString().slice(0,5).replace(':','.');this.setState({live:{...l,rec:{...l.rec,[me]:{s:'H',w}}}});msg='Kode benar. Presensi berhasil pukul '+w+'.';}
+this.setState({msg});},true)];}
+else{o.title='Riwayat Presensi';const fm=this.field('Mata kuliah','rm',[['all','Semua'],...mine.map((c)=>[c.id,c.v[1]])]);o.fields=[fm];const list=mine.filter((c)=>fm.v==='all'||c.id===fm.v);
+o.stats=list.map((c)=>st(c.v[1],pct(this.marks(c,me))));const rows=[];list.forEach((c)=>{this.marks(c,me).forEach((x,i)=>rows.push([date(c.base,i),c.v[1],c.v[2],i+1,s.times[c.id+me+i]||(x==='H'?c.v[3].slice(-5):'-'),ST[x]||'-']));const r=open&&c.id===lk.id&&live.rec[me];if(r)rows.push([date(c.base,c.n),c.v[1],c.v[2],c.n+1,r.w,ST[r.s]]);});
+o.tables=[table('Riwayat',['Tanggal','Mata kuliah','Dosen','Pertemuan','Waktu','Status'],rows.sort((a,b)=>b[0].localeCompare(a[0])).map((r)=>row(...r)))];}}
+
+const avg=(c)=>pct(this.members(c).flatMap((m)=>this.marks(c,m.v[0])));
+const bar=(l,n)=>({l,n,w:{width:n==='-'?'0%':n}});
+if(page==='ad-dash'){const all=s.kls.flatMap((c)=>this.members(c).flatMap((m)=>this.marks(c,m.v[0])));
+o.banner={label:'Rata-rata kehadiran seluruh kelas',big:pct(all),note:s.akun.length+' akun pengguna terdaftar',cta:'Lihat laporan presensi',go:()=>this.go('ad-lap')};
+o.barsTitle='Kehadiran per mata kuliah';o.bars=s.kls.map((c)=>bar(label(c),avg(c)));
+o.tables=[table('Kelas dan dosen pengampu',['Kelas','Mata kuliah','Dosen','Jadwal'],s.kls.map((c)=>row(...c.v)))];}
+if(page==='ds-dash'){const on=lk&&mine.includes(lk);
+o.banner={label:on?'Sesi aktif · '+label(lk):'Belum ada sesi aktif',big:on?live.code:'—',note:on?'Sisa '+clock+' · '+Object.keys(live.rec).length+' dari '+this.members(lk).length+' mahasiswa presensi':'Buka sesi untuk membuat kode',cta:'Kelola sesi presensi',go:()=>this.go('ds-sesi')};
+o.barsTitle='Persentase kehadiran mahasiswa';o.bars=mine.flatMap((c)=>this.members(c).map((m)=>bar(m.v[1],pct(this.marks(c,m.v[0])))));}
+if(page==='mh-dash'){const on=lk&&mine.includes(lk),done=on&&live.rec[me];
+o.msg='';o.buttons=null;o.stats=['H','I','S','A'].map((k)=>st(ST[k],mine.flatMap((c)=>this.marks(c,me)).filter((x)=>x===k).length));
+o.banner={label:on?'Sesi presensi aktif · '+lk.v[1]:'Tidak ada sesi presensi aktif',big:on?(done?'Sudah presensi':'Sisa '+clock):'—',note:name+' · '+me,cta:on&&!done?'Input kode presensi':'Lihat riwayat',go:()=>this.go(on&&!done?'mh-input':'mh-riw')};
+o.barsTitle='Kehadiran per mata kuliah';o.bars=mine.map((c)=>bar(c.v[1],pct(this.marks(c,me))));}
+const rest=MENU[role].filter((x)=>!TABS.some((y)=>y[0]===x[0])&&!x[0].endsWith('-profil')&&x[0]!=='ds-izin');
+o.tabs=TABS.map(([p,t])=>({t,d:ICON[p.slice(3)],c:(p===page?'tab on':'tab')+(p==='mh-input'?' kode':''),go:()=>this.go(p)}));
+if(rest.length)o.tabs.push({t:'Lainnya',d:ICON.more,c:s.more||rest.some((x)=>x[0]===page)?'tab on':'tab',go:()=>this.setState({more:!this.state.more})});
+o.more=s.more&&rest.length?rest.map(([p,t])=>({t,c:p===page?'btn pri':'btn',go:()=>this.go(p)})):null;
+o.frame=s.hp?'phone':'';o.scroll=s.hp?'scroll':'';o.flipText=s.hp?'Kembali ke Desktop':'Lihat mode HP';o.flip=()=>this.setState({hp:!this.state.hp,more:false,open:false});
+const m=s.modal;if(m&&m.ent){o.modal={title:(m.id?'Edit ':'Tambah ')+ENT[m.ent][0],err:m.err,fields:ENT[m.ent][1].map((l,i)=>({l,type:'text',v:m.v[i],sel:!!m.choices[i],inp:!m.choices[i],opts:opts(m.choices[i]||[]),set:(e)=>{const v=[...this.state.modal.v];v[i]=e.target.value;this.setState({modal:{...this.state.modal,v,err:''}});}})),buttons:[this.btn('Simpan',()=>this.save(),true),this.btn('Batal',()=>this.setState({modal:null}))]};}else o.modal=m;
+o.tables=o.tables.map((t)=>({...t,rows:t.rows.map((r)=>({cells:r.cells.map((c,i)=>({...c,h:t.head[i]}))}))}));
+const running=(c)=>!!live&&live.k===c.id;
+const flag=(on)=>({badge:on?'badge live':'badge',flag:on?'● Sesi presensi aktif':'○ Sesi tidak aktif'});
+if(o.banner){const off=role!=='Admin'&&!(lk&&mine.includes(lk));o.banner={...o.banner,c:off?'banner off':'banner'};}
+if(page==='ds-sesi'||page==='mh-input'){const on=!!lk&&mine.includes(lk);
+o.status={...flag(on),c:on?'state live':'state',title:on?label(lk)+' · Pertemuan '+(lk.n+1):'Belum ada sesi yang dibuka',note:on?'Sisa waktu '+clock:role==='Dosen'?'Pilih kelas dan batas waktu, lalu buka sesi.':'Tunggu dosen membuka sesi dan membagikan kode.'};}
+if(page.endsWith('-dash')){const list=role==='Admin'?s.kls:mine;o.tables=[];if(role==='Mahasiswa')o.bars=null;
+o.linksTitle=role==='Admin'?'Hubungan kelas, dosen, dan mahasiswa':role==='Dosen'?'Kelas yang diajar':'Kelas yang diikuti';
+o.links=list.map((c)=>({...flag(running(c)),mk:c.v[1],kelas:c.v[0],dosen:c.v[2],jadwal:c.v[3],metric:role==='Mahasiswa'?'Kehadiran Anda':'Kehadiran kelas',value:role==='Mahasiswa'?pct(this.marks(c,me)):avg(c),people:role==='Mahasiswa'?[name+' (Anda)']:this.members(c).map((m)=>m.v[1])}));}
+if(page==='mh-dash'){const on=!!lk&&mine.includes(lk),done=on&&!!live.rec[me],all=mine.flatMap((c)=>this.marks(c,me)),h=all.filter((x)=>x==='H').length,n=all.length,p=pct(all),part=(v)=>n?Math.round(v/n*100)+'%':'0%';
+o.banner=o.stats=o.links=o.bars=o.buttons=null;o.msg='';o.title='Home';
+const DAYS=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const recent=mine.flatMap((c)=>this.marks(c,me).map((x,i)=>({iso:date(c.base,i),mk:c.v[1],time:s.times[c.id+me+i]||(x==='H'?c.v[3].slice(-5):'Tanpa waktu'),k:x})));
+if(done)recent.push({iso:date(lk.base,lk.n),mk:lk.v[1],time:live.rec[me].w,k:live.rec[me].s});
+o.d={flag:on?'● Sesi presensi aktif':'○ Tidak ada sesi aktif',mk:on?lk.v[1]:'Belum ada kelas yang membuka presensi',info:on?lk.v[2]+' · Kelas '+lk.v[0]+' · Pertemuan '+(lk.n+1):'Tombol kode tetap bisa dipakai setelah dosen membuka sesi.',clockLabel:on?'Sisa waktu presensi':'Status',clock:on?clock:'—',state:done?'Anda sudah tercatat hadir.':on?'Anda belum melakukan presensi.':'Menunggu sesi dari dosen.',go:()=>this.go('mh-input'),all:()=>this.go('mh-riw'),
+kpi:[{l:'Persentase Kehadiran',n:p,w:p==='-'?'0%':p,d:'M4 19h16M7 15v-4M12 15V6M17 15V9'},{l:'Total Hadir',n:h,w:part(h),d:'M5 12l5 5 9-10'},{l:'Jumlah Pertemuan',n,w:n?'100%':'0%',d:'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5'},{l:'Ketidakhadiran',n:n-h,w:part(n-h),d:'M6 6l12 12M18 6L6 18'}],
+days:DAYS.map((day)=>({day,items:mine.filter((c)=>c.v[3].startsWith(day)).map((c)=>({mk:c.v[1],dosen:c.v[2],kelas:c.v[0],time:c.v[3].slice(day.length+1),meet:c.n+(running(c)?1:0),p:pct(this.marks(c,me))}))})).filter((x)=>x.items.length),
+recent:recent.sort((a,b)=>b.iso.localeCompare(a.iso)).slice(0,5).map((r)=>({mk:r.mk,time:r.time,date:r.iso.split('-').reverse().join('/'),st:ST[r.k]||'-',c:'st '+r.k}))};}
+o.me={name,nim:me,init:name.split(' ').slice(-2).map((w)=>w[0]).join('')};o.prof=!!s.prof;o.profOpen=s.prof?'true':'false';o.profToggle=()=>this.setState({prof:!this.state.prof});o.showHead=page!=='mh-dash';o.menu=o.menu.map((m,i)=>({...m,d:ICON[MENU[role][i][0].slice(3)]}));
+if(page==='mh-input'){const f0=o.fields[0],send=o.buttons[0].go,res=s.msg;o.title='Kode Presensi';o.sub='Presensi dengan kode sesi';o.kode={v:f0.v,set:f0.set,go:send,res,cls:res.startsWith('Kode benar')?'res':'res bad'};o.fields=null;o.buttons=null;o.msg='';}
+if(page==='mh-izin'){const list=s.izin||[['Izin','Pemrograman Web','2026-12-16','Keperluan keluarga','surat-keluarga.pdf','Disetujui'],['Sakit','Basis Data','2026-12-22','Demam','—','Ditolak'],['Sakit','Manajemen Proyek PL','2026-12-26','Kontrol ke klinik','surat-klinik.jpg','Menunggu']];
+const show=(d)=>d.split('-').reverse().join('/');
+const jenis=this.field('Jenis pengajuan','ij',['Izin','Sakit']),mk=this.field('Mata kuliah','imk',mine.map((c)=>c.v[1])),c=mine.find((x)=>x.v[1]===mk.v)||mine[0];
+const tgl=this.field('Tanggal pertemuan','itg',c?Array.from({length:c.n+1},(_,i)=>[date(c.base,i),'Pertemuan '+(i+1)+' · '+show(date(c.base,i))]).reverse():[]),al=this.field('Alasan','ial');
+o.title='Izin';o.stats=o.fields=o.buttons=null;o.tables=[];o.msg='';o.sub='Ajukan izin atau sakit dan pantau statusnya';
+o.iz={jenis,mk,tgl,alasan:al,res:s.msg,file:(e)=>this.setState({f:{...this.state.f,ifile:e.target.files[0]?e.target.files[0].name:''}}),
+send:(e)=>{const x=this.state.f,why=(x.ial||'').trim();if(!c||!why)return this.setState({msg:'Alasan wajib diisi.'});
+const d=tgl.opts.some((p)=>p.v===tgl.v)?tgl.v:tgl.opts[0].v;if(list.some((r)=>r[1]===c.v[1]&&r[2]===d&&r[5]!=='Ditolak'))return this.setState({msg:'Sudah ada pengajuan untuk pertemuan ini.'});
+const card=e.target.closest('.card'),inp=card&&card.querySelector('input[type=file]');if(inp)inp.value='';
+this.setState({izin:[[jenis.v,c.v[1],d,why,x.ifile||'—','Menunggu'],...list],f:{},msg:'Pengajuan terkirim. Status: Menunggu.'});},
+list:list.map((r)=>({jenis:r[0],mk:r[1],tgl:show(r[2]),alasan:r[3],bukti:r[4],st:r[5],c:'st '+({Menunggu:'M',Disetujui:'D',Ditolak:'T'})[r[5]]}))};}
+if(page==='mh-riw'&&mine.length){const MATERI={'Manajemen Proyek PL':['Pengantar manajemen proyek','Project charter','Work Breakdown Structure','Penjadwalan dan Gantt chart','Estimasi biaya (RAB)','Manajemen risiko'],'Basis Data':['Konsep basis data','Model ERD','Normalisasi','SQL dasar','Join dan relasi','Transaksi'],'Pemrograman Web':['HTML semantik','CSS layout','JavaScript dasar','Formulir dan validasi','PHP dasar','Koneksi MySQL']};
+const set=(k)=>(e)=>this.setState({f:{...this.state.f,[k]:e.target.value,rp:0}});
+const c=mine.find((x)=>x.id===f.rc)||mine.find((x)=>x.v[1]==='Basis Data')||mine[0],info=s.mk.find((m)=>m.v[1]===c.v[1]);const marks=this.marks(c,me),count=(k)=>marks.filter((x)=>x===k).length,p=pct(marks),ok=p!=='-'&&parseInt(p,10)>=75;
+const show=(d)=>d.split('-').reverse().join('/');
+const item=(x,i,w,open)=>({n:i+1,tgl:show(date(c.base,i)),materi:(MATERI[c.v[1]]||[])[i]||'Materi pertemuan '+(i+1),k:x,st:(ST[x]||'-')+(open?' (sesi berjalan)':''),c:'st '+x,jam:x==='H'?w||c.v[3].slice(-5):'—',cara:x==='H'?(w==='Koreksi'?'Koreksi dosen':'Kode sesi'):'Dicatat dosen'});
+const all=marks.map((x,i)=>item(x,i,s.times[c.id+me+i]));if(lk&&lk.id===c.id&&live.rec[me])all.push(item(live.rec[me].s,c.n,live.rec[me].w,true));
+const q=(f.rq||'').toLowerCase(),fs=f.rs||'all';const list=all.reverse().filter((r)=>(fs==='all'||r.k===fs)&&(r.materi+' '+r.tgl+' pertemuan '+r.n).toLowerCase().includes(q));
+const size=4,total=Math.max(1,Math.ceil(list.length/size)),cur=Math.min(f.rp||0,total-1),to=(i)=>()=>this.setState({f:{...this.state.f,rp:Math.max(0,Math.min(total-1,i))}});
+const head=['Pertemuan','Tanggal','Materi','Status','Waktu masuk','Metode'],csv=list.map((r)=>[r.n,r.tgl,r.materi,r.st,r.jam,r.cara]),title='Rekap '+c.v[1]+' - '+name+' ('+me+')';
+const mk={v:c.id,set:set('rc'),opts:opts(mine.map((x)=>[x.id,x.v[1]]))};
+o.stats=o.fields=o.buttons=null;o.tables=[];o.msg='';o.showHead=false;
+o.rw={mk,st:{v:fs,set:set('rs'),opts:opts([['all','Semua status'],...Object.entries(ST)])},q:{v:f.rq||'',set:set('rq')},kode:info?info.v[0]:'-',nama:c.v[1],dosen:c.v[2],kelas:c.v[0],sks:(info?info.v[2]:'-')+' SKS',jadwal:c.v[3],
+pct:p==='-'?'0%':p,okText:ok?'✓ Memenuhi syarat':'✕ Belum memenuhi',okCls:ok?'st H':'st A',barCls:ok?'ok':'no',basis:count('H')+' hadir dari '+marks.length+' pertemuan selesai',
+stat:[['H','Total Hadir','M5 12l5 5 9-10'],['I','Total Izin','M6 3h9l4 4v14H6zM9 12h7M9 16h5'],['S','Total Sakit','M12 5v14M5 12h14'],['A','Total Alfa','M6 6l12 12M18 6L6 18']].map(([k,l,d])=>({c:k,l,d,n:count(k)})),
+rows:list.slice(cur*size,cur*size+size),kosong:!list.length,info:list.length?'Menampilkan '+(cur*size+1)+'–'+Math.min(list.length,(cur+1)*size)+' dari '+list.length+' data':'0 data',
+pages:[{t:'‹',a:'Halaman sebelumnya',c:'btn',go:to(cur-1)},...Array.from({length:total},(_,i)=>({t:i+1,a:'Halaman '+(i+1),c:i===cur?'btn pri':'btn',go:to(i)})),{t:'›',a:'Halaman berikutnya',c:'btn',go:to(cur+1)}],
+unduh:()=>this.report(title,head,csv),cetak:()=>this.report(title,head,csv,true)};}
+if(o.iz){o.showHead=false;o.iz.sum=[['Menunggu','M'],['Disetujui','D'],['Ditolak','T']].map(([l,k])=>({l,c:'st '+k,n:o.iz.list.filter((r)=>r.st===l).length}));}
+if(o.kode){const on=!!lk&&mine.includes(lk),done=on&&!!live.rec[me];o.showHead=false;o.status=null;
+o.kode={...o.kode,flag:on?'● Sesi presensi aktif':'○ Tidak ada sesi aktif',mk:on?lk.v[1]:'Menunggu sesi dibuka',info:on?lk.v[2]+' · Kelas '+lk.v[0]+' · Pertemuan '+(lk.n+1):'Kode tersedia setelah dosen membuka sesi.',clock:on?clock:'—',state:done?'Anda sudah tercatat hadir.':on?'Anda belum melakukan presensi.':'Tidak ada presensi yang perlu diisi.'};}
+const prof=s.profil||{email:'24ti087@contoh.ac.id',hp:'081200000000'};
+o.editProfil=()=>this.setState({prof:false,f:{pe:prof.email,ph:prof.hp},modal:{profil:true,err:''}});
+if(s.modal&&s.modal.profil){const shut=()=>this.setState({modal:null,f:{}});
+o.modal={title:'Edit profil',text:name+' · '+me+' (nama dan NIM diubah oleh admin)',err:s.modal.err,fields:[this.field('Email','pe',null,'email'),this.field('Nomor HP','ph',null,'tel'),this.field('Kata sandi baru (opsional)','pw',null,'password')],
+buttons:[this.btn('Simpan',()=>{const x=this.state.f,email=(x.pe||'').trim(),hp=(x.ph||'').trim(),pw=x.pw||'';const fail=(err)=>this.setState({modal:{profil:true,err}});
+if(!/^\S+@\S+\.\S+$/.test(email))return fail('Format email belum benar.');if(!/^\d{10,15}$/.test(hp))return fail('Nomor HP harus 10–15 angka.');if(pw&&pw.length<6)return fail('Kata sandi minimal 6 karakter.');
+this.setState({profil:{email,hp},akun:pw?this.state.akun.map((a)=>a.v[0]===me?{...a,v:[a.v[0],a.v[1],a.v[2],pw]}:a):this.state.akun,modal:null,f:{}});},true),this.btn('Batal',shut)]};}
+if(o.isLogin){const st=this.state,u=st.f.u||'',pw=st.f.p||'',e=st.lg||{},show=!!st.eye;
+const put=(k)=>(ev)=>this.setState({f:{...this.state.f,[k]:ev.target.value},lg:null});
+const submit=()=>{const x=this.state.f,id=(x.u||'').trim(),pass=x.p||'';if(!id||!pass)return this.setState({lg:{eu:id?'':'NIM atau username wajib diisi.',ep:pass?'':'Kata sandi wajib diisi.'}});
+const a=this.state.akun.find((y)=>y.v[0]===id&&y.v[3]===pass&&y.v[2]===role);if(!a)return this.setState({lg:{err:'Akun atau kata sandi salah. Periksa kembali.'}});this.setState({user:a.v[0],lg:null,eye:false});this.go({Admin:'ad-dash',Dosen:'ds-dash',Mahasiswa:'mh-dash'}[role]);};
+o.lg={u,p:pw,setU:put('u'),setP:put('p'),err:e.err||'',eu:e.eu||'',ep:e.ep||'',uc:e.eu||e.err?'inw bad':'inw',pc:e.ep||e.err?'inw bad':'inw',type:show?'text':'password',eyeLabel:show?'Sembunyikan kata sandi':'Tampilkan kata sandi',eye:()=>this.setState({eye:!this.state.eye}),
+icon:show?'M3 3l18 18M10 6a9 9 0 0111 6 12 12 0 01-3 4M6 8a12 12 0 00-3 4c2 4 5 6 9 6 1 0 2 0 3-1':'M3 12c2-4 5-6 9-6s7 2 9 6c-2 4-5 6-9 6s-7-2-9-6zM12 15a3 3 0 100-6 3 3 0 000 6z',submit,key:(ev)=>{if(ev.key==='Enter')submit();}};}
+{const s2=this.state,uid=me,saved=(s2.profil2||{})[uid]||{email:'24ti087@contoh.ac.id',hp:'081200000000',foto:''},bg=(u)=>u?{backgroundImage:'url("'+u+'")'}:{};
+o.foto=bg(saved.foto);o.goProfil=()=>{this.go('mh-profil');};
+const ini=(n)=>n.trim().split(/\s+/).slice(-2).map((w)=>w[0]||'').join('').toUpperCase();o.avText=saved.foto?'':ini(name);
+if(page==='mh-profil'){const d=s2.edit,er=(d&&d.err)||{};
+const put=(k)=>(e)=>{const x=this.state.edit;this.setState({edit:{...x,[k]:e.target.value,err:{...x.err,[k]:''}}});};
+o.title='Profil Saya';o.sub='Kelola informasi akun Anda';o.showHead=false;o.fields=o.stats=o.buttons=o.links=o.bars=o.status=o.banner=null;o.tables=[];o.msg='';
+o.pf={view:!d,editing:!!d,ok:!d&&s2.tersimpan,uid,idLabel:'NIM',status:'Mahasiswa Aktif',name,foto:bg(d?d.foto:saved.foto),init:(d?d.foto:saved.foto)?'':ini(name),fotoErr:er.foto||'',
+items:[['Nama lengkap',name,'M12 21a9 9 0 100-18 9 9 0 000 18zM12 13a3 3 0 100-6 3 3 0 000 6zM6 18c1-3 11-3 12 0'],['NIM',uid,'M4 5h16v14H4zM8 10h4M8 14h8'],['Username',uid,'M16 12a4 4 0 11-8 0 4 4 0 018 0zM16 12v2a3 3 0 006 0v-2a10 10 0 10-4 8'],['Email',saved.email,'M3 6h18v12H3zM3 7l9 6 9-6'],['Nomor telepon',saved.hp,'M6 3h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z'],['Program studi','Teknik Informatika','M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'],['Status','Mahasiswa Aktif','M5 12l5 5 9-10']].map(([l,v,p])=>({l,v,d:p})),
+mulai:()=>this.setState({tersimpan:false,edit:{nama:name,email:saved.email,hp:saved.hp,foto:saved.foto,err:{}}}),batal:()=>this.setState({edit:null}),
+nama:{v:d?d.nama:'',set:put('nama'),err:er.nama||''},email:{v:d?d.email:'',set:put('email'),err:er.email||''},hp:{v:d?d.hp:'',set:put('hp'),err:er.hp||''},
+file:(e)=>{const file=e.target.files[0];if(!file)return;const bad=(m)=>this.setState({edit:{...this.state.edit,err:{...this.state.edit.err,foto:m}}});if(!file.type.startsWith('image/'))return bad('Pilih berkas gambar.');if(file.size>2097152)return bad('Ukuran foto maksimal 2 MB.');const r=new FileReader();r.onload=()=>this.setState({edit:{...this.state.edit,foto:r.result,err:{...this.state.edit.err,foto:''}}});r.readAsDataURL(file);},
+simpan:()=>{const x=this.state.edit,nama=x.nama.trim(),email=x.email.trim(),hp=x.hp.trim(),err={};
+if(nama.length<3)err.nama='Nama lengkap minimal 3 karakter.';if(!/^\S+@\S+\.\S+$/.test(email))err.email='Masukkan email yang benar, misalnya nama@kampus.ac.id.';if(!/^\d{10,15}$/.test(hp))err.hp='Nomor telepon harus 10–15 angka.';
+if(Object.keys(err).length)return this.setState({edit:{...x,err}});const c=this.state;
+this.setState({edit:null,tersimpan:true,profil2:{...c.profil2,[uid]:{email,hp,foto:x.foto}},akun:c.akun.map((a)=>a.v[0]===uid?{...a,v:[uid,nama,a.v[2],a.v[3]]}:a),mhs:c.mhs.map((m)=>m.v[0]===uid?{...m,v:m.v.map((val,i)=>i===1?nama:val)}:m),kls:c.kls.map((k)=>'Mahasiswa'==='Dosen'&&k.v[2]===name?{...k,v:k.v.map((val,i)=>i===2?nama:val)}:k)});}};}}
+if(o.kode){const g=!!s.gps,send=o.kode.go;
+o.kode={...o.kode,go:()=>{if(!this.state.gps)return this.setState({msg:'Aktifkan GPS / lokasi terlebih dahulu.'});send();},
+gps:{c:g?'gps on':'gps',t:g?'● Lokasi aktif':'○ Lokasi belum aktif',d:g?'Simulasi prototipe: posisi tidak benar-benar dibaca.':'Wajib diaktifkan sebelum konfirmasi presensi.',b:g?'Matikan lokasi':'Aktifkan GPS / Lokasi',p:g?'true':'false',go:()=>this.setState({gps:!this.state.gps,msg:''})}};}
+return o;}}
+</script></body></html>
