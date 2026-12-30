@@ -11,7 +11,7 @@
     </div>
     <div>
         <h1>Dashboard Admin</h1>
-        <p class="ujmk-sub">Ringkasan data akademik dan monitoring seluruh program studi (Fondasi Tahap 1).</p>
+        <p class="ujmk-sub">Ringkasan data akademik dan monitoring seluruh program studi (Tahap 2: Data Master Aktif).</p>
     </div>
 </div>
 
@@ -21,22 +21,27 @@
         <p class="ujmk-kpi-big">{{ $rataKehadiran }}%</p>
         <p>{{ $stats['akun'] }} akun pengguna terdaftar · {{ $stats['prodi'] }} program studi</p>
     </div>
-    <a href="{{ route('admin.modul', 'laporan') }}" class="ujmk-btn" style="border:0;color:#4A0B1F;">Lihat laporan &amp; EWS</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('admin.jadwal.index') }}" class="ujmk-btn" style="border:0;color:#4A0B1F;">Kelola Jadwal</a>
+        <a href="{{ route('admin.modul', 'laporan') }}" class="ujmk-btn" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff;">Laporan &amp; EWS</a>
+    </div>
 </div>
 
 <div class="row g-3">
     @foreach ([
-        ['label' => 'Mahasiswa', 'value' => $stats['mahasiswa']],
-        ['label' => 'Dosen', 'value' => $stats['dosen']],
-        ['label' => 'Program Studi', 'value' => $stats['prodi']],
-        ['label' => 'Mata Kuliah', 'value' => $stats['mata_kuliah']],
-        ['label' => 'Kelas', 'value' => $stats['kelas']],
+        ['label' => 'Mahasiswa', 'value' => $stats['mahasiswa'], 'route' => route('admin.mahasiswa.index')],
+        ['label' => 'Dosen', 'value' => $stats['dosen'], 'route' => route('admin.dosen.index')],
+        ['label' => 'Program Studi', 'value' => $stats['prodi'], 'route' => route('admin.program-studi.index')],
+        ['label' => 'Mata Kuliah', 'value' => $stats['mata_kuliah'], 'route' => route('admin.mata-kuliah.index')],
+        ['label' => 'Kelas', 'value' => $stats['kelas'], 'route' => route('admin.kelas.index')],
     ] as $card)
         <div class="col-6 col-md-4 col-xl">
-            <div class="ujmk-card ujmk-stat h-100">
-                <p class="ujmk-sub small">{{ $card['label'] }}</p>
-                <p class="ujmk-num">{{ $card['value'] }}</p>
-            </div>
+            <a href="{{ $card['route'] }}" class="ujmk-stat-link h-100">
+                <div class="ujmk-card ujmk-stat h-100">
+                    <p class="ujmk-sub small">{{ $card['label'] }}</p>
+                    <p class="ujmk-num">{{ $card['value'] }}</p>
+                </div>
+            </a>
         </div>
     @endforeach
 </div>

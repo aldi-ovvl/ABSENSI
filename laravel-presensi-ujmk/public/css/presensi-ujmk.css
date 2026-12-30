@@ -751,3 +751,224 @@ button, input, select, textarea { font: inherit; }
   .ujmk-day { grid-template-columns: 1fr; gap: 4px; }
   .ujmk-day > strong { padding-top: 4px; }
 }
+
+/* Tahap 2 — Admin Master Data CRUD */
+.ujmk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ujmk-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.ujmk-input,
+.ujmk-select,
+.ujmk-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ujmk-border);
+  background: #fff;
+  color: var(--ujmk-ink);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ujmk-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.ujmk-input:focus,
+.ujmk-select:focus,
+.ujmk-textarea:focus {
+  border-color: var(--ujmk-maroon);
+  box-shadow: 0 0 0 3px rgba(138, 21, 56, 0.12);
+}
+
+.ujmk-input.is-invalid,
+.ujmk-select.is-invalid,
+.ujmk-textarea.is-invalid {
+  border-color: #D64545;
+}
+
+.ujmk-btn-sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.ujmk-btn-danger {
+  border-color: #F6C7C7;
+  background: #FEF2F2;
+  color: var(--ujmk-bad-text);
+}
+
+.ujmk-btn-danger:hover {
+  background: #FDE8E8;
+  color: #7F1D1D;
+}
+
+.ujmk-btn-warn {
+  border-color: #F3D97C;
+  background: #FFF9DB;
+  color: var(--ujmk-warn-text);
+}
+
+.ujmk-btn-warn:hover {
+  background: #FFF3BF;
+  color: #5C4300;
+}
+
+.ujmk-btn-ok {
+  border-color: #A7E3C0;
+  background: #ECFDF3;
+  color: var(--ujmk-ok-text);
+}
+
+.ujmk-btn-ok:hover {
+  background: #DCF7E6;
+  color: #0D4F2D;
+}
+
+.ujmk-table th {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  color: var(--ujmk-muted);
+  background: var(--ujmk-blush);
+  border-bottom: 1px solid var(--ujmk-border);
+  white-space: nowrap;
+  padding: 11px 12px;
+}
+
+.ujmk-table td {
+  padding: 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid #F7E4EA;
+  font-size: 14px;
+}
+
+.ujmk-table tbody tr:hover td {
+  background: #FFF7F9;
+}
+
+.ujmk-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ujmk-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ujmk-status-pill.aktif,
+.ujmk-status-pill.admin {
+  background: var(--ujmk-ok-bg);
+  color: var(--ujmk-ok-text);
+}
+
+.ujmk-status-pill.nonaktif,
+.ujmk-status-pill.keluar {
+  background: var(--ujmk-bad-bg);
+  color: var(--ujmk-bad-text);
+}
+
+.ujmk-status-pill.cuti,
+.ujmk-status-pill.mengulang,
+.ujmk-status-pill.dosen {
+  background: var(--ujmk-warn-bg);
+  color: var(--ujmk-warn-text);
+}
+
+.ujmk-status-pill.lulus,
+.ujmk-status-pill.mahasiswa {
+  background: var(--ujmk-info-bg);
+  color: var(--ujmk-info-text);
+}
+
+.ujmk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.ujmk-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.ujmk-detail-item small {
+  display: block;
+  color: var(--ujmk-muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.ujmk-detail-item strong {
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.ujmk-stat-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ujmk-stat-link:hover .ujmk-card {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(138, 21, 56, 0.14);
+}
+
+.ujmk-pagination .pagination {
+  margin-bottom: 0;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ujmk-pagination .page-link {
+  border-radius: 10px;
+  border-color: var(--ujmk-border);
+  color: var(--ujmk-ink);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ujmk-pagination .page-item.active .page-link {
+  background: linear-gradient(100deg, var(--ujmk-maroon), var(--ujmk-rose-dark));
+  border-color: var(--ujmk-maroon);
+  color: #fff;
+}
+
+@media (max-width: 767.98px) {
+  .ujmk-more-menu {
+    max-height: 62vh;
+    overflow-y: auto;
+  }
+  .ujmk-toolbar .ujmk-btn-primary {
+    width: 100%;
+  }
+}
+

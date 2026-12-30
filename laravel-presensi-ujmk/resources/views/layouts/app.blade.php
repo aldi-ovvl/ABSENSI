@@ -23,12 +23,15 @@
     $menuItems = match ($user->role) {
         'admin' => [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'short' => 'Home', 'route' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard'), 'icon' => 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
-            ['key' => 'mahasiswa', 'label' => 'Data Mahasiswa', 'short' => 'Mahasiswa', 'route' => route('admin.modul', 'mahasiswa'), 'active' => request()->is('admin/modul/mahasiswa'), 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
-            ['key' => 'dosen', 'label' => 'Data Dosen', 'short' => 'Dosen', 'route' => route('admin.modul', 'dosen'), 'active' => request()->is('admin/modul/dosen'), 'icon' => 'M3 4h18v12H3zM8 21h8M12 16v5'],
-            ['key' => 'program-studi', 'label' => 'Program Studi', 'short' => 'Prodi', 'route' => route('admin.modul', 'program-studi'), 'active' => request()->is('admin/modul/program-studi'), 'icon' => 'M12 3l9 5-9 5-9-5 9-5zM5 10.5V16c0 2 3 4 7 4s7-2 7-4v-5.5'],
-            ['key' => 'mata-kuliah', 'label' => 'Mata Kuliah', 'short' => 'Matkul', 'route' => route('admin.modul', 'mata-kuliah'), 'active' => request()->is('admin/modul/mata-kuliah'), 'icon' => 'M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zM4 19a2 2 0 012-2h13'],
-            ['key' => 'kelas', 'label' => 'Kelas', 'short' => 'Kelas', 'route' => route('admin.modul', 'kelas'), 'active' => request()->is('admin/modul/kelas'), 'icon' => 'M3 21h18M5 21V5h14v16M9 9h2M13 9h2M9 13h2M13 13h2'],
-            ['key' => 'akun', 'label' => 'Akun Pengguna', 'short' => 'Akun', 'route' => route('admin.modul', 'akun'), 'active' => request()->is('admin/modul/akun'), 'icon' => 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4'],
+            ['key' => 'program-studi', 'label' => 'Program Studi', 'short' => 'Prodi', 'route' => route('admin.program-studi.index'), 'active' => request()->routeIs('admin.program-studi.*'), 'icon' => 'M12 3l9 5-9 5-9-5 9-5zM5 10.5V16c0 2 3 4 7 4s7-2 7-4v-5.5'],
+            ['key' => 'kelas', 'label' => 'Kelas', 'short' => 'Kelas', 'route' => route('admin.kelas.index'), 'active' => request()->routeIs('admin.kelas.*'), 'icon' => 'M3 21h18M5 21V5h14v16M9 9h2M13 9h2M9 13h2M13 13h2'],
+            ['key' => 'mahasiswa', 'label' => 'Data Mahasiswa', 'short' => 'Mahasiswa', 'route' => route('admin.mahasiswa.index'), 'active' => request()->routeIs('admin.mahasiswa.*'), 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
+            ['key' => 'dosen', 'label' => 'Data Dosen', 'short' => 'Dosen', 'route' => route('admin.dosen.index'), 'active' => request()->routeIs('admin.dosen.*'), 'icon' => 'M3 4h18v12H3zM8 21h8M12 16v5'],
+            ['key' => 'mata-kuliah', 'label' => 'Mata Kuliah', 'short' => 'Matkul', 'route' => route('admin.mata-kuliah.index'), 'active' => request()->routeIs('admin.mata-kuliah.*'), 'icon' => 'M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zM4 19a2 2 0 012-2h13'],
+            ['key' => 'penugasan', 'label' => 'Penugasan Dosen', 'short' => 'Tugas', 'route' => route('admin.penugasan.index'), 'active' => request()->routeIs('admin.penugasan.*'), 'icon' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 14l2 2 4-4'],
+            ['key' => 'peserta-kelas', 'label' => 'Peserta Kelas', 'short' => 'Peserta', 'route' => route('admin.peserta-kelas.index'), 'active' => request()->routeIs('admin.peserta-kelas.*'), 'icon' => 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75'],
+            ['key' => 'jadwal', 'label' => 'Jadwal Kuliah', 'short' => 'Jadwal', 'route' => route('admin.jadwal.index'), 'active' => request()->routeIs('admin.jadwal.*'), 'icon' => 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z'],
+            ['key' => 'akun', 'label' => 'Akun Pengguna', 'short' => 'Akun', 'route' => route('admin.akun.index'), 'active' => request()->routeIs('admin.akun.*'), 'icon' => 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4'],
             ['key' => 'laporan', 'label' => 'Laporan & EWS', 'short' => 'Laporan', 'route' => route('admin.modul', 'laporan'), 'active' => request()->is('admin/modul/laporan') || request()->is('admin/modul/ews'), 'icon' => 'M6 3h9l4 4v14H6zM9 12h7M9 16h7'],
         ],
         'dosen' => [

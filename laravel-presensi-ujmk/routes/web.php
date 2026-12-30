@@ -1,6 +1,15 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\DosenController;
+use App\Http\Controllers\Admin\JadwalPerkuliahanController;
+use App\Http\Controllers\Admin\KelasController;
+use App\Http\Controllers\Admin\KelasMataKuliahController;
+use App\Http\Controllers\Admin\MahasiswaController;
+use App\Http\Controllers\Admin\MataKuliahController;
+use App\Http\Controllers\Admin\PesertaKelasController;
+use App\Http\Controllers\Admin\ProgramStudiController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
@@ -27,12 +36,73 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
 
-    // Area ADMIN (termasuk monitoring program studi & EWS)
+    // Area ADMIN (termasuk monitoring program studi & 9 modul CRUD data master Tahap 2)
     Route::prefix('admin')
         ->name('admin.')
         ->middleware(['role:admin', 'password.changed'])
         ->group(function () {
             Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+            // 1. Program Studi
+            Route::resource('program-studi', ProgramStudiController::class)
+                ->parameters(['program-studi' => 'programStudi']);
+            Route::patch('program-studi/{programStudi}/toggle-status', [ProgramStudiController::class, 'toggleStatus'])
+                ->name('program-studi.toggle-status');
+
+            // 2. Kelas
+            Route::resource('kelas', KelasController::class)
+                ->parameters(['kelas' => 'kelas']);
+            Route::patch('kelas/{kelas}/toggle-status', [KelasController::class, 'toggleStatus'])
+                ->name('kelas.toggle-status');
+
+            // 3. Mahasiswa
+            Route::resource('mahasiswa', MahasiswaController::class)
+                ->parameters(['mahasiswa' => 'mahasiswa']);
+            Route::patch('mahasiswa/{mahasiswa}/toggle-status', [MahasiswaController::class, 'toggleStatus'])
+                ->name('mahasiswa.toggle-status');
+
+            // 4. Dosen
+            Route::resource('dosen', DosenController::class)
+                ->parameters(['dosen' => 'dosen']);
+            Route::patch('dosen/{dosen}/toggle-status', [DosenController::class, 'toggleStatus'])
+                ->name('dosen.toggle-status');
+
+            // 5. Mata Kuliah
+            Route::resource('mata-kuliah', MataKuliahController::class)
+                ->parameters(['mata-kuliah' => 'mataKuliah']);
+            Route::patch('mata-kuliah/{mataKuliah}/toggle-status', [MataKuliahController::class, 'toggleStatus'])
+                ->name('mata-kuliah.toggle-status');
+
+            // 6. Penugasan Dosen ke Kelas (kelas_mata_kuliah)
+            Route::resource('penugasan', KelasMataKuliahController::class)
+                ->parameters(['penugasan' => 'penugasan']);
+            Route::patch('penugasan/{penugasan}/toggle-status', [KelasMataKuliahController::class, 'toggleStatus'])
+                ->name('penugasan.toggle-status');
+
+            // 7. Peserta Kelas (tanpa hard delete untuk menjaga riwayat)
+            Route::resource('peserta-kelas', PesertaKelasController::class)
+                ->except(['show', 'destroy'])
+                ->parameters(['peserta-kelas' => 'pesertaKelas']);
+            Route::patch('peserta-kelas/{pesertaKelas}/keluarkan', [PesertaKelasController::class, 'keluarkan'])
+                ->name('peserta-kelas.keluarkan');
+            Route::patch('peserta-kelas/{pesertaKelas}/aktifkan', [PesertaKelasController::class, 'aktifkan'])
+                ->name('peserta-kelas.aktifkan');
+
+            // 8. Jadwal Perkuliahan
+            Route::resource('jadwal', JadwalPerkuliahanController::class)
+                ->parameters(['jadwal' => 'jadwal']);
+            Route::patch('jadwal/{jadwal}/toggle-status', [JadwalPerkuliahanController::class, 'toggleStatus'])
+                ->name('jadwal.toggle-status');
+
+            // 9. Akun Pengguna
+            Route::resource('akun', UserController::class)
+                ->parameters(['akun' => 'akun']);
+            Route::patch('akun/{akun}/toggle-status', [UserController::class, 'toggleStatus'])
+                ->name('akun.toggle-status');
+            Route::patch('akun/{akun}/reset-password', [UserController::class, 'resetPassword'])
+                ->name('akun.reset-password');
+
+            // Placeholder tersisa (Tahap 3)
             Route::get('/modul/{modul}', [AdminDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 

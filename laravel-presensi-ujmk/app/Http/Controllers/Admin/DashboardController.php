@@ -72,12 +72,6 @@ class DashboardController extends Controller
     public function modulePlaceholder(string $modul): View
     {
         $map = [
-            'mahasiswa' => ['Data Mahasiswa', 'Pengelolaan CRUD data mahasiswa akan diaktifkan pada tahap berikutnya.'],
-            'dosen' => ['Data Dosen', 'Pengelolaan CRUD data dosen akan diaktifkan pada tahap berikutnya.'],
-            'program-studi' => ['Program Studi', 'Pengelolaan data dan monitoring program studi akan dilengkapi pada tahap berikutnya.'],
-            'mata-kuliah' => ['Mata Kuliah', 'Pengelolaan katalog mata kuliah akan diaktifkan pada tahap berikutnya.'],
-            'kelas' => ['Kelas', 'Pengelolaan kelas dan penugasan mata kuliah akan diaktifkan pada tahap berikutnya.'],
-            'akun' => ['Akun Pengguna', 'Pengelolaan aktivasi, reset sandi, dan role akun akan diaktifkan pada tahap berikutnya.'],
             'laporan' => ['Laporan Presensi', 'Ekspor CSV, cetak laporan, dan analitik EWS akan diaktifkan pada tahap berikutnya.'],
             'ews' => ['Early Warning System', 'Monitoring mahasiswa berisiko kehadiran rendah akan diaktifkan pada tahap berikutnya.'],
         ];
