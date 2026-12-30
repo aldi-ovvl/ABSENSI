@@ -344,12 +344,12 @@ class AdminMasterCrudTest extends TestCase
 
         $presensi = Presensi::query()->with([
             'mahasiswa.programStudi',
-            'sesiPresensi.jadwalPerkuliahan.kelasMataKuliah.mataKuliah',
+            'sesi.jadwal.kelasMataKuliah.mataKuliah',
         ])->findOrFail($fx['presensi1']->id);
 
         $this->assertSame('H', $presensi->status);
         $this->assertSame('24TI001', $presensi->mahasiswa->nim);
-        $this->assertSame('MPPL', $presensi->sesiPresensi->jadwalPerkuliahan->kelasMataKuliah->mataKuliah->kode);
+        $this->assertSame('MPPL', $presensi->sesi->jadwal->kelasMataKuliah->mataKuliah->kode);
     }
 
     public function test_admin_created_account_hashes_password_hides_plaintext_and_forces_first_login_change(): void

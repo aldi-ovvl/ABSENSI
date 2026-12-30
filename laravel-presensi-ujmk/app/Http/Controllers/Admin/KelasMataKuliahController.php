@@ -87,8 +87,9 @@ class KelasMataKuliahController extends Controller
             'peserta' => fn ($q) => $q->with('mahasiswa')->orderByDesc('status')->orderBy('id'),
         ]);
         $totalSesi = $penugasan->sesiPresensi()->count();
+        $terkunci = $penugasan->hasSesiPresensi();
 
-        return view('admin.penugasan.show', compact('penugasan', 'totalSesi'));
+        return view('admin.penugasan.show', compact('penugasan', 'totalSesi', 'terkunci'));
     }
 
     public function edit(KelasMataKuliah $penugasan): View
@@ -98,7 +99,15 @@ class KelasMataKuliahController extends Controller
 
     public function update(KelasMataKuliahRequest $request, KelasMataKuliah $penugasan): RedirectResponse
     {
-        $penugasan->update($request->validated());
+        $data = $request->validated();
+
+        if ($penugasan->hasSesiPresensi()) {
+            $data['kelas_id'] = $penugasan->kelas_id;
+            $data['mata_kuliah_id'] = $penugasan->mata_kuliah_id;
+            $data['dosen_id'] = $penugasan->dosen_id;
+        }
+
+        $penugasan->update($data);
 
         return redirect()
             ->route('admin.penugasan.show', $penugasan)
@@ -117,7 +126,7 @@ class KelasMataKuliahController extends Controller
 
     public function destroy(KelasMataKuliah $penugasan): RedirectResponse
     {
-        $hasHistory = $penugasan->sesiPresensi()->exists()
+        $hasHistory = $penugasan->hasSesiPresensi()
             || $penugasan->pengajuanIzin()->exists()
             || $penugasan->peserta()->exists()
             || $penugasan->jadwal()->withTrashed()->exists();
@@ -140,6 +149,7 @@ class KelasMataKuliahController extends Controller
     {
         return [
             'penugasan' => $penugasan,
+            'terkunci' => $penugasan->exists && $penugasan->hasSesiPresensi(),
             'kelasList' => Kelas::query()->with('programStudi')->orderByDesc('is_active')->orderBy('nama')->get(),
             'mataKuliahList' => MataKuliah::query()->with('programStudi')->orderByDesc('is_active')->orderBy('nama')->get(),
             'dosenList' => Dosen::query()->orderBy('nama_lengkap')->get(),

@@ -92,6 +92,15 @@ class KelasMataKuliah extends Model
         );
     }
 
+    public function hasSesiPresensi(): bool
+    {
+        $jadwalIds = $this->jadwal()->withTrashed()->select('id');
+
+        return SesiPresensi::withTrashed()
+            ->whereIn('jadwal_perkuliahan_id', $jadwalIds)
+            ->exists();
+    }
+
     public function pengajuanIzin(): HasMany
     {
         return $this->hasMany(PengajuanIzin::class, 'kelas_mata_kuliah_id');

@@ -52,7 +52,23 @@ class KelasMataKuliahRequest extends FormRequest
         return [
             function (Validator $validator) {
                 $penugasan = $this->route('penugasan');
-                if (! $penugasan || $validator->errors()->isNotEmpty() || ! $this->boolean('is_active')) {
+                if (! $penugasan) {
+                    return;
+                }
+
+                if ($penugasan->hasSesiPresensi()) {
+                    if ((int) $this->input('dosen_id') !== (int) $penugasan->dosen_id) {
+                        $validator->errors()->add('dosen_id', 'Dosen pengampu tidak dapat diubah karena penugasan ini sudah memiliki sesi presensi. Buat penugasan baru jika ingin mengganti dosen.');
+                    }
+                    if ((int) $this->input('kelas_id') !== (int) $penugasan->kelas_id) {
+                        $validator->errors()->add('kelas_id', 'Kelas tidak dapat diubah karena penugasan ini sudah memiliki sesi presensi. Buat penugasan baru jika ingin mengganti kelas.');
+                    }
+                    if ((int) $this->input('mata_kuliah_id') !== (int) $penugasan->mata_kuliah_id) {
+                        $validator->errors()->add('mata_kuliah_id', 'Mata kuliah tidak dapat diubah karena penugasan ini sudah memiliki sesi presensi. Buat penugasan baru jika ingin mengganti mata kuliah.');
+                    }
+                }
+
+                if ($validator->errors()->isNotEmpty() || ! $this->boolean('is_active')) {
                     return;
                 }
 

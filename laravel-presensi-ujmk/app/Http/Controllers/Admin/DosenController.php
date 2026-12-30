@@ -156,15 +156,24 @@ class DosenController extends Controller
     public function toggleStatus(Dosen $dosen): RedirectResponse
     {
         $nextStatus = $dosen->status === 'nonaktif' ? 'aktif' : 'nonaktif';
+        $shouldActive = $nextStatus === 'aktif';
 
-        DB::transaction(function () use ($dosen, $nextStatus) {
+        DB::transaction(function () use ($dosen, $nextStatus, $shouldActive) {
             $dosen->update(['status' => $nextStatus]);
-            if ($nextStatus === 'nonaktif' && $dosen->user) {
-                $dosen->user->update(['is_active' => false]);
+
+            if ($dosen->user_id) {
+                $user = User::query()
+                    ->whereKey($dosen->user_id)
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($user && $user->isDosen()) {
+                    $user->update(['is_active' => $shouldActive]);
+                }
             }
         });
 
-        $label = $nextStatus === 'aktif' ? 'diaktifkan kembali' : 'dinonaktifkan';
+        $label = $shouldActive ? 'diaktifkan kembali' : 'dinonaktifkan';
 
         return back()->with('status', "Dosen {$dosen->nama_gelar} berhasil {$label}.");
     }

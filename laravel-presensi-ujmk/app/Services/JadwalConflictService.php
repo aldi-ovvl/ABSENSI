@@ -88,7 +88,8 @@ class JadwalConflictService
             ->where('hari', $hari)
             ->when($ignoreJadwalId !== null, fn ($q) => $q->whereKeyNot($ignoreJadwalId))
             ->whereHas('kelasMataKuliah', function ($q) use ($tahunAjaran, $semester) {
-                $q->where('tahun_ajaran', $tahunAjaran)
+                $q->where('is_active', true)
+                    ->where('tahun_ajaran', $tahunAjaran)
                     ->where('semester', $semester);
             })
             ->get();
@@ -190,7 +191,8 @@ class JadwalConflictService
                 ->where('hari', $jadwal->hari)
                 ->whereKeyNot($jadwal->id)
                 ->whereHas('kelasMataKuliah', function ($q) use ($newTahunAjaran, $newSemester) {
-                    $q->where('tahun_ajaran', $newTahunAjaran)
+                    $q->where('is_active', true)
+                        ->where('tahun_ajaran', $newTahunAjaran)
                         ->where('semester', $newSemester);
                 })
                 ->get();

@@ -1,7 +1,18 @@
+@php $isLocked = $terkunci ?? false; @endphp
+
+@if ($isLocked)
+    <div class="ujmk-alert" role="alert">
+        Penugasan ini sudah memiliki sesi presensi sehingga <strong>Kelas</strong>, <strong>Mata Kuliah</strong>, dan <strong>Dosen Pengampu</strong> dikunci untuk menjaga keutuhan riwayat presensi lama. Jika perlu mengganti salah satunya, silakan buat penugasan baru.
+    </div>
+@endif
+
 <div class="row g-3">
     <div class="col-12 col-md-6">
         <label for="kelas_id" class="ujmk-lbl">Kelas <span class="text-danger">*</span></label>
-        <select id="kelas_id" name="kelas_id" class="ujmk-select @error('kelas_id') is-invalid @enderror" required>
+        @if ($isLocked)
+            <input type="hidden" name="kelas_id" value="{{ $penugasan->kelas_id }}">
+        @endif
+        <select id="kelas_id" @if (! $isLocked) name="kelas_id" @endif class="ujmk-select @error('kelas_id') is-invalid @enderror" @disabled($isLocked) required>
             <option value="">-- Pilih Kelas --</option>
             @foreach ($kelasList as $kelas)
                 <option value="{{ $kelas->id }}" @selected((string) old('kelas_id', $penugasan->kelas_id) === (string) $kelas->id)>
@@ -13,7 +24,10 @@
     </div>
     <div class="col-12 col-md-6">
         <label for="mata_kuliah_id" class="ujmk-lbl">Mata Kuliah <span class="text-danger">*</span></label>
-        <select id="mata_kuliah_id" name="mata_kuliah_id" class="ujmk-select @error('mata_kuliah_id') is-invalid @enderror" required>
+        @if ($isLocked)
+            <input type="hidden" name="mata_kuliah_id" value="{{ $penugasan->mata_kuliah_id }}">
+        @endif
+        <select id="mata_kuliah_id" @if (! $isLocked) name="mata_kuliah_id" @endif class="ujmk-select @error('mata_kuliah_id') is-invalid @enderror" @disabled($isLocked) required>
             <option value="">-- Pilih Mata Kuliah --</option>
             @foreach ($mataKuliahList as $mk)
                 <option value="{{ $mk->id }}" @selected((string) old('mata_kuliah_id', $penugasan->mata_kuliah_id) === (string) $mk->id)>
@@ -25,7 +39,10 @@
     </div>
     <div class="col-12 col-md-6">
         <label for="dosen_id" class="ujmk-lbl">Dosen Pengampu <span class="text-danger">*</span></label>
-        <select id="dosen_id" name="dosen_id" class="ujmk-select @error('dosen_id') is-invalid @enderror" required>
+        @if ($isLocked)
+            <input type="hidden" name="dosen_id" value="{{ $penugasan->dosen_id }}">
+        @endif
+        <select id="dosen_id" @if (! $isLocked) name="dosen_id" @endif class="ujmk-select @error('dosen_id') is-invalid @enderror" @disabled($isLocked) required>
             <option value="">-- Pilih Dosen --</option>
             @foreach ($dosenList as $dsn)
                 <option value="{{ $dsn->id }}" @selected((string) old('dosen_id', $penugasan->dosen_id) === (string) $dsn->id)>

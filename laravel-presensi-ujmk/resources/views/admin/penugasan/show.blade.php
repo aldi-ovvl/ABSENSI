@@ -24,6 +24,11 @@
 </div>
 
 <div class="ujmk-card">
+    @if ($terkunci ?? false)
+        <div class="ujmk-alert" role="alert">
+            Penugasan ini sudah memiliki sesi presensi sehingga <strong>Kelas</strong>, <strong>Mata Kuliah</strong>, dan <strong>Dosen</strong> dikunci. Buat penugasan baru jika diperlukan perubahan.
+        </div>
+    @endif
     <div class="ujmk-detail-grid">
         <div class="ujmk-detail-item"><small>Mata Kuliah</small><strong>{{ $penugasan->mataKuliah?->kode }} — {{ $penugasan->mataKuliah?->nama }}</strong></div>
         <div class="ujmk-detail-item"><small>Kelas</small><strong>{{ $penugasan->kelas?->nama }} ({{ $penugasan->kelas?->programStudi?->kode }})</strong></div>

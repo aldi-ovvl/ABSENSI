@@ -78,9 +78,9 @@
             <tbody>
                 @forelse ($mahasiswa->presensi as $pr)
                     <tr>
-                        <td>{{ $pr->sesiPresensi?->tanggal?->format('d/m/Y') ?: '-' }}</td>
-                        <td>{{ $pr->sesiPresensi?->jadwalPerkuliahan?->kelasMataKuliah?->mataKuliah?->nama ?: '-' }}</td>
-                        <td>Ke-{{ $pr->sesiPresensi?->pertemuan_ke ?: '-' }}</td>
+                        <td>{{ $pr->sesi?->tanggal?->format('d/m/Y') ?: '-' }}</td>
+                        <td>{{ $pr->sesi?->jadwal?->kelasMataKuliah?->mataKuliah?->nama ?: '-' }}</td>
+                        <td>Ke-{{ $pr->sesi?->pertemuan_ke ?: '-' }}</td>
                         <td><span class="ujmk-st {{ $pr->status }}">{{ $pr->status }}</span></td>
                     </tr>
                 @empty

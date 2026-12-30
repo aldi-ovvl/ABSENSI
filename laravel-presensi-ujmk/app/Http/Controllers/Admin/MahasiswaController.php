@@ -132,7 +132,7 @@ class MahasiswaController extends Controller
                 'kelasMataKuliah.dosen',
             ])->orderByDesc('created_at'),
             'presensi' => fn ($q) => $q->with([
-                'sesiPresensi.jadwalPerkuliahan.kelasMataKuliah.mataKuliah',
+                'sesi.jadwal.kelasMataKuliah.mataKuliah',
             ])->latest('created_at')->limit(15),
         ]);
 
@@ -188,15 +188,24 @@ class MahasiswaController extends Controller
     public function toggleStatus(Mahasiswa $mahasiswa): RedirectResponse
     {
         $nextStatus = $mahasiswa->status === 'nonaktif' ? 'aktif' : 'nonaktif';
+        $shouldActive = $nextStatus === 'aktif';
 
-        DB::transaction(function () use ($mahasiswa, $nextStatus) {
+        DB::transaction(function () use ($mahasiswa, $nextStatus, $shouldActive) {
             $mahasiswa->update(['status' => $nextStatus]);
-            if ($nextStatus === 'nonaktif' && $mahasiswa->user) {
-                $mahasiswa->user->update(['is_active' => false]);
+
+            if ($mahasiswa->user_id) {
+                $user = User::query()
+                    ->whereKey($mahasiswa->user_id)
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($user && $user->isMahasiswa()) {
+                    $user->update(['is_active' => $shouldActive]);
+                }
             }
         });
 
-        $label = $nextStatus === 'aktif' ? 'diaktifkan kembali' : 'dinonaktifkan';
+        $label = $shouldActive ? 'diaktifkan kembali' : 'dinonaktifkan';
 
         return back()->with('status', "Mahasiswa {$mahasiswa->nama_lengkap} berhasil {$label}.");
     }
