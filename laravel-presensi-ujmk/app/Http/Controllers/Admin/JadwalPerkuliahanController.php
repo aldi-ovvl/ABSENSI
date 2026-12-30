@@ -92,8 +92,9 @@ class JadwalPerkuliahanController extends Controller
             'kelasMataKuliah.dosen',
         ]);
         $totalSesi = $jadwal->sesiPresensi()->count();
+        $terkunci = $jadwal->hasSesiPresensi();
 
-        return view('admin.jadwal.show', compact('jadwal', 'totalSesi'));
+        return view('admin.jadwal.show', compact('jadwal', 'totalSesi', 'terkunci'));
     }
 
     public function edit(JadwalPerkuliahan $jadwal): View
@@ -106,6 +107,10 @@ class JadwalPerkuliahanController extends Controller
         $data = $request->validated();
         $data['jam_mulai'] = $conflicts->normalizeTime($data['jam_mulai']);
         $data['jam_selesai'] = $conflicts->normalizeTime($data['jam_selesai']);
+
+        if ($jadwal->hasSesiPresensi()) {
+            $data['kelas_mata_kuliah_id'] = $jadwal->kelas_mata_kuliah_id;
+        }
 
         $jadwal->update($data);
 
@@ -143,7 +148,7 @@ class JadwalPerkuliahanController extends Controller
 
     public function destroy(JadwalPerkuliahan $jadwal): RedirectResponse
     {
-        if ($jadwal->sesiPresensi()->exists()) {
+        if ($jadwal->hasSesiPresensi()) {
             return back()->with('warning', 'Jadwal tidak dapat dihapus karena sudah memiliki riwayat sesi presensi. Silakan nonaktifkan saja.');
         }
 
@@ -161,6 +166,7 @@ class JadwalPerkuliahanController extends Controller
     {
         return [
             'jadwal' => $jadwal,
+            'terkunci' => $jadwal->exists && $jadwal->hasSesiPresensi(),
             'hariList' => self::HARI_LIST,
             'penugasanList' => KelasMataKuliah::query()
                 ->with(['kelas.programStudi', 'mataKuliah', 'dosen'])

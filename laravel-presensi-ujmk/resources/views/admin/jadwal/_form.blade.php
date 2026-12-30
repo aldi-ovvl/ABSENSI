@@ -1,7 +1,18 @@
+@php $isLocked = $terkunci ?? false; @endphp
+
+@if ($isLocked)
+    <div class="ujmk-alert" role="alert">
+        Jadwal ini sudah memiliki sesi presensi sehingga <strong>Penugasan Kelas &amp; Mata Kuliah</strong> dikunci untuk menjaga keutuhan riwayat presensi lama. Anda tetap dapat mengubah hari, jam, ruangan, gedung, atau status aktif sesuai aturan bentrok jadwal. Buat jadwal baru jika ingin menggunakan penugasan berbeda.
+    </div>
+@endif
+
 <div class="row g-3">
     <div class="col-12">
         <label for="kelas_mata_kuliah_id" class="ujmk-lbl">Penugasan Kelas &amp; Mata Kuliah <span class="text-danger">*</span></label>
-        <select id="kelas_mata_kuliah_id" name="kelas_mata_kuliah_id" class="ujmk-select @error('kelas_mata_kuliah_id') is-invalid @enderror" required>
+        @if ($isLocked)
+            <input type="hidden" name="kelas_mata_kuliah_id" value="{{ $jadwal->kelas_mata_kuliah_id }}">
+        @endif
+        <select id="kelas_mata_kuliah_id" @if (! $isLocked) name="kelas_mata_kuliah_id" @endif class="ujmk-select @error('kelas_mata_kuliah_id') is-invalid @enderror" @disabled($isLocked) required>
             <option value="">-- Pilih Kelas &amp; Mata Kuliah --</option>
             @foreach ($penugasanList as $item)
                 <option value="{{ $item->id }}" @selected((string) old('kelas_mata_kuliah_id', $jadwal->kelas_mata_kuliah_id) === (string) $item->id)>

@@ -52,11 +52,26 @@ class JadwalPerkuliahanRequest extends FormRequest
     {
         return [
             function (Validator $validator) {
+                $jadwal = $this->route('jadwal');
+
+                if (
+                    $jadwal
+                    && $jadwal->hasSesiPresensi()
+                    && $this->filled('kelas_mata_kuliah_id')
+                    && (int) $this->input('kelas_mata_kuliah_id') !== (int) $jadwal->kelas_mata_kuliah_id
+                ) {
+                    $validator->errors()->add(
+                        'kelas_mata_kuliah_id',
+                        'Penugasan kelas dan mata kuliah tidak dapat diubah karena jadwal ini sudah memiliki sesi presensi. Buat jadwal baru jika ingin menggunakan penugasan berbeda.'
+                    );
+
+                    return;
+                }
+
                 if ($validator->errors()->isNotEmpty() || ! $this->boolean('is_active')) {
                     return;
                 }
 
-                $jadwal = $this->route('jadwal');
                 $conflicts = app(JadwalConflictService::class)->findConflicts(
                     (int) $this->input('kelas_mata_kuliah_id'),
                     (string) $this->input('hari'),

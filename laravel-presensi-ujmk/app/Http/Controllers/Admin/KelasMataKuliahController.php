@@ -8,8 +8,10 @@ use App\Models\Dosen;
 use App\Models\Kelas;
 use App\Models\KelasMataKuliah;
 use App\Models\MataKuliah;
+use App\Services\JadwalConflictService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class KelasMataKuliahController extends Controller
@@ -114,12 +116,52 @@ class KelasMataKuliahController extends Controller
             ->with('status', 'Penugasan dosen berhasil diperbarui.');
     }
 
-    public function toggleStatus(KelasMataKuliah $penugasan): RedirectResponse
+    public function toggleStatus(KelasMataKuliah $penugasan, JadwalConflictService $conflicts): RedirectResponse
     {
-        $nextStatus = ! $penugasan->is_active;
-        $penugasan->update(['is_active' => $nextStatus]);
+        $result = DB::transaction(function () use ($penugasan, $conflicts): array {
+            $locked = KelasMataKuliah::query()
+                ->whereKey($penugasan->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $label = $nextStatus ? 'diaktifkan kembali' : 'dinonaktifkan';
+            $nextStatus = ! $locked->is_active;
+
+            if ($nextStatus) {
+                $found = $conflicts->findAssignmentConflicts(
+                    $locked,
+                    (int) $locked->dosen_id,
+                    (int) $locked->kelas_id,
+                    (string) $locked->tahun_ajaran,
+                    (string) $locked->semester,
+                    'Aktivasi penugasan'
+                );
+
+                if ($found !== []) {
+                    return [
+                        'ok' => false,
+                        'messages' => $found,
+                        'status' => $locked->is_active,
+                    ];
+                }
+            }
+
+            $locked->update(['is_active' => $nextStatus]);
+
+            return [
+                'ok' => true,
+                'messages' => [],
+                'status' => $nextStatus,
+            ];
+        });
+
+        if (! $result['ok']) {
+            return back()->with(
+                'warning',
+                'Penugasan tidak dapat diaktifkan kembali karena bentrok jadwal: '.implode(' ', $result['messages'])
+            );
+        }
+
+        $label = $result['status'] ? 'diaktifkan kembali' : 'dinonaktifkan';
 
         return back()->with('status', "Penugasan berhasil {$label}.");
     }

@@ -24,6 +24,11 @@
 </div>
 
 <div class="ujmk-card">
+    @if ($terkunci ?? false)
+        <div class="ujmk-alert" role="alert">
+            Jadwal ini sudah memiliki sesi presensi sehingga <strong>Penugasan Kelas &amp; Mata Kuliah</strong> dikunci. Buat jadwal baru jika ingin menggunakan penugasan berbeda.
+        </div>
+    @endif
     <div class="ujmk-detail-grid">
         <div class="ujmk-detail-item"><small>Mata Kuliah</small><strong>{{ $jadwal->kelasMataKuliah?->mataKuliah?->kode }} — {{ $jadwal->kelasMataKuliah?->mataKuliah?->nama }}</strong></div>
         <div class="ujmk-detail-item"><small>Kelas</small><strong>{{ $jadwal->kelasMataKuliah?->kelas?->nama }} ({{ $jadwal->kelasMataKuliah?->kelas?->programStudi?->kode }})</strong></div>
@@ -39,7 +44,7 @@
     </div>
 </div>
 
-@if ($totalSesi === 0)
+@if (! ($terkunci ?? false) && $totalSesi === 0)
     <div class="ujmk-card">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div>

@@ -171,7 +171,8 @@ class JadwalConflictService
         int $newDosenId,
         int $newKelasId,
         string $newTahunAjaran,
-        string $newSemester
+        string $newSemester,
+        string $actionLabel = 'Perubahan penugasan'
     ): array {
         $messages = [];
         $activeSchedules = $penugasan->jadwal()->where('is_active', true)->get();
@@ -215,15 +216,15 @@ class JadwalConflictService
                 $kelasNama = $kmk->kelas?->nama ?? 'Kelas';
 
                 if ((int) $kmk->dosen_id === $newDosenId) {
-                    $messages[] = "Perubahan penugasan menyebabkan bentrok jadwal dosen pada {$jadwal->hari} {$rentang} dengan {$mkNama} ({$kelasNama}).";
+                    $messages[] = "{$actionLabel} menyebabkan bentrok jadwal dosen pada {$jadwal->hari} {$rentang} dengan {$mkNama} ({$kelasNama}).";
                 }
 
                 if ((int) $kmk->kelas_id === $newKelasId) {
-                    $messages[] = "Perubahan penugasan menyebabkan bentrok jadwal kelas pada {$jadwal->hari} {$rentang} dengan {$mkNama}.";
+                    $messages[] = "{$actionLabel} menyebabkan bentrok jadwal kelas pada {$jadwal->hari} {$rentang} dengan {$mkNama}.";
                 }
 
                 if ($room !== '' && $this->normalizeRoom($existing->ruangan) === $room) {
-                    $messages[] = "Perubahan penugasan menyebabkan bentrok ruangan {$jadwal->ruangan} pada {$jadwal->hari} {$rentang} dengan {$mkNama} ({$kelasNama}).";
+                    $messages[] = "{$actionLabel} menyebabkan bentrok ruangan {$jadwal->ruangan} pada {$jadwal->hari} {$rentang} dengan {$mkNama} ({$kelasNama}).";
                 }
             }
         }

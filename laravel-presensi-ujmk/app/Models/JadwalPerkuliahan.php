@@ -46,4 +46,9 @@ class JadwalPerkuliahan extends Model
     {
         return $this->hasMany(SesiPresensi::class, 'jadwal_perkuliahan_id');
     }
+
+    public function hasSesiPresensi(): bool
+    {
+        return $this->sesiPresensi()->withTrashed()->exists();
+    }
 }
