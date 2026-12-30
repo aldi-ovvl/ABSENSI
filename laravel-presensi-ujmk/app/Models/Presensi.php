@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class Presensi extends Model
 {
     use HasFactory;
@@ -66,5 +68,10 @@ class Presensi extends Model
     public function pengoreksi(): BelongsTo
     {
         return $this->belongsTo(User::class, 'dikoreksi_oleh');
+    }
+
+    public function koreksiLogs(): HasMany
+    {
+        return $this->hasMany(PresensiKoreksiLog::class, 'presensi_id')->latest('dikoreksi_pada')->latest('id');
     }
 }

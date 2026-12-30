@@ -9,6 +9,7 @@ use App\Models\KelasMataKuliah;
 use App\Models\Mahasiswa;
 use App\Models\MataKuliah;
 use App\Models\PesertaKelas;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -83,8 +84,14 @@ class PesertaKelasController extends Controller
     public function store(PesertaKelasRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $now = now();
         if (empty($data['tanggal_daftar'])) {
-            $data['tanggal_daftar'] = now()->toDateString();
+            $data['tanggal_daftar'] = $now->toDateString();
+            $data['waktu_daftar'] = $now;
+        } else {
+            $data['waktu_daftar'] = $data['tanggal_daftar'] === $now->toDateString()
+                ? $now
+                : Carbon::parse($data['tanggal_daftar'])->startOfDay();
         }
 
         $peserta = PesertaKelas::query()->create($data);

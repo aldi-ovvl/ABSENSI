@@ -13,7 +13,10 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
+use App\Http\Controllers\Dosen\SesiPresensiController as DosenSesiPresensiController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
+use App\Http\Controllers\Mahasiswa\PresensiController as MahasiswaPresensiController;
+use App\Http\Controllers\Mahasiswa\RiwayatPresensiController as MahasiswaRiwayatPresensiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -112,6 +115,17 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->middleware(['role:dosen', 'password.changed'])
         ->group(function () {
             Route::get('/dashboard', [DosenDashboardController::class, 'index'])->name('dashboard');
+
+            // Tahap 3 — Manajemen Sesi Presensi & Koreksi Status
+            Route::get('/sesi', [DosenSesiPresensiController::class, 'index'])->name('sesi.index');
+            Route::get('/sesi/buka', [DosenSesiPresensiController::class, 'create'])->name('sesi.create');
+            Route::post('/sesi', [DosenSesiPresensiController::class, 'store'])->name('sesi.store');
+            Route::get('/sesi/{sesi}', [DosenSesiPresensiController::class, 'show'])->name('sesi.show');
+            Route::patch('/sesi/{sesi}/perpanjang', [DosenSesiPresensiController::class, 'extend'])->name('sesi.extend');
+            Route::patch('/sesi/{sesi}/tutup', [DosenSesiPresensiController::class, 'close'])->name('sesi.close');
+            Route::post('/sesi/{sesi}/koreksi', [DosenSesiPresensiController::class, 'koreksi'])->name('sesi.koreksi');
+
+            // Placeholder tersisa (Tahap berikutnya: rekap, izin, profil)
             Route::get('/modul/{modul}', [DosenDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 
@@ -121,6 +135,15 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->middleware(['role:mahasiswa', 'password.changed'])
         ->group(function () {
             Route::get('/dashboard', [MahasiswaDashboardController::class, 'index'])->name('dashboard');
+
+            // Tahap 3 — Input Kode Presensi (tanpa aksi edit/hapus status oleh mahasiswa)
+            Route::get('/presensi', [MahasiswaPresensiController::class, 'create'])->name('presensi.create');
+            Route::post('/presensi', [MahasiswaPresensiController::class, 'store'])->name('presensi.store');
+
+            // Tahap 3 — Riwayat Presensi & Persentase Kehadiran
+            Route::get('/riwayat', [MahasiswaRiwayatPresensiController::class, 'index'])->name('riwayat.index');
+
+            // Placeholder tersisa (Tahap berikutnya: izin, profil)
             Route::get('/modul/{modul}', [MahasiswaDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 });

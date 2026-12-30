@@ -5,12 +5,13 @@ namespace App\Http\Controllers\Dosen;
 use App\Http\Controllers\Controller;
 use App\Models\KelasMataKuliah;
 use App\Models\SesiPresensi;
+use App\Services\AttendanceCalculationService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, AttendanceCalculationService $calculator): View
     {
         $user = $request->user();
         $dosen = $user->dosen()->with('programStudi')->first();
@@ -25,20 +26,20 @@ class DashboardController extends Controller
                     'mataKuliah',
                     'jadwal',
                     'mahasiswa',
-                    'sesiPresensi.presensi',
+                    'sesiPresensi',
                 ])
                 ->where('dosen_id', $dosen->id)
                 ->where('is_active', true)
                 ->get()
-                ->map(function (KelasMataKuliah $item) {
-                    $semuaPresensi = $item->sesiPresensi->flatMap->presensi;
-                    $total = $semuaPresensi->count();
-                    $hadir = $semuaPresensi->where('status', 'H')->count();
+                ->map(function (KelasMataKuliah $item) use ($calculator) {
+                    $stat = $calculator->calculateForClass($item);
 
                     return [
                         'model' => $item,
-                        'persentase' => $total > 0 ? (int) round(($hadir / $total) * 100) : 0,
-                        'ada_data' => $total > 0,
+                        'persentase' => $stat['persentase'],
+                        'persentase_formatted' => $stat['persentase_formatted'],
+                        'ada_data' => $stat['total_sesi_ditutup'] > 0,
+                        'memenuhi_batas' => $stat['memenuhi_batas'],
                         'sesi_aktif' => $item->sesiPresensi->contains(fn ($s) => $s->isOpen()),
                     ];
                 });
@@ -68,8 +69,6 @@ class DashboardController extends Controller
     public function modulePlaceholder(string $modul): View
     {
         $map = [
-            'sesi' => ['Sesi Presensi', 'Pembukaan sesi, kode presensi, dan validasi GPS akan diaktifkan pada tahap berikutnya.'],
-            'kehadiran' => ['Daftar Kehadiran', 'Monitoring dan koreksi status kehadiran mahasiswa akan diaktifkan pada tahap berikutnya.'],
             'rekap' => ['Rekap Presensi', 'Rekapitulasi per pertemuan dan ekspor laporan akan diaktifkan pada tahap berikutnya.'],
             'izin' => ['Persetujuan Izin', 'Peninjauan pengajuan izin dan sakit mahasiswa akan diaktifkan pada tahap berikutnya.'],
             'profil' => ['Profil Saya', 'Pengelolaan profil lengkap dosen akan diaktifkan pada tahap berikutnya. Saat ini perubahan kata sandi sudah tersedia.'],

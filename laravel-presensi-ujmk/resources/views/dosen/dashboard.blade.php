@@ -21,15 +21,17 @@
     <div>
         @if ($sesiAktif)
             <p>Sesi aktif · {{ $sesiAktif->jadwal->kelasMataKuliah->mataKuliah->nama }} ({{ $sesiAktif->jadwal->kelasMataKuliah->kelas->nama }})</p>
-            <p class="ujmk-kpi-big">{{ $sesiAktif->kode_sesi }}</p>
-            <p>Pertemuan {{ $sesiAktif->pertemuan_ke }} · {{ $sesiAktif->presensi->count() }} catatan presensi masuk</p>
+            <p class="ujmk-kpi-big">{{ $sesiAktif->activeDisplayCode() ?? '—' }}</p>
+            <p>Pertemuan {{ $sesiAktif->pertemuan_ke }} · Berakhir {{ $sesiAktif->waktu_tutup->format('H:i') }} · {{ $sesiAktif->presensi->count() }} catatan presensi masuk</p>
         @else
             <p>Belum ada sesi presensi aktif</p>
             <p class="ujmk-kpi-big">—</p>
-            <p>Fitur buka/tutup sesi presensi akan diaktifkan pada tahap berikutnya.</p>
+            <p>Buka sesi presensi untuk kelas yang Anda ampu agar mahasiswa dapat mengisi kehadiran.</p>
         @endif
     </div>
-    <a href="{{ route('dosen.modul', 'sesi') }}" class="ujmk-btn" style="color:#4A0B1F;{{ $sesiAktif ? 'border:0;' : 'background:#FBEFF2;' }}">Kelola sesi presensi</a>
+    <a href="{{ $sesiAktif ? route('dosen.sesi.show', $sesiAktif) : route('dosen.sesi.index') }}" class="ujmk-btn" style="color:#4A0B1F;{{ $sesiAktif ? 'border:0;' : 'background:#FBEFF2;' }}">
+        {{ $sesiAktif ? 'Kelola sesi aktif' : 'Kelola sesi presensi' }}
+    </a>
 </div>
 
 <div class="row g-3">
@@ -74,7 +76,7 @@
                             Belum dijadwalkan
                         @endif
                     </strong>
-                    <span>Kehadiran kelas</span><strong>{{ $entry['ada_data'] ? $entry['persentase'].'%' : '-' }}</strong>
+                    <span>Kehadiran kelas</span><strong>{{ $entry['ada_data'] ? $entry['persentase_formatted'] : '-' }}</strong>
                 </div>
                 <div class="ujmk-chips">
                     @foreach ($item->mahasiswa->take(6) as $mhs)

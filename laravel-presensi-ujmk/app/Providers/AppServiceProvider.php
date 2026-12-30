@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\SesiPresensi;
+use App\Policies\SesiPresensiPolicy;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,5 +18,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+        Gate::policy(SesiPresensi::class, SesiPresensiPolicy::class);
     }
 }

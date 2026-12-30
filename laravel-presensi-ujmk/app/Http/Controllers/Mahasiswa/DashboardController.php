@@ -5,42 +5,48 @@ namespace App\Http\Controllers\Mahasiswa;
 use App\Http\Controllers\Controller;
 use App\Models\Presensi;
 use App\Models\SesiPresensi;
+use App\Services\AttendanceCalculationService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, AttendanceCalculationService $calculator): View
     {
         $user = $request->user();
         $mahasiswa = $user->mahasiswa()->with([
             'programStudi',
             'kelas',
             'kelasMataKuliah' => fn ($q) => $q->where('kelas_mata_kuliah.is_active', true)
-                ->with(['mataKuliah', 'dosen', 'kelas', 'jadwal', 'sesiPresensi.presensi']),
+                ->with(['mataKuliah', 'dosen', 'kelas', 'jadwal', 'sesiPresensi']),
         ])->first();
 
         $ringkasan = ['H' => 0, 'I' => 0, 'S' => 0, 'A' => 0];
         $riwayatTerbaru = collect();
         $jadwalPerHari = collect();
         $sesiAktif = null;
-        $persentaseTotal = 0;
+        $persentaseTotal = null;
+        $persentaseFormatted = '-';
+        $memenuhiBatas = null;
 
         if ($mahasiswa) {
-            $presensiSaya = Presensi::query()
+            $statTotal = $calculator->calculateForMahasiswa($mahasiswa);
+            $ringkasan = [
+                'H' => $statTotal['H'],
+                'I' => $statTotal['I'],
+                'S' => $statTotal['S'],
+                'A' => $statTotal['A'],
+            ];
+            $persentaseTotal = $statTotal['persentase'];
+            $persentaseFormatted = $statTotal['persentase_formatted'];
+            $memenuhiBatas = $statTotal['memenuhi_batas'];
+
+            $riwayatTerbaru = Presensi::query()
                 ->with(['sesi.jadwal.kelasMataKuliah.mataKuliah'])
                 ->where('mahasiswa_id', $mahasiswa->id)
                 ->latest('created_at')
+                ->take(5)
                 ->get();
-
-            foreach (['H', 'I', 'S', 'A'] as $kode) {
-                $ringkasan[$kode] = $presensiSaya->where('status', $kode)->count();
-            }
-
-            $total = array_sum($ringkasan);
-            $persentaseTotal = $total > 0 ? (int) round(($ringkasan['H'] / $total) * 100) : 0;
-
-            $riwayatTerbaru = $presensiSaya->take(5);
 
             $kelasMkIds = $mahasiswa->kelasMataKuliah->pluck('id');
             if ($kelasMkIds->isNotEmpty()) {
@@ -54,12 +60,7 @@ class DashboardController extends Controller
 
             $jadwalRows = collect();
             foreach ($mahasiswa->kelasMataKuliah as $kmk) {
-                $mhsPresensi = $kmk->sesiPresensi
-                    ->flatMap->presensi
-                    ->where('mahasiswa_id', $mahasiswa->id);
-                $t = $mhsPresensi->count();
-                $h = $mhsPresensi->where('status', 'H')->count();
-                $pct = $t > 0 ? (int) round(($h / $t) * 100) : 0;
+                $statKelas = $calculator->calculateForMahasiswa($mahasiswa, $kmk->id);
 
                 foreach ($kmk->jadwal as $jdw) {
                     $jadwalRows->push([
@@ -68,8 +69,10 @@ class DashboardController extends Controller
                         'mata_kuliah' => $kmk->mataKuliah->nama,
                         'dosen' => $kmk->dosen->nama_lengkap,
                         'kelas' => $kmk->kelas->nama,
-                        'pertemuan' => $kmk->sesiPresensi->count(),
-                        'persentase' => $pct,
+                        'pertemuan' => $statKelas['total_sesi_ditutup'],
+                        'persentase' => $statKelas['persentase'],
+                        'persentase_formatted' => $statKelas['persentase_formatted'],
+                        'memenuhi_batas' => $statKelas['memenuhi_batas'],
                     ]);
                 }
             }
@@ -81,6 +84,8 @@ class DashboardController extends Controller
             'mahasiswa' => $mahasiswa,
             'ringkasan' => $ringkasan,
             'persentaseTotal' => $persentaseTotal,
+            'persentaseFormatted' => $persentaseFormatted,
+            'memenuhiBatas' => $memenuhiBatas,
             'sesiAktif' => $sesiAktif,
             'jadwalPerHari' => $jadwalPerHari,
             'riwayatTerbaru' => $riwayatTerbaru,
@@ -90,8 +95,6 @@ class DashboardController extends Controller
     public function modulePlaceholder(string $modul): View
     {
         $map = [
-            'presensi' => ['Input Kode Presensi', 'Pengiriman kode presensi sesi aktif dan validasi GPS akan diaktifkan pada tahap berikutnya.'],
-            'riwayat' => ['Riwayat Presensi', 'Filter riwayat lengkap, unduh rekap CSV, dan cetak akan diaktifkan pada tahap berikutnya.'],
             'izin' => ['Pengajuan Izin', 'Formulir pengajuan izin/sakit beserta unggah bukti pendukung akan diaktifkan pada tahap berikutnya.'],
             'profil' => ['Profil Saya', 'Pengelolaan profil lengkap mahasiswa akan diaktifkan pada tahap berikutnya. Saat ini perubahan kata sandi sudah tersedia.'],
         ];

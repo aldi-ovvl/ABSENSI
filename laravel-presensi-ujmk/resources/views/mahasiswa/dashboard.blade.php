@@ -32,30 +32,36 @@
             <p class="mb-2">● Sesi presensi aktif</p>
             <h2 class="fw-bold mb-2">{{ $sesiAktif->jadwal->kelasMataKuliah->mataKuliah->nama }}</h2>
             <p class="mb-3">{{ $sesiAktif->jadwal->kelasMataKuliah->dosen->nama_lengkap }} · Pertemuan {{ $sesiAktif->pertemuan_ke }}</p>
-            <a href="{{ route('mahasiswa.modul', 'presensi') }}" class="ujmk-btn" style="background:#fff;color:#8A1538;border:0;">
+            <a href="{{ route('mahasiswa.presensi.create') }}" class="ujmk-btn" style="background:#fff;color:#8A1538;border:0;">
                 Masukkan Kode Presensi
             </a>
         @else
             <p class="mb-2">○ Tidak ada sesi presensi aktif</p>
             <h2 class="fw-bold mb-2">Pantau jadwal perkuliahan Anda</h2>
             <p class="mb-3">Dosen akan membuka sesi presensi saat perkuliahan berlangsung.</p>
-            <a href="{{ route('mahasiswa.modul', 'riwayat') }}" class="ujmk-btn" style="background:#fff;color:#8A1538;border:0;">
+            <a href="{{ route('mahasiswa.riwayat.index') }}" class="ujmk-btn" style="background:#fff;color:#8A1538;border:0;">
                 Lihat Riwayat Presensi
             </a>
         @endif
     </div>
     <div class="ujmk-glass">
         <p class="small opacity-75">Persentase Kehadiran</p>
-        <p class="ujmk-clock">{{ $persentaseTotal }}%</p>
+        <p class="ujmk-clock">{{ $persentaseFormatted }}</p>
         <p class="small mb-0">
-            {{ $sesiAktif ? 'Berakhir pukul '.$sesiAktif->waktu_tutup->format('H:i') : 'Minimal kehadiran 75%' }}
+            @if ($sesiAktif)
+                Berakhir pukul {{ $sesiAktif->waktu_tutup->format('H:i') }}
+            @elseif ($memenuhiBatas === false)
+                Di bawah ambang batas 75%
+            @else
+                Minimal kehadiran 75%
+            @endif
         </p>
     </div>
 </div>
 
 <div class="row g-3">
     @foreach ([
-        ['label' => 'Hadir', 'n' => $ringkasan['H'], 'w' => $persentaseTotal],
+        ['label' => 'Hadir', 'n' => $ringkasan['H'], 'w' => $persentaseTotal ?? 0],
         ['label' => 'Izin', 'n' => $ringkasan['I'], 'w' => 0],
         ['label' => 'Sakit', 'n' => $ringkasan['S'], 'w' => 0],
         ['label' => 'Alfa', 'n' => $ringkasan['A'], 'w' => 0],
@@ -85,13 +91,13 @@
                                 <strong>{{ $item['mata_kuliah'] }}</strong>
                                 <strong>{{ $item['jam'] }}</strong>
                             </div>
-                            <small class="ujmk-sub">{{ $item['dosen'] }} · Kelas {{ $item['kelas'] }} · {{ $item['pertemuan'] }} pertemuan</small>
+                            <small class="ujmk-sub">{{ $item['dosen'] }} · Kelas {{ $item['kelas'] }} · {{ $item['pertemuan'] }} sesi ditutup</small>
                             <div class="d-flex justify-content-between">
                                 <small class="ujmk-sub">Kehadiran</small>
-                                <strong>{{ $item['persentase'] }}%</strong>
+                                <strong class="{{ $item['memenuhi_batas'] === false ? 'text-danger' : '' }}">{{ $item['persentase_formatted'] }}</strong>
                             </div>
                             <div class="ujmk-track">
-                                <div style="width: {{ $item['persentase'] }}%"></div>
+                                <div style="width: {{ $item['persentase'] ?? 0 }}%"></div>
                             </div>
                         </div>
                     @endforeach
@@ -120,7 +126,7 @@
             @empty
                 <p class="ujmk-sub">Belum ada catatan presensi.</p>
             @endforelse
-            <a href="{{ route('mahasiswa.modul', 'riwayat') }}" class="ujmk-btn">Lihat semua riwayat</a>
+            <a href="{{ route('mahasiswa.riwayat.index') }}" class="ujmk-btn">Lihat semua riwayat</a>
         </section>
     </div>
 </div>
