@@ -9,17 +9,31 @@ use App\Models\ProgramStudi;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class UserAndProfileSeeder extends Seeder
 {
     public function run(): void
     {
-        $devPassword = env('SEED_DEFAULT_PASSWORD') ?: 'Ujmk@2026!';
-        $hashed = Hash::make($devPassword);
+        $initialPassword = env('SEED_DEFAULT_PASSWORD');
+
+        if (! is_string($initialPassword) || strlen(trim($initialPassword)) < 8) {
+            throw new RuntimeException(
+                'SEED_DEFAULT_PASSWORD wajib diatur di file .env (minimal 8 karakter, kombinasi huruf dan angka) sebelum menjalankan UserAndProfileSeeder.'
+            );
+        }
+
+        if (! preg_match('/[A-Za-z]/', $initialPassword) || ! preg_match('/\d/', $initialPassword)) {
+            throw new RuntimeException(
+                'SEED_DEFAULT_PASSWORD harus mengandung kombinasi huruf dan angka.'
+            );
+        }
+
+        $hashed = Hash::make($initialPassword);
 
         $prodiTi = ProgramStudi::query()->where('kode', 'TI')->firstOrFail();
 
-        $kelasTi24 = Kelas::query()->updateOrCreate(
+        $kelasTi24 = Kelas::query()->firstOrCreate(
             ['kode' => 'TI-24-A'],
             [
                 'program_studi_id' => $prodiTi->id,
@@ -31,8 +45,8 @@ class UserAndProfileSeeder extends Seeder
             ]
         );
 
-        // 1. Akun ADMIN
-        User::query()->updateOrCreate(
+        // 1. Akun ADMIN — firstOrCreate mencegah password pengguna tertimpa saat seeder dijalankan ulang
+        User::query()->firstOrCreate(
             ['username' => 'admin'],
             [
                 'name' => 'Admin Prodi',
@@ -40,6 +54,7 @@ class UserAndProfileSeeder extends Seeder
                 'password' => $hashed,
                 'role' => User::ROLE_ADMIN,
                 'is_active' => true,
+                'must_change_password' => true,
             ]
         );
 
@@ -51,7 +66,7 @@ class UserAndProfileSeeder extends Seeder
         ];
 
         foreach ($dosenData as $d) {
-            $user = User::query()->updateOrCreate(
+            $user = User::query()->firstOrCreate(
                 ['username' => $d['nidn']],
                 [
                     'name' => $d['nama'],
@@ -59,10 +74,11 @@ class UserAndProfileSeeder extends Seeder
                     'password' => $hashed,
                     'role' => User::ROLE_DOSEN,
                     'is_active' => true,
+                    'must_change_password' => true,
                 ]
             );
 
-            Dosen::query()->updateOrCreate(
+            Dosen::query()->firstOrCreate(
                 ['nidn' => $d['nidn']],
                 [
                     'user_id' => $user->id,
@@ -84,7 +100,7 @@ class UserAndProfileSeeder extends Seeder
         ];
 
         foreach ($mahasiswaData as $m) {
-            $user = User::query()->updateOrCreate(
+            $user = User::query()->firstOrCreate(
                 ['username' => $m['nim']],
                 [
                     'name' => $m['nama'],
@@ -92,10 +108,11 @@ class UserAndProfileSeeder extends Seeder
                     'password' => $hashed,
                     'role' => User::ROLE_MAHASISWA,
                     'is_active' => true,
+                    'must_change_password' => true,
                 ]
             );
 
-            Mahasiswa::query()->updateOrCreate(
+            Mahasiswa::query()->firstOrCreate(
                 ['nim' => $m['nim']],
                 [
                     'user_id' => $user->id,
@@ -111,7 +128,7 @@ class UserAndProfileSeeder extends Seeder
         }
 
         // 4. Akun nonaktif untuk pengujian penolakan login
-        User::query()->updateOrCreate(
+        User::query()->firstOrCreate(
             ['username' => 'nonaktif01'],
             [
                 'name' => 'Akun Nonaktif Uji',
@@ -119,6 +136,7 @@ class UserAndProfileSeeder extends Seeder
                 'password' => $hashed,
                 'role' => User::ROLE_MAHASISWA,
                 'is_active' => false,
+                'must_change_password' => true,
             ]
         );
     }

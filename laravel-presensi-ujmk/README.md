@@ -4,28 +4,33 @@ Fondasi aplikasi **PRESENSI UJMK (Sistem Informasi Presensi Mahasiswa)** berbasi
 
 ## Catatan Lingkungan Eksekusi
 Kontainer preview AI Studio hanya menjalankan **Node.js 22** (tidak memiliki `php`, `composer`, maupun server `mysql`). Oleh karena itu:
-- Seluruh file sumber Laravel 11 telah dibuat lengkap di folder `laravel-presensi-ujmk/`.
-- Perintah `composer install`, `php artisan migrate --seed`, dan `php artisan test` **belum dijalankan** di kontainer ini dan perlu dijalankan di lingkungan lokal **XAMPP + PHP 8.2+ + MySQL**.
+- Seluruh file sumber Laravel 11 telah diperbaiki dan lengkap di folder `laravel-presensi-ujmk/`.
+- File `composer.lock` **sengaja tidak dibuat secara manual**. Jalankan `composer install` / `composer update` di mesin lokal Anda untuk menghasilkan `composer.lock` yang valid.
+- Perintah `composer install`, `php artisan migrate`, `php artisan db:seed`, dan `php artisan test` **belum dijalankan** di kontainer ini.
 
 ## Panduan Instalasi & Menjalankan di XAMPP (Lokal)
 
 1. **Siapkan Folder Proyek**
-   - Salin folder `laravel-presensi-ujmk` ke `C:\xampp\htdocs\presensi-ujmk` (atau lokasi proyek Anda).
-   - Pastikan modul **Apache** dan **MySQL** di XAMPP Control Panel dalam status **Running**.
+   - Salin folder `laravel-presensi-ujmk` ke `C:\xampp\htdocs\presensi-ujmk`.
+   - Pastikan modul **Apache** dan **MySQL** di XAMPP Control Panel berstatus **Running**.
 
 2. **Buat Database MySQL**
    - Buka `http://localhost/phpmyadmin`.
    - Buat database baru bernama `presensi_ujmk` dengan collation `utf8mb4_unicode_ci`.
 
-3. **Install Dependensi & Konfigurasi `.env`**
+3. **Install Dependensi (membuat `composer.lock` asli)**
    ```bash
    composer install
+   ```
+
+4. **Konfigurasi `.env`**
+   ```bash
    copy .env.example .env
    php artisan key:generate
    ```
    *(Di Linux/macOS gunakan `cp .env.example .env`)*
 
-4. **Konfigurasi Koneksi MySQL di `.env`**
+   Isi koneksi MySQL **dan** password awal seeder (wajib diisi, minimal 8 karakter kombinasi huruf & angka):
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -33,6 +38,8 @@ Kontainer preview AI Studio hanya menjalankan **Node.js 22** (tidak memiliki `ph
    DB_DATABASE=presensi_ujmk
    DB_USERNAME=root
    DB_PASSWORD=
+
+   SEED_DEFAULT_PASSWORD=IsiPasswordAwalKuat2026
    ```
 
 5. **Jalankan Migration & Seeder**
@@ -40,21 +47,18 @@ Kontainer preview AI Studio hanya menjalankan **Node.js 22** (tidak memiliki `ph
    php artisan migrate
    php artisan db:seed
    ```
-   *(Untuk reset penuh selama development: `php artisan migrate:fresh --seed`)*
+   - `UserAndProfileSeeder` memakai `firstOrCreate()` sehingga menjalankan ulang seeder **tidak menimpa** password pengguna yang sudah diubah.
+   - Seluruh akun hasil seed ditandai `must_change_password = true`, sehingga pada login pertama pengguna **wajib mengganti kata sandi** sebelum dapat mengakses dashboard.
 
-6. **Jalankan Aplikasi**
+6. **Jalankan Pengujian Otomatis & Server Lokal**
    ```bash
+   php artisan test
    php artisan serve
    ```
    Buka `http://127.0.0.1:8000` di browser.
 
-7. **Jalankan Pengujian Otomatis**
-   ```bash
-   php artisan test
-   ```
-
-## Akun Pengujian Development
-Password default seluruh akun seed development diatur dari `SEED_DEFAULT_PASSWORD` di `.env` (fallback development: `Ujmk@2026!`, disimpan dalam bentuk hash bcrypt di database). **Wajib diubah sebelum digunakan di luar komputer lokal.**
+## Daftar Akun Seed Development
+Password awal diambil dari variabel `SEED_DEFAULT_PASSWORD` di `.env` (disimpan ter-hash bcrypt, **tidak ditulis di kode sumber**).
 
 | Role | Username / Identitas | Status | Dashboard |
 |---|---|---|---|

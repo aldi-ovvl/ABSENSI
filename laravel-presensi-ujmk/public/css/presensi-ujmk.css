@@ -704,6 +704,45 @@ button, input, select, textarea { font: inherit; }
     background: linear-gradient(120deg, var(--ujmk-maroon), var(--ujmk-rose-dark));
     color: #fff;
   }
+  .ujmk-tab-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+  }
+  .ujmk-tab-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .ujmk-more-menu {
+    min-width: 225px;
+    padding: 8px;
+    margin-bottom: 12px !important;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--ujmk-border);
+    box-shadow: 0 12px 32px rgba(138, 21, 56, 0.25);
+  }
+  .ujmk-more-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ujmk-ink);
+  }
+  .ujmk-more-item:hover,
+  .ujmk-more-item:focus {
+    background: var(--ujmk-blush);
+    color: var(--ujmk-maroon);
+  }
+  .ujmk-more-item.active {
+    background: linear-gradient(100deg, var(--ujmk-maroon), var(--ujmk-rose-dark));
+    color: #fff;
+  }
   .ujmk-lg { grid-template-columns: 1fr; align-content: start; }
   .ujmk-lbrand { margin: 10px 10px 0; padding: 22px; border-radius: 24px; }
   .ujmk-lbrand h2, .ujmk-art { display: none; }

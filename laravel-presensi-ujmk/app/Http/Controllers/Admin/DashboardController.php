@@ -51,7 +51,7 @@ class DashboardController extends Controller
                 $semuaPresensi = $item->sesiPresensi->flatMap->presensi;
                 $total = $semuaPresensi->count();
                 $hadir = $semuaPresensi->where('status', 'H')->count();
-                $sesiAktif = $item->sesiPresensi->contains(fn ($s) => $s->status === 'dibuka');
+                $sesiAktif = $item->sesiPresensi->contains(fn ($s) => $s->isOpen());
 
                 return [
                     'model' => $item,

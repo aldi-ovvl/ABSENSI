@@ -30,7 +30,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Area ADMIN (termasuk monitoring program studi & EWS)
     Route::prefix('admin')
         ->name('admin.')
-        ->middleware('role:admin')
+        ->middleware(['role:admin', 'password.changed'])
         ->group(function () {
             Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
             Route::get('/modul/{modul}', [AdminDashboardController::class, 'modulePlaceholder'])->name('modul');
@@ -39,7 +39,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Area DOSEN
     Route::prefix('dosen')
         ->name('dosen.')
-        ->middleware('role:dosen')
+        ->middleware(['role:dosen', 'password.changed'])
         ->group(function () {
             Route::get('/dashboard', [DosenDashboardController::class, 'index'])->name('dashboard');
             Route::get('/modul/{modul}', [DosenDashboardController::class, 'modulePlaceholder'])->name('modul');
@@ -48,7 +48,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Area MAHASISWA
     Route::prefix('mahasiswa')
         ->name('mahasiswa.')
-        ->middleware('role:mahasiswa')
+        ->middleware(['role:mahasiswa', 'password.changed'])
         ->group(function () {
             Route::get('/dashboard', [MahasiswaDashboardController::class, 'index'])->name('dashboard');
             Route::get('/modul/{modul}', [MahasiswaDashboardController::class, 'modulePlaceholder'])->name('modul');

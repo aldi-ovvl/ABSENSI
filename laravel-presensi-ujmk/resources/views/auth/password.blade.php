@@ -23,6 +23,12 @@
 
             <h2>Formulir Kata Sandi</h2>
 
+            @if (auth()->user()->must_change_password)
+                <div class="ujmk-alert" role="alert">
+                    Anda masih menggunakan kata sandi awal. Wajib mengganti kata sandi sebelum mengakses dashboard.
+                </div>
+            @endif
+
             @if ($errors->any())
                 <div class="ujmk-alert" role="alert">{{ $errors->first() }}</div>
             @endif
@@ -66,7 +72,9 @@
 
             <div class="d-flex flex-wrap gap-2">
                 <button type="submit" class="ujmk-btn ujmk-btn-primary">Simpan Kata Sandi</button>
-                <a href="{{ route(auth()->user()->dashboardRoute()) }}" class="ujmk-btn">Kembali</a>
+                @unless (auth()->user()->must_change_password)
+                    <a href="{{ route(auth()->user()->dashboardRoute()) }}" class="ujmk-btn">Kembali</a>
+                @endunless
             </div>
         </form>
     </div>

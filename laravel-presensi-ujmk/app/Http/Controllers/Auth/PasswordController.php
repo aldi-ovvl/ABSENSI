@@ -17,11 +17,22 @@ class PasswordController extends Controller
 
     public function update(ChangePasswordRequest $request): RedirectResponse
     {
-        $request->user()->forceFill([
+        $user = $request->user();
+        $wasForced = (bool) $user->must_change_password;
+
+        $user->forceFill([
             'password' => Hash::make($request->validated('password')),
+            'must_change_password' => false,
+            'password_changed_at' => now(),
         ])->save();
 
         $request->session()->regenerate();
+
+        if ($wasForced) {
+            return redirect()
+                ->route($user->dashboardRoute())
+                ->with('status', 'Kata sandi awal berhasil diperbarui. Selamat datang di PRESENSI UJMK.');
+        }
 
         return back()->with('status', 'Kata sandi berhasil diperbarui.');
     }

@@ -46,7 +46,7 @@ class DashboardController extends Controller
             if ($kelasMkIds->isNotEmpty()) {
                 $sesiAktif = SesiPresensi::query()
                     ->with(['jadwal.kelasMataKuliah.mataKuliah', 'jadwal.kelasMataKuliah.dosen'])
-                    ->where('status', 'dibuka')
+                    ->open()
                     ->whereHas('jadwal', fn ($q) => $q->whereIn('kelas_mata_kuliah_id', $kelasMkIds))
                     ->latest('waktu_buka')
                     ->first();

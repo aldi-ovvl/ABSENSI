@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -47,7 +48,23 @@ class SesiPresensi extends Model
 
     public function isOpen(): bool
     {
-        return $this->status === 'dibuka' && now()->between($this->waktu_buka, $this->waktu_tutup);
+        if ($this->status !== 'dibuka' || ! $this->waktu_buka || ! $this->waktu_tutup) {
+            return false;
+        }
+
+        return now()->betweenIncluded($this->waktu_buka, $this->waktu_tutup);
+    }
+
+    public function scopeOpen(Builder $query): Builder
+    {
+        $now = now();
+
+        return $query
+            ->where('status', 'dibuka')
+            ->whereNotNull('waktu_buka')
+            ->whereNotNull('waktu_tutup')
+            ->where('waktu_buka', '<=', $now)
+            ->where('waktu_tutup', '>=', $now);
     }
 
     public function jadwal(): BelongsTo

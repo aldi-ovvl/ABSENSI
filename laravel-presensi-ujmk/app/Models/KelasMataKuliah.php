@@ -59,7 +59,22 @@ class KelasMataKuliah extends Model
             'peserta_kelas',
             'kelas_mata_kuliah_id',
             'mahasiswa_id'
-        )->withPivot(['status', 'tanggal_daftar'])->withTimestamps();
+        )
+            ->wherePivotIn('status', ['aktif', 'mengulang'])
+            ->withPivot(['status', 'tanggal_daftar'])
+            ->withTimestamps();
+    }
+
+    public function semuaMahasiswa(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Mahasiswa::class,
+            'peserta_kelas',
+            'kelas_mata_kuliah_id',
+            'mahasiswa_id'
+        )
+            ->withPivot(['status', 'tanggal_daftar'])
+            ->withTimestamps();
     }
 
     public function jadwal(): HasMany

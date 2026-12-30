@@ -26,6 +26,8 @@ class User extends Authenticatable
         'is_active',
         'avatar_path',
         'last_login_at',
+        'must_change_password',
+        'password_changed_at',
     ];
 
     protected $hidden = [
@@ -38,7 +40,9 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'password_changed_at' => 'datetime',
             'is_active' => 'boolean',
+            'must_change_password' => 'boolean',
             'password' => 'hashed',
         ];
     }

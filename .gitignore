@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.env
+*.key
+*.pem
+*.crt
+
+# Dependencies
+/node_modules/
+/vendor/
+laravel-presensi-ujmk/vendor/
+laravel-presensi-ujmk/node_modules/
+
+# Laravel sensitive & runtime artifacts
+laravel-presensi-ujmk/.env
+laravel-presensi-ujmk/.env.*
+!laravel-presensi-ujmk/.env.example
+laravel-presensi-ujmk/storage/*.key
+laravel-presensi-ujmk/storage/framework/cache/data/*
+!laravel-presensi-ujmk/storage/framework/cache/data/.gitignore
+laravel-presensi-ujmk/storage/framework/sessions/*
+!laravel-presensi-ujmk/storage/framework/sessions/.gitignore
+laravel-presensi-ujmk/storage/framework/views/*
+!laravel-presensi-ujmk/storage/framework/views/.gitignore
+laravel-presensi-ujmk/storage/logs/*.log
+laravel-presensi-ujmk/bootstrap/cache/*.php
+laravel-presensi-ujmk/.phpunit.result.cache
+
+# Build / OS / IDE files
+/dist/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

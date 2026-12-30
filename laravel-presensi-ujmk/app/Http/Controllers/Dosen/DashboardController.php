@@ -39,14 +39,14 @@ class DashboardController extends Controller
                         'model' => $item,
                         'persentase' => $total > 0 ? (int) round(($hadir / $total) * 100) : 0,
                         'ada_data' => $total > 0,
-                        'sesi_aktif' => $item->sesiPresensi->contains(fn ($s) => $s->status === 'dibuka'),
+                        'sesi_aktif' => $item->sesiPresensi->contains(fn ($s) => $s->isOpen()),
                     ];
                 });
 
             $sesiAktif = SesiPresensi::query()
                 ->with(['jadwal.kelasMataKuliah.mataKuliah', 'jadwal.kelasMataKuliah.kelas', 'presensi'])
                 ->where('dosen_id', $dosen->id)
-                ->where('status', 'dibuka')
+                ->open()
                 ->latest('waktu_buka')
                 ->first();
         }

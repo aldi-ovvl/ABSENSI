@@ -27,6 +27,12 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if ($user->must_change_password) {
+            return redirect()
+                ->route('password.edit')
+                ->with('warning', 'Demi keamanan, silakan ganti kata sandi awal Anda terlebih dahulu sebelum mengakses dashboard.');
+        }
+
         return redirect()->to($this->redirectService->dashboardUrlFor($user));
     }
 
