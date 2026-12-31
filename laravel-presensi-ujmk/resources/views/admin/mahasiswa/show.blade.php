@@ -44,7 +44,15 @@
             <small>Status Mahasiswa</small>
             <span class="ujmk-status-pill {{ $mahasiswa->status }}">{{ ucfirst($mahasiswa->status) }}</span>
         </div>
-        <div class="ujmk-detail-item"><small>Ringkasan Kehadiran</small><strong>{{ $totalHadir }}/{{ $totalPresensi }} hadir ({{ $persentase }}%)</strong></div>
+        <div class="ujmk-detail-item">
+            <small>Ringkasan Kehadiran</small>
+            <strong>
+                {{ $kehadiran['H'] }}/{{ $kehadiran['total_sesi_ditutup'] }} hadir ({{ $kehadiran['persentase_formatted'] }})
+                @if ($kehadiran['memenuhi_batas'] === false)
+                    <small class="text-danger ms-1">(Di bawah 75%)</small>
+                @endif
+            </strong>
+        </div>
     </div>
 </div>
 

@@ -16,7 +16,11 @@ class PresensiController extends Controller
 {
     private const MAX_ATTEMPTS_PER_USER = 5;
 
-    private const MAX_ATTEMPTS_PER_IP = 15;
+    /**
+     * Batas tambahan berbasis IP dibuat jauh lebih longgar agar satu Wi-Fi/NAT kampus
+     * tidak saling memblokir banyak akun mahasiswa yang berbeda.
+     */
+    private const MAX_ATTEMPTS_PER_IP = 120;
 
     private const DECAY_SECONDS = 600;
 
@@ -34,8 +38,14 @@ class PresensiController extends Controller
 
         $sesiAktifList = collect();
         $sudahPresensiIds = [];
+        $terdaftarSetelahMulaiIds = [];
 
         if ($kelasMkIds->isNotEmpty()) {
+            $pesertaMap = $mahasiswa->pesertaKelas()
+                ->whereIn('status', ['aktif', 'mengulang'])
+                ->get()
+                ->keyBy('kelas_mata_kuliah_id');
+
             $sesiAktifList = SesiPresensi::query()
                 ->with(['jadwal.kelasMataKuliah.mataKuliah', 'jadwal.kelasMataKuliah.dosen', 'jadwal.kelasMataKuliah.kelas'])
                 ->open()
@@ -50,6 +60,14 @@ class PresensiController extends Controller
                     ->pluck('sesi_presensi_id')
                     ->map(fn ($id) => (int) $id)
                     ->all();
+
+                foreach ($sesiAktifList as $sesi) {
+                    $kmkId = $sesi->jadwal?->kelas_mata_kuliah_id;
+                    $peserta = $kmkId ? $pesertaMap->get($kmkId) : null;
+                    if (! $peserta || ! $peserta->isEligibleForSession($sesi)) {
+                        $terdaftarSetelahMulaiIds[] = (int) $sesi->id;
+                    }
+                }
             }
         }
 
@@ -63,6 +81,7 @@ class PresensiController extends Controller
             'mahasiswa',
             'sesiAktifList',
             'sudahPresensiIds',
+            'terdaftarSetelahMulaiIds',
             'sisaPercobaan',
             'terkunciDetik'
         ));
@@ -77,20 +96,23 @@ class PresensiController extends Controller
         $userKey = $this->userLimiterKey($user->id);
         $ipKey = $this->ipLimiterKey((string) $request->ip());
 
-        if (
-            RateLimiter::tooManyAttempts($userKey, self::MAX_ATTEMPTS_PER_USER)
-            || RateLimiter::tooManyAttempts($ipKey, self::MAX_ATTEMPTS_PER_IP)
-        ) {
-            $seconds = max(
-                RateLimiter::availableIn($userKey),
-                RateLimiter::availableIn($ipKey)
-            );
-            $menit = max(1, (int) ceil($seconds / 60));
+        if (RateLimiter::tooManyAttempts($userKey, self::MAX_ATTEMPTS_PER_USER)) {
+            $menit = max(1, (int) ceil(RateLimiter::availableIn($userKey) / 60));
 
             return back()
                 ->withInput($request->only([]))
                 ->withErrors([
                     'kode_sesi' => "Terlalu banyak percobaan kode yang salah. Silakan coba kembali dalam sekitar {$menit} menit.",
+                ]);
+        }
+
+        if (RateLimiter::tooManyAttempts($ipKey, self::MAX_ATTEMPTS_PER_IP)) {
+            $menit = max(1, (int) ceil(RateLimiter::availableIn($ipKey) / 60));
+
+            return back()
+                ->withInput($request->only([]))
+                ->withErrors([
+                    'kode_sesi' => "Terlalu banyak percobaan kode dari jaringan ini. Silakan coba kembali dalam sekitar {$menit} menit.",
                 ]);
         }
 

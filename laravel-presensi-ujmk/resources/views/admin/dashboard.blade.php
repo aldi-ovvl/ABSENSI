@@ -18,8 +18,13 @@
 <div class="ujmk-banner">
     <div>
         <p>Rata-rata kehadiran seluruh kelas</p>
-        <p class="ujmk-kpi-big">{{ $rataKehadiran }}%</p>
-        <p>{{ $stats['akun'] }} akun pengguna terdaftar · {{ $stats['prodi'] }} program studi</p>
+        <p class="ujmk-kpi-big">{{ $rataKehadiranFormatted }}</p>
+        <p>
+            {{ $stats['akun'] }} akun pengguna terdaftar · {{ $stats['prodi'] }} program studi
+            @if ($rataMemenuhiBatas === false)
+                · Di bawah ambang batas 75%
+            @endif
+        </p>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('admin.jadwal.index') }}" class="ujmk-btn" style="border:0;color:#4A0B1F;">Kelola Jadwal</a>
@@ -101,7 +106,7 @@
                             Belum dijadwalkan
                         @endif
                     </strong>
-                    <span>Kehadiran</span><strong>{{ $entry['ada_data'] ? $entry['persentase'].'%' : '-' }}</strong>
+                    <span>Kehadiran</span><strong class="{{ $entry['memenuhi_batas'] === false ? 'text-danger' : '' }}">{{ $entry['ada_data'] ? $entry['persentase_formatted'] : '-' }}</strong>
                 </div>
                 <div class="ujmk-chips">
                     @foreach ($item->mahasiswa->take(5) as $mhs)
@@ -127,10 +132,10 @@
             <div>
                 <div class="d-flex justify-content-between mb-1">
                     <span>{{ $item->mataKuliah->nama }} · {{ $item->kelas->nama }}</span>
-                    <strong>{{ $entry['ada_data'] ? $entry['persentase'].'%' : '-' }}</strong>
+                    <strong class="{{ $entry['memenuhi_batas'] === false ? 'text-danger' : '' }}">{{ $entry['ada_data'] ? $entry['persentase_formatted'] : '-' }}</strong>
                 </div>
                 <div class="ujmk-track">
-                    <div style="width: {{ $entry['persentase'] }}%"></div>
+                    <div style="width: {{ $entry['persentase'] ?? 0 }}%"></div>
                 </div>
             </div>
         @endforeach

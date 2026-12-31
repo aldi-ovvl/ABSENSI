@@ -64,7 +64,10 @@
         <div class="ujmk-card">
             <h2>Sesi Aktif di Kelas Anda</h2>
             @forelse ($sesiAktifList as $sesi)
-                @php $sudah = in_array((int) $sesi->id, $sudahPresensiIds, true); @endphp
+                @php
+                    $sudah = in_array((int) $sesi->id, $sudahPresensiIds, true);
+                    $terdaftarSetelah = in_array((int) $sesi->id, $terdaftarSetelahMulaiIds, true);
+                @endphp
                 <div class="ujmk-rec">
                     <div>
                         <strong>{{ $sesi->jadwal?->kelasMataKuliah?->mataKuliah?->nama }}</strong><br>
@@ -75,6 +78,8 @@
                     </div>
                     @if ($sudah)
                         <span class="ujmk-st H">Sudah Hadir</span>
+                    @elseif ($terdaftarSetelah)
+                        <span class="ujmk-status-pill nonaktif">Terdaftar setelah sesi dimulai</span>
                     @else
                         <span class="ujmk-status-pill aktif">Menunggu Kode</span>
                     @endif

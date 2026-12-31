@@ -8,6 +8,8 @@ use App\Models\Kelas;
 use App\Models\Mahasiswa;
 use App\Models\ProgramStudi;
 use App\Models\User;
+use App\Services\AttendanceCalculationService;
+use App\Services\SesiPresensiService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -120,8 +122,13 @@ class MahasiswaController extends Controller
             ->with('status', $msg);
     }
 
-    public function show(Mahasiswa $mahasiswa): View
-    {
+    public function show(
+        Mahasiswa $mahasiswa,
+        SesiPresensiService $sesiService,
+        AttendanceCalculationService $calculator
+    ): View {
+        $sesiService->closeExpiredSessions();
+
         $mahasiswa->load([
             'programStudi',
             'kelas',
@@ -136,11 +143,20 @@ class MahasiswaController extends Controller
             ])->latest('created_at')->limit(15),
         ]);
 
+        $kehadiran = $calculator->calculateForMahasiswa($mahasiswa);
         $totalPresensi = $mahasiswa->presensi()->count();
-        $totalHadir = $mahasiswa->presensi()->where('status', 'H')->count();
-        $persentase = $totalPresensi > 0 ? (int) round(($totalHadir / $totalPresensi) * 100) : 0;
+        $totalHadir = $kehadiran['H'];
+        $persentase = $kehadiran['persentase'];
+        $persentaseFormatted = $kehadiran['persentase_formatted'];
 
-        return view('admin.mahasiswa.show', compact('mahasiswa', 'totalPresensi', 'totalHadir', 'persentase'));
+        return view('admin.mahasiswa.show', compact(
+            'mahasiswa',
+            'kehadiran',
+            'totalPresensi',
+            'totalHadir',
+            'persentase',
+            'persentaseFormatted'
+        ));
     }
 
     public function edit(Mahasiswa $mahasiswa): View

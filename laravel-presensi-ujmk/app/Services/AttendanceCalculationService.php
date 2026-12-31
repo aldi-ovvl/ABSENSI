@@ -168,6 +168,46 @@ class AttendanceCalculationService
         );
     }
 
+    /**
+     * Hitung persentase kehadiran gabungan seluruh kelas berdasarkan rumus resmi yang sama
+     * (total hadir dibagi total kewajiban sesi ditutup di seluruh kelas).
+     *
+     * @param  iterable<int, KelasMataKuliah>  $kelasMataKuliahList
+     * @return array{
+     *     H: int,
+     *     I: int,
+     *     S: int,
+     *     A: int,
+     *     total_sesi_ditutup: int,
+     *     persentase: float|null,
+     *     persentase_formatted: string,
+     *     ambang_batas: float,
+     *     memenuhi_batas: bool|null
+     * }
+     */
+    public function calculateOverall(iterable $kelasMataKuliahList): array
+    {
+        $counts = ['H' => 0, 'I' => 0, 'S' => 0, 'A' => 0];
+        $denominator = 0;
+
+        foreach ($kelasMataKuliahList as $kmk) {
+            $stat = $this->calculateForClass($kmk);
+            $counts['H'] += $stat['H'];
+            $counts['I'] += $stat['I'];
+            $counts['S'] += $stat['S'];
+            $counts['A'] += $stat['A'];
+            $denominator += $stat['total_sesi_ditutup'];
+        }
+
+        return $this->buildResult(
+            $counts['H'],
+            $counts['I'],
+            $counts['S'],
+            $counts['A'],
+            $denominator
+        );
+    }
+
     public function formatPercentage(?float $percentage): string
     {
         if ($percentage === null) {

@@ -6,13 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Presensi;
 use App\Models\SesiPresensi;
 use App\Services\AttendanceCalculationService;
+use App\Services\SesiPresensiService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request, AttendanceCalculationService $calculator): View
-    {
+    public function index(
+        Request $request,
+        SesiPresensiService $sesiService,
+        AttendanceCalculationService $calculator
+    ): View {
+        $sesiService->closeExpiredSessions();
+
         $user = $request->user();
         $mahasiswa = $user->mahasiswa()->with([
             'programStudi',

@@ -8,18 +8,19 @@ use App\Models\Kelas;
 use App\Models\KelasMataKuliah;
 use App\Models\Mahasiswa;
 use App\Models\MataKuliah;
-use App\Models\Presensi;
 use App\Models\ProgramStudi;
 use App\Models\User;
+use App\Services\AttendanceCalculationService;
+use App\Services\SesiPresensiService;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): View
-    {
-        $totalPresensi = Presensi::query()->count();
-        $totalHadir = Presensi::query()->where('status', 'H')->count();
-        $rataKehadiran = $totalPresensi > 0 ? round(($totalHadir / $totalPresensi) * 100) : 0;
+    public function index(
+        SesiPresensiService $sesiService,
+        AttendanceCalculationService $calculator
+    ): View {
+        $sesiService->closeExpiredSessions();
 
         $stats = [
             'mahasiswa' => Mahasiswa::query()->count(),
@@ -35,35 +36,41 @@ class DashboardController extends Controller
             ->orderBy('nama')
             ->get();
 
-        $penugasanList = KelasMataKuliah::query()
+        $kelasMataKuliahModels = KelasMataKuliah::query()
             ->with([
                 'kelas.programStudi',
                 'mataKuliah',
                 'dosen',
                 'jadwal',
                 'mahasiswa',
-                'sesiPresensi.presensi',
+                'sesiPresensi',
             ])
             ->where('is_active', true)
             ->orderBy('id')
-            ->get()
-            ->map(function (KelasMataKuliah $item) {
-                $semuaPresensi = $item->sesiPresensi->flatMap->presensi;
-                $total = $semuaPresensi->count();
-                $hadir = $semuaPresensi->where('status', 'H')->count();
+            ->get();
+
+        $overall = $calculator->calculateOverall($kelasMataKuliahModels);
+
+        $penugasanList = $kelasMataKuliahModels
+            ->map(function (KelasMataKuliah $item) use ($calculator) {
+                $stat = $calculator->calculateForClass($item);
                 $sesiAktif = $item->sesiPresensi->contains(fn ($s) => $s->isOpen());
 
                 return [
                     'model' => $item,
-                    'persentase' => $total > 0 ? (int) round(($hadir / $total) * 100) : 0,
-                    'ada_data' => $total > 0,
+                    'persentase' => $stat['persentase'],
+                    'persentase_formatted' => $stat['persentase_formatted'],
+                    'ada_data' => $stat['total_sesi_ditutup'] > 0,
+                    'memenuhi_batas' => $stat['memenuhi_batas'],
                     'sesi_aktif' => $sesiAktif,
                 ];
             });
 
         return view('admin.dashboard', [
             'stats' => $stats,
-            'rataKehadiran' => $rataKehadiran,
+            'rataKehadiran' => $overall['persentase'],
+            'rataKehadiranFormatted' => $overall['persentase_formatted'],
+            'rataMemenuhiBatas' => $overall['memenuhi_batas'],
             'programStudiList' => $programStudiList,
             'penugasanList' => $penugasanList,
         ]);

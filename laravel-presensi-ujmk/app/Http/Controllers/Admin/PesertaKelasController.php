@@ -108,7 +108,17 @@ class PesertaKelasController extends Controller
 
     public function update(PesertaKelasRequest $request, PesertaKelas $pesertaKelas): RedirectResponse
     {
-        $pesertaKelas->update($request->validated());
+        $data = $request->validated();
+        $oldTanggal = $pesertaKelas->tanggal_daftar?->format('Y-m-d');
+        $newTanggal = $data['tanggal_daftar'] ?? null;
+
+        if ($newTanggal !== null && $newTanggal !== $oldTanggal) {
+            $data['waktu_daftar'] = Carbon::parse($newTanggal)->startOfDay();
+        } else {
+            unset($data['waktu_daftar']);
+        }
+
+        $pesertaKelas->update($data);
 
         return redirect()
             ->route('admin.peserta-kelas.index', ['kelas_mata_kuliah_id' => $pesertaKelas->kelas_mata_kuliah_id])

@@ -385,6 +385,14 @@ class SesiPresensiService
                 ];
             }
 
+            if (! $peserta->isEligibleForSession($sesi)) {
+                return [
+                    'ok' => false,
+                    'reason' => 'enrolled_after_start',
+                    'message' => 'Anda terdaftar di kelas setelah sesi presensi dimulai. Anda tidak dapat melakukan presensi pada sesi ini.',
+                ];
+            }
+
             $existing = Presensi::query()
                 ->where('sesi_presensi_id', $sesi->id)
                 ->where('mahasiswa_id', $mahasiswa->id)
