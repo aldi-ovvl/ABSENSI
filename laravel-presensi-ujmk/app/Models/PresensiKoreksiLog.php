@@ -14,6 +14,7 @@ class PresensiKoreksiLog extends Model
         'presensi_id',
         'sesi_presensi_id',
         'mahasiswa_id',
+        'pengajuan_izin_id',
         'status_sebelum',
         'status_sesudah',
         'metode_sebelum',
@@ -54,6 +55,11 @@ class PresensiKoreksiLog extends Model
     public function mahasiswa(): BelongsTo
     {
         return $this->belongsTo(Mahasiswa::class, 'mahasiswa_id');
+    }
+
+    public function pengajuanIzin(): BelongsTo
+    {
+        return $this->belongsTo(PengajuanIzin::class, 'pengajuan_izin_id');
     }
 
     public function pengoreksi(): BelongsTo

@@ -101,7 +101,6 @@ class DashboardController extends Controller
     public function modulePlaceholder(string $modul): View
     {
         $map = [
-            'izin' => ['Pengajuan Izin', 'Formulir pengajuan izin/sakit beserta unggah bukti pendukung akan diaktifkan pada tahap berikutnya.'],
             'profil' => ['Profil Saya', 'Pengelolaan profil lengkap mahasiswa akan diaktifkan pada tahap berikutnya. Saat ini perubahan kata sandi sudah tersedia.'],
         ];
 

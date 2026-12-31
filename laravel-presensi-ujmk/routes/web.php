@@ -13,10 +13,13 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
+use App\Http\Controllers\Dosen\PengajuanIzinController as DosenPengajuanIzinController;
 use App\Http\Controllers\Dosen\SesiPresensiController as DosenSesiPresensiController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
+use App\Http\Controllers\Mahasiswa\PengajuanIzinController as MahasiswaPengajuanIzinController;
 use App\Http\Controllers\Mahasiswa\PresensiController as MahasiswaPresensiController;
 use App\Http\Controllers\Mahasiswa\RiwayatPresensiController as MahasiswaRiwayatPresensiController;
+use App\Http\Controllers\PengajuanIzinBuktiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -125,7 +128,14 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::patch('/sesi/{sesi}/tutup', [DosenSesiPresensiController::class, 'close'])->name('sesi.close');
             Route::post('/sesi/{sesi}/koreksi', [DosenSesiPresensiController::class, 'koreksi'])->name('sesi.koreksi');
 
-            // Placeholder tersisa (Tahap berikutnya: rekap, izin, profil)
+            // Tahap 4A — Persetujuan Pengajuan Izin/Sakit
+            Route::get('/izin', [DosenPengajuanIzinController::class, 'index'])->name('izin.index');
+            Route::get('/izin/{pengajuanIzin}', [DosenPengajuanIzinController::class, 'show'])->name('izin.show');
+            Route::get('/izin/{pengajuanIzin}/bukti', [PengajuanIzinBuktiController::class, 'show'])->name('izin.bukti');
+            Route::patch('/izin/{pengajuanIzin}/setujui', [DosenPengajuanIzinController::class, 'approve'])->name('izin.approve');
+            Route::patch('/izin/{pengajuanIzin}/tolak', [DosenPengajuanIzinController::class, 'reject'])->name('izin.reject');
+
+            // Placeholder tersisa (Tahap berikutnya: rekap, profil)
             Route::get('/modul/{modul}', [DosenDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 
@@ -143,7 +153,14 @@ Route::middleware(['auth', 'active'])->group(function () {
             // Tahap 3 — Riwayat Presensi & Persentase Kehadiran
             Route::get('/riwayat', [MahasiswaRiwayatPresensiController::class, 'index'])->name('riwayat.index');
 
-            // Placeholder tersisa (Tahap berikutnya: izin, profil)
+            // Tahap 4A — Pengajuan Izin/Sakit
+            Route::get('/izin', [MahasiswaPengajuanIzinController::class, 'index'])->name('izin.index');
+            Route::get('/izin/ajukan', [MahasiswaPengajuanIzinController::class, 'create'])->name('izin.create');
+            Route::post('/izin', [MahasiswaPengajuanIzinController::class, 'store'])->name('izin.store');
+            Route::get('/izin/{pengajuanIzin}', [MahasiswaPengajuanIzinController::class, 'show'])->name('izin.show');
+            Route::get('/izin/{pengajuanIzin}/bukti', [PengajuanIzinBuktiController::class, 'show'])->name('izin.bukti');
+
+            // Placeholder tersisa (Tahap berikutnya: profil)
             Route::get('/modul/{modul}', [MahasiswaDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 });

@@ -76,7 +76,6 @@ class DashboardController extends Controller
     {
         $map = [
             'rekap' => ['Rekap Presensi', 'Rekapitulasi per pertemuan dan ekspor laporan akan diaktifkan pada tahap berikutnya.'],
-            'izin' => ['Persetujuan Izin', 'Peninjauan pengajuan izin dan sakit mahasiswa akan diaktifkan pada tahap berikutnya.'],
             'profil' => ['Profil Saya', 'Pengelolaan profil lengkap dosen akan diaktifkan pada tahap berikutnya. Saat ini perubahan kata sandi sudah tersedia.'],
         ];
 
