@@ -28,7 +28,7 @@
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('admin.jadwal.index') }}" class="ujmk-btn" style="border:0;color:#4A0B1F;">Kelola Jadwal</a>
-        <a href="{{ route('admin.modul', 'laporan') }}" class="ujmk-btn" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff;">Laporan &amp; EWS</a>
+        <a href="{{ route('admin.laporan.index') }}" class="ujmk-btn" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff;">Laporan Presensi</a>
     </div>
 </div>
 

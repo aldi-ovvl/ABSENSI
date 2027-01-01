@@ -22,6 +22,7 @@
                 <button type="submit" class="ujmk-btn ujmk-btn-danger">Tutup Sesi</button>
             </form>
         @endif
+        <a href="{{ route('dosen.sesi.kehadiran', $sesi) }}" class="ujmk-btn">Daftar Kehadiran</a>
         <a href="{{ route('dosen.sesi.index') }}" class="ujmk-btn">← Kembali</a>
     </div>
 </div>

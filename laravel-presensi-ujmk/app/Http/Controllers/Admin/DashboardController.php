@@ -79,7 +79,6 @@ class DashboardController extends Controller
     public function modulePlaceholder(string $modul): View
     {
         $map = [
-            'laporan' => ['Laporan Presensi', 'Ekspor CSV, cetak laporan, dan analitik EWS akan diaktifkan pada tahap berikutnya.'],
             'ews' => ['Early Warning System', 'Monitoring mahasiswa berisiko kehadiran rendah akan diaktifkan pada tahap berikutnya.'],
         ];
 

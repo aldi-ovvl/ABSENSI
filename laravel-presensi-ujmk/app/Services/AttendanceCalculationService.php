@@ -7,6 +7,7 @@ use App\Models\Mahasiswa;
 use App\Models\PesertaKelas;
 use App\Models\Presensi;
 use App\Models\SesiPresensi;
+use Illuminate\Support\Collection;
 
 class AttendanceCalculationService
 {
@@ -28,8 +29,12 @@ class AttendanceCalculationService
      *     memenuhi_batas: bool|null
      * }
      */
-    public function calculateForMahasiswa(Mahasiswa $mahasiswa, ?int $kelasMataKuliahId = null): array
-    {
+    public function calculateForMahasiswa(
+        Mahasiswa $mahasiswa,
+        ?int $kelasMataKuliahId = null,
+        ?string $dariTanggal = null,
+        ?string $sampaiTanggal = null
+    ): array {
         $pesertaQuery = PesertaKelas::query()->where('mahasiswa_id', $mahasiswa->id);
         if ($kelasMataKuliahId !== null) {
             $pesertaQuery->where('kelas_mata_kuliah_id', $kelasMataKuliahId);
@@ -47,6 +52,8 @@ class AttendanceCalculationService
             ->with('jadwal:id,kelas_mata_kuliah_id')
             ->where('status', 'ditutup')
             ->whereHas('jadwal', fn ($q) => $q->whereIn('kelas_mata_kuliah_id', $kmkIds))
+            ->when($dariTanggal !== null && $dariTanggal !== '', fn ($q) => $q->whereDate('tanggal', '>=', $dariTanggal))
+            ->when($sampaiTanggal !== null && $sampaiTanggal !== '', fn ($q) => $q->whereDate('tanggal', '<=', $sampaiTanggal))
             ->get();
 
         if ($closedSessions->isEmpty()) {
@@ -111,8 +118,11 @@ class AttendanceCalculationService
      *     memenuhi_batas: bool|null
      * }
      */
-    public function calculateForClass(KelasMataKuliah $kmk): array
-    {
+    public function calculateForClass(
+        KelasMataKuliah $kmk,
+        ?string $dariTanggal = null,
+        ?string $sampaiTanggal = null
+    ): array {
         $pesertaList = PesertaKelas::query()
             ->where('kelas_mata_kuliah_id', $kmk->id)
             ->get();
@@ -124,6 +134,8 @@ class AttendanceCalculationService
         $closedSessions = SesiPresensi::query()
             ->where('status', 'ditutup')
             ->whereHas('jadwal', fn ($q) => $q->where('kelas_mata_kuliah_id', $kmk->id))
+            ->when($dariTanggal !== null && $dariTanggal !== '', fn ($q) => $q->whereDate('tanggal', '>=', $dariTanggal))
+            ->when($sampaiTanggal !== null && $sampaiTanggal !== '', fn ($q) => $q->whereDate('tanggal', '<=', $sampaiTanggal))
             ->get();
 
         if ($closedSessions->isEmpty()) {
@@ -206,6 +218,93 @@ class AttendanceCalculationService
             $counts['A'],
             $denominator
         );
+    }
+
+    /**
+     * Hitung statistik satu peserta kelas dari data sesi & presensi yang sudah di-preload (tanpa N+1).
+     *
+     * @param  iterable<int, SesiPresensi>  $closedSessions
+     * @param  Collection<int, Collection<int, Presensi>>  $presensiBySesi
+     * @return array{
+     *     H: int,
+     *     I: int,
+     *     S: int,
+     *     A: int,
+     *     total_sesi_ditutup: int,
+     *     persentase: float|null,
+     *     persentase_formatted: string,
+     *     ambang_batas: float,
+     *     memenuhi_batas: bool|null
+     * }
+     */
+    public function calculateFromLoadedData(
+        PesertaKelas $peserta,
+        iterable $closedSessions,
+        Collection $presensiBySesi
+    ): array {
+        $counts = ['H' => 0, 'I' => 0, 'S' => 0, 'A' => 0];
+        $totalDitutup = 0;
+
+        foreach ($closedSessions as $sesi) {
+            $sessionRecords = $presensiBySesi->get($sesi->id);
+            $record = $sessionRecords instanceof Collection ? $sessionRecords->get($peserta->mahasiswa_id) : null;
+
+            $isObliged = in_array($peserta->status, ['aktif', 'mengulang'], true)
+                ? $peserta->isEligibleForSession($sesi)
+                : $record !== null;
+
+            if (! $isObliged) {
+                continue;
+            }
+
+            $totalDitutup++;
+            if ($record && isset($counts[$record->status])) {
+                $counts[$record->status]++;
+            }
+        }
+
+        return $this->buildResult(
+            $counts['H'],
+            $counts['I'],
+            $counts['S'],
+            $counts['A'],
+            $totalDitutup
+        );
+    }
+
+    /**
+     * Gabungkan beberapa hasil perhitungan AttendanceCalculationService menjadi ringkasan berbobot resmi.
+     *
+     * @param  iterable<int, array<string, mixed>>  $results
+     * @return array{
+     *     H: int,
+     *     I: int,
+     *     S: int,
+     *     A: int,
+     *     total_sesi_ditutup: int,
+     *     persentase: float|null,
+     *     persentase_formatted: string,
+     *     ambang_batas: float,
+     *     memenuhi_batas: bool|null
+     * }
+     */
+    public function summarizeResults(iterable $results): array
+    {
+        $h = 0;
+        $i = 0;
+        $s = 0;
+        $a = 0;
+        $total = 0;
+
+        foreach ($results as $stat) {
+            $h += (int) ($stat['H'] ?? 0);
+            $i += (int) ($stat['I'] ?? 0);
+            $s += (int) ($stat['S'] ?? 0);
+            $a += (int) ($stat['A'] ?? 0);
+            $total += (int) ($stat['total_sesi_ditutup'] ?? 0);
+        }
+
+        return $this->buildResult($h, $i, $s, $a, $total);
     }
 
     public function formatPercentage(?float $percentage): string

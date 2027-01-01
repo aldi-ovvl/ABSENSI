@@ -75,7 +75,6 @@ class DashboardController extends Controller
     public function modulePlaceholder(string $modul): View
     {
         $map = [
-            'rekap' => ['Rekap Presensi', 'Rekapitulasi per pertemuan dan ekspor laporan akan diaktifkan pada tahap berikutnya.'],
             'profil' => ['Profil Saya', 'Pengelolaan profil lengkap dosen akan diaktifkan pada tahap berikutnya. Saat ini perubahan kata sandi sudah tersedia.'],
         ];
 

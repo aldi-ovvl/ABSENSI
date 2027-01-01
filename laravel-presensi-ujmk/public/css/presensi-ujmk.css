@@ -972,3 +972,132 @@ button, input, select, textarea { font: inherit; }
   }
 }
 
+/* Tahap 4B — Print Layout (A4 Siap Cetak) */
+.ujmk-print-sheet {
+  background: #fff;
+  border: 1px solid var(--ujmk-border);
+  border-radius: 22px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 6px 20px rgba(138, 21, 56, 0.07);
+}
+
+.ujmk-print-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--ujmk-maroon);
+  padding-bottom: 14px;
+}
+
+.ujmk-print-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 18px;
+  font-size: 13px;
+}
+
+.ujmk-print-meta small {
+  display: block;
+  color: var(--ujmk-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ujmk-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ujmk-print-table th,
+.ujmk-print-table td {
+  border: 1px solid #DFC3CC;
+  padding: 7px 8px;
+  vertical-align: middle;
+}
+
+.ujmk-print-table thead th {
+  background: var(--ujmk-blush);
+  color: var(--ujmk-ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11px !important;
+  }
+
+  .ujmk-side,
+  .ujmk-top,
+  .ujmk-tabs,
+  .ujmk-no-print,
+  .ujmk-pagination,
+  .ujmk-alert,
+  .ujmk-okbox,
+  .dropdown,
+  .btn,
+  .ujmk-btn {
+    display: none !important;
+  }
+
+  .ujmk-app,
+  .ujmk-col,
+  .ujmk-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .ujmk-print-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 12px !important;
+  }
+
+  .ujmk-print-header {
+    border-bottom: 2px solid #8A1538 !important;
+  }
+
+  .ujmk-print-table {
+    font-size: 10px !important;
+  }
+
+  .ujmk-print-table thead {
+    display: table-header-group;
+  }
+
+  .ujmk-print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ujmk-print-table th,
+  .ujmk-print-table td {
+    border: 1px solid #999 !important;
+    padding: 4px 6px !important;
+  }
+
+  .ujmk-print-table thead th {
+    background: #F4E8EC !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

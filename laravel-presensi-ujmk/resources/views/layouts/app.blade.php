@@ -32,13 +32,13 @@
             ['key' => 'peserta-kelas', 'label' => 'Peserta Kelas', 'short' => 'Peserta', 'route' => route('admin.peserta-kelas.index'), 'active' => request()->routeIs('admin.peserta-kelas.*'), 'icon' => 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75'],
             ['key' => 'jadwal', 'label' => 'Jadwal Kuliah', 'short' => 'Jadwal', 'route' => route('admin.jadwal.index'), 'active' => request()->routeIs('admin.jadwal.*'), 'icon' => 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z'],
             ['key' => 'akun', 'label' => 'Akun Pengguna', 'short' => 'Akun', 'route' => route('admin.akun.index'), 'active' => request()->routeIs('admin.akun.*'), 'icon' => 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4'],
-            ['key' => 'laporan', 'label' => 'Laporan & EWS', 'short' => 'Laporan', 'route' => route('admin.modul', 'laporan'), 'active' => request()->is('admin/modul/laporan') || request()->is('admin/modul/ews'), 'icon' => 'M6 3h9l4 4v14H6zM9 12h7M9 16h7'],
+            ['key' => 'laporan', 'label' => 'Laporan Presensi', 'short' => 'Laporan', 'route' => route('admin.laporan.index'), 'active' => request()->routeIs('admin.laporan.*'), 'icon' => 'M6 3h9l4 4v14H6zM9 12h7M9 16h7'],
         ],
         'dosen' => [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'short' => 'Home', 'route' => route('dosen.dashboard'), 'active' => request()->routeIs('dosen.dashboard'), 'icon' => 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
-            ['key' => 'sesi', 'label' => 'Sesi Presensi', 'short' => 'Sesi', 'route' => route('dosen.sesi.index'), 'active' => request()->routeIs('dosen.sesi.*'), 'icon' => 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 3'],
-            ['key' => 'kehadiran', 'label' => 'Daftar Kehadiran', 'short' => 'Hadir', 'route' => route('dosen.sesi.index'), 'active' => request()->routeIs('dosen.sesi.show'), 'icon' => 'M4 4h16v16H4zM8 12l3 3 5-6'],
-            ['key' => 'rekap', 'label' => 'Rekap Presensi', 'short' => 'Rekap', 'route' => route('dosen.modul', 'rekap'), 'active' => request()->is('dosen/modul/rekap'), 'icon' => 'M5 21V11M12 21V4M19 21v-7'],
+            ['key' => 'sesi', 'label' => 'Sesi Presensi', 'short' => 'Sesi', 'route' => route('dosen.sesi.index'), 'active' => request()->routeIs('dosen.sesi.index', 'dosen.sesi.create', 'dosen.sesi.show'), 'icon' => 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 3'],
+            ['key' => 'kehadiran', 'label' => 'Daftar Kehadiran', 'short' => 'Hadir', 'route' => route('dosen.kehadiran.index'), 'active' => request()->routeIs('dosen.kehadiran.*', 'dosen.sesi.kehadiran'), 'icon' => 'M4 4h16v16H4zM8 12l3 3 5-6'],
+            ['key' => 'rekap', 'label' => 'Rekap Presensi', 'short' => 'Rekap', 'route' => route('dosen.rekap.index'), 'active' => request()->routeIs('dosen.rekap.*'), 'icon' => 'M5 21V11M12 21V4M19 21v-7'],
             ['key' => 'izin', 'label' => 'Persetujuan Izin', 'short' => 'Izin', 'route' => route('dosen.izin.index'), 'active' => request()->routeIs('dosen.izin.*'), 'icon' => 'M6 3h9l4 4v14H6zM9 14l2 2 4-4'],
         ],
         default => [

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DosenController;
 use App\Http\Controllers\Admin\JadwalPerkuliahanController;
 use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\KelasMataKuliahController;
+use App\Http\Controllers\Admin\LaporanPresensiController;
 use App\Http\Controllers\Admin\MahasiswaController;
 use App\Http\Controllers\Admin\MataKuliahController;
 use App\Http\Controllers\Admin\PesertaKelasController;
@@ -12,8 +13,10 @@ use App\Http\Controllers\Admin\ProgramStudiController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\Dosen\DaftarKehadiranController;
 use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
 use App\Http\Controllers\Dosen\PengajuanIzinController as DosenPengajuanIzinController;
+use App\Http\Controllers\Dosen\RekapPresensiController;
 use App\Http\Controllers\Dosen\SesiPresensiController as DosenSesiPresensiController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
 use App\Http\Controllers\Mahasiswa\PengajuanIzinController as MahasiswaPengajuanIzinController;
@@ -108,7 +111,12 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::patch('akun/{akun}/reset-password', [UserController::class, 'resetPassword'])
                 ->name('akun.reset-password');
 
-            // Placeholder tersisa (Tahap 3)
+            // Tahap 4B — Laporan Presensi Seluruh Kelas, CSV, dan Cetak
+            Route::get('/laporan', [LaporanPresensiController::class, 'index'])->name('laporan.index');
+            Route::get('/laporan/export-csv', [LaporanPresensiController::class, 'exportCsv'])->name('laporan.csv');
+            Route::get('/laporan/cetak', [LaporanPresensiController::class, 'print'])->name('laporan.print');
+
+            // Placeholder tersisa (Tahap berikutnya: EWS)
             Route::get('/modul/{modul}', [AdminDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 
@@ -124,9 +132,16 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::get('/sesi/buka', [DosenSesiPresensiController::class, 'create'])->name('sesi.create');
             Route::post('/sesi', [DosenSesiPresensiController::class, 'store'])->name('sesi.store');
             Route::get('/sesi/{sesi}', [DosenSesiPresensiController::class, 'show'])->name('sesi.show');
+            Route::get('/sesi/{sesi}/kehadiran', [DaftarKehadiranController::class, 'show'])->name('sesi.kehadiran');
             Route::patch('/sesi/{sesi}/perpanjang', [DosenSesiPresensiController::class, 'extend'])->name('sesi.extend');
             Route::patch('/sesi/{sesi}/tutup', [DosenSesiPresensiController::class, 'close'])->name('sesi.close');
             Route::post('/sesi/{sesi}/koreksi', [DosenSesiPresensiController::class, 'koreksi'])->name('sesi.koreksi');
+
+            // Tahap 4B — Daftar Kehadiran & Rekap Presensi Per Kelas
+            Route::get('/kehadiran', [DaftarKehadiranController::class, 'index'])->name('kehadiran.index');
+            Route::get('/rekap', [RekapPresensiController::class, 'index'])->name('rekap.index');
+            Route::get('/rekap/export-csv', [RekapPresensiController::class, 'exportCsv'])->name('rekap.csv');
+            Route::get('/rekap/cetak', [RekapPresensiController::class, 'print'])->name('rekap.print');
 
             // Tahap 4A — Persetujuan Pengajuan Izin/Sakit
             Route::get('/izin', [DosenPengajuanIzinController::class, 'index'])->name('izin.index');
@@ -135,7 +150,7 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::patch('/izin/{pengajuanIzin}/setujui', [DosenPengajuanIzinController::class, 'approve'])->name('izin.approve');
             Route::patch('/izin/{pengajuanIzin}/tolak', [DosenPengajuanIzinController::class, 'reject'])->name('izin.reject');
 
-            // Placeholder tersisa (Tahap berikutnya: rekap, profil)
+            // Placeholder tersisa (Tahap berikutnya: profil)
             Route::get('/modul/{modul}', [DosenDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 
