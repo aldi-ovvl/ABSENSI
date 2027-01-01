@@ -91,6 +91,8 @@ class AttendanceCalculationService
 
             if ($record && isset($counts[$record->status])) {
                 $counts[$record->status]++;
+            } else {
+                $counts['A']++;
             }
         }
 
@@ -167,6 +169,8 @@ class AttendanceCalculationService
                 $denominator++;
                 if ($record && isset($counts[$record->status])) {
                     $counts[$record->status]++;
+                } else {
+                    $counts['A']++;
                 }
             }
         }
@@ -246,6 +250,10 @@ class AttendanceCalculationService
         $totalDitutup = 0;
 
         foreach ($closedSessions as $sesi) {
+            if ($sesi->status !== 'ditutup') {
+                continue;
+            }
+
             $sessionRecords = $presensiBySesi->get($sesi->id);
             $record = $sessionRecords instanceof Collection ? $sessionRecords->get($peserta->mahasiswa_id) : null;
 
@@ -260,6 +268,8 @@ class AttendanceCalculationService
             $totalDitutup++;
             if ($record && isset($counts[$record->status])) {
                 $counts[$record->status]++;
+            } else {
+                $counts['A']++;
             }
         }
 

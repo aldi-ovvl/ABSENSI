@@ -715,14 +715,21 @@ class Stage4BLaporanAndRekapTest extends TestCase
             $this->assertSame($expected['persentase'], $actual['persentase']);
         }
 
-        // Verifikasi angka eksplisit: mhs1=2H/1I/1S/0A/4 (50%), mhs2=3H/0I/0S/1A/4 (75%), mhsLate=1H/0I/0S/0A/2 (belum ada record Alfa di A4)
+        // Verifikasi angka eksplisit: mhs1=2H/1I/1S/0A/4 (50%), mhs2=3H/0I/0S/1A/4 (75%), mhsLate (Dina Pindahan)=1H/0I/0S/1A/2 (sesi A4 tanpa record dihitung Alfa)
         $this->assertSame(4, $rows[$fx['mhs1']->id]['total_sesi_ditutup']);
         $this->assertSame(50.0, $rows[$fx['mhs1']->id]['persentase']);
         $this->assertSame(4, $rows[$fx['mhs2']->id]['total_sesi_ditutup']);
         $this->assertSame(75.0, $rows[$fx['mhs2']->id]['persentase']);
-        // Sesi sebelum 15 Okt tidak masuk kewajiban mhsLate
+        // Sesi sebelum 15 Okt tidak masuk kewajiban mhsLate; sesi A4 tanpa catatan dihitung sebagai 1 Alfa
         $this->assertSame(2, $rows[$fx['mhsLate']->id]['total_sesi_ditutup']);
         $this->assertSame(1, $rows[$fx['mhsLate']->id]['H']);
+        $this->assertSame(0, $rows[$fx['mhsLate']->id]['I']);
+        $this->assertSame(0, $rows[$fx['mhsLate']->id]['S']);
+        $this->assertSame(1, $rows[$fx['mhsLate']->id]['A']);
+        $this->assertSame(
+            $rows[$fx['mhsLate']->id]['total_sesi_ditutup'],
+            $rows[$fx['mhsLate']->id]['H'] + $rows[$fx['mhsLate']->id]['I'] + $rows[$fx['mhsLate']->id]['S'] + $rows[$fx['mhsLate']->id]['A']
+        );
         $this->assertSame(50.0, $rows[$fx['mhsLate']->id]['persentase']);
 
         // Dosen A tidak boleh mengakses kelas_id atau mata_kuliah_id milik Dosen B
@@ -872,11 +879,22 @@ class Stage4BLaporanAndRekapTest extends TestCase
 
         $adminRaw = $adminCsvResp->streamedContent();
         $this->assertTrue(str_starts_with($adminRaw, "\xEF\xBB\xBF"));
-        $this->assertStringContainsString('Program Studi;Kelas;Mata Kuliah;', $adminRaw);
         $adminRows = $this->parseCsv($adminRaw);
-        $this->assertSame('Program Studi', $adminRows[0][0]);
-        $this->assertSame('Persentase Kehadiran (%)', $adminRows[0][11]);
-        $this->assertSame('Keterangan', $adminRows[0][12]);
+        $this->assertSame([
+            'Program Studi',
+            'Kelas',
+            'Mata Kuliah',
+            'Dosen Pengampu',
+            'NIM',
+            'Nama Mahasiswa',
+            'Hadir',
+            'Izin',
+            'Sakit',
+            'Alfa',
+            'Total Sesi Wajib',
+            'Persentase Kehadiran (%)',
+            'Keterangan',
+        ], $adminRows[0]);
         $this->assertCount(4, $adminRows); // header + 3 mahasiswa di prodi A
         $this->assertStringNotContainsString($fx['mhsB']->nim, $adminRaw);
 
@@ -888,10 +906,20 @@ class Stage4BLaporanAndRekapTest extends TestCase
         $this->assertStringContainsString("rekap-presensi-dosen-{$today}.csv", (string) $dosenCsvResp->headers->get('Content-Disposition'));
         $dosenRaw = $dosenCsvResp->streamedContent();
         $this->assertTrue(str_starts_with($dosenRaw, "\xEF\xBB\xBF"));
-        $this->assertStringContainsString('Kelas;Mata Kuliah;NIM;', $dosenRaw);
         $dosenRows = $this->parseCsv($dosenRaw);
-        $this->assertSame('Kelas', $dosenRows[0][0]);
-        $this->assertSame('Keterangan', $dosenRows[0][10]);
+        $this->assertSame([
+            'Kelas',
+            'Mata Kuliah',
+            'NIM',
+            'Nama Mahasiswa',
+            'Hadir',
+            'Izin',
+            'Sakit',
+            'Alfa',
+            'Total Sesi Wajib',
+            'Persentase Kehadiran (%)',
+            'Keterangan',
+        ], $dosenRows[0]);
         $this->assertCount(4, $dosenRows);
 
         // Dosen A ditolak 403 saat mencoba export CSV kelas/MK Dosen B
