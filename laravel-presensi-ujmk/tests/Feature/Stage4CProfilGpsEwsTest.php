@@ -693,6 +693,7 @@ class Stage4CProfilGpsEwsTest extends TestCase
 
     public function test_ews_threshold_boundary_alfa_counting_and_zero_db_writes(): void
     {
+        Carbon::setTestNow(Carbon::parse('2026-10-05 08:10:00'));
         $fx = $this->makeAcademicFixture('ew1');
 
         // Tambah 3 mahasiswa lagi di kelas A agar dapat menguji <75%, =75%, >75%, dan 0 sesi
