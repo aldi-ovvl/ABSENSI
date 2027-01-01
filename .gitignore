@@ -36,3 +36,4 @@ Thumbs.db
 .vscode/
 *.log
 laravel-presensi-ujmk/storage/framework/testing/
+laravel-presensi-ujmk/storage/app/public/
