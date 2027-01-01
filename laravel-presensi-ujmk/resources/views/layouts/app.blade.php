@@ -33,6 +33,9 @@
             ['key' => 'jadwal', 'label' => 'Jadwal Kuliah', 'short' => 'Jadwal', 'route' => route('admin.jadwal.index'), 'active' => request()->routeIs('admin.jadwal.*'), 'icon' => 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z'],
             ['key' => 'akun', 'label' => 'Akun Pengguna', 'short' => 'Akun', 'route' => route('admin.akun.index'), 'active' => request()->routeIs('admin.akun.*'), 'icon' => 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4'],
             ['key' => 'laporan', 'label' => 'Laporan Presensi', 'short' => 'Laporan', 'route' => route('admin.laporan.index'), 'active' => request()->routeIs('admin.laporan.*'), 'icon' => 'M6 3h9l4 4v14H6zM9 12h7M9 16h7'],
+            ['key' => 'ews', 'label' => 'Early Warning (EWS)', 'short' => 'EWS', 'route' => route('admin.ews.index'), 'active' => request()->routeIs('admin.ews.*'), 'icon' => 'M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01'],
+            ['key' => 'pengaturan-gps', 'label' => 'Pengaturan GPS', 'short' => 'GPS', 'route' => route('admin.pengaturan.gps.edit'), 'active' => request()->routeIs('admin.pengaturan.gps.*'), 'icon' => 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0zM12 13a3 3 0 100-6 3 3 0 000 6z'],
+            ['key' => 'profil', 'label' => 'Profil Saya', 'short' => 'Profil', 'route' => route('profile.show'), 'active' => request()->routeIs('profile.*'), 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
         ],
         'dosen' => [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'short' => 'Home', 'route' => route('dosen.dashboard'), 'active' => request()->routeIs('dosen.dashboard'), 'icon' => 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
@@ -40,13 +43,14 @@
             ['key' => 'kehadiran', 'label' => 'Daftar Kehadiran', 'short' => 'Hadir', 'route' => route('dosen.kehadiran.index'), 'active' => request()->routeIs('dosen.kehadiran.*', 'dosen.sesi.kehadiran'), 'icon' => 'M4 4h16v16H4zM8 12l3 3 5-6'],
             ['key' => 'rekap', 'label' => 'Rekap Presensi', 'short' => 'Rekap', 'route' => route('dosen.rekap.index'), 'active' => request()->routeIs('dosen.rekap.*'), 'icon' => 'M5 21V11M12 21V4M19 21v-7'],
             ['key' => 'izin', 'label' => 'Persetujuan Izin', 'short' => 'Izin', 'route' => route('dosen.izin.index'), 'active' => request()->routeIs('dosen.izin.*'), 'icon' => 'M6 3h9l4 4v14H6zM9 14l2 2 4-4'],
+            ['key' => 'profil', 'label' => 'Profil Saya', 'short' => 'Profil', 'route' => route('profile.show'), 'active' => request()->routeIs('profile.*'), 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
         ],
         default => [
             ['key' => 'dashboard', 'label' => 'Home', 'short' => 'Home', 'route' => route('mahasiswa.dashboard'), 'active' => request()->routeIs('mahasiswa.dashboard'), 'icon' => 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
             ['key' => 'riwayat', 'label' => 'Riwayat', 'short' => 'Riwayat', 'route' => route('mahasiswa.riwayat.index'), 'active' => request()->routeIs('mahasiswa.riwayat.*'), 'icon' => 'M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v5h5M12 8v4l3 2'],
             ['key' => 'izin', 'label' => 'Izin', 'short' => 'Izin', 'route' => route('mahasiswa.izin.index'), 'active' => request()->routeIs('mahasiswa.izin.*'), 'icon' => 'M6 3h9l4 4v14H6zM9 14l2 2 4-4'],
             ['key' => 'presensi', 'label' => 'Kode Presensi', 'short' => 'Kode', 'route' => route('mahasiswa.presensi.create'), 'active' => request()->routeIs('mahasiswa.presensi.*'), 'icon' => 'M3 7h18v10H3zM7 12h.01M12 12h.01M17 12h.01'],
-            ['key' => 'profil', 'label' => 'Profil Saya', 'short' => 'Profil', 'route' => route('mahasiswa.modul', 'profil'), 'active' => request()->is('mahasiswa/modul/profil'), 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
+            ['key' => 'profil', 'label' => 'Profil Saya', 'short' => 'Profil', 'route' => route('profile.show'), 'active' => request()->routeIs('profile.*'), 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
         ],
     };
 
@@ -110,6 +114,7 @@
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm border" style="border-radius:16px;border-color:#F0CDD7!important;">
                     <li><span class="dropdown-item-text small text-muted">{{ $user->username }}</span></li>
+                    <li><a class="dropdown-item" href="{{ route('profile.show') }}">Profil Saya</a></li>
                     <li><a class="dropdown-item" href="{{ route('password.edit') }}">Ubah Kata Sandi</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li>

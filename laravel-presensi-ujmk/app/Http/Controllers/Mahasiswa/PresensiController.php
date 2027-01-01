@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Mahasiswa\SubmitKodePresensiRequest;
 use App\Models\Presensi;
 use App\Models\SesiPresensi;
+use App\Services\GpsAttendanceService;
 use App\Services\SesiPresensiService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -24,9 +25,10 @@ class PresensiController extends Controller
 
     private const DECAY_SECONDS = 600;
 
-    public function create(Request $request, SesiPresensiService $service): View
+    public function create(Request $request, SesiPresensiService $service, GpsAttendanceService $gpsService): View
     {
         $service->closeExpiredSessions();
+        $gpsSettings = $gpsService->getSettings();
 
         $user = $request->user();
         $mahasiswa = $user->mahasiswa;
@@ -83,7 +85,8 @@ class PresensiController extends Controller
             'sudahPresensiIds',
             'terdaftarSetelahMulaiIds',
             'sisaPercobaan',
-            'terkunciDetik'
+            'terkunciDetik',
+            'gpsSettings'
         ));
     }
 
@@ -116,17 +119,34 @@ class PresensiController extends Controller
                 ]);
         }
 
+        $gpsPayload = [
+            'latitude' => $request->input('latitude'),
+            'longitude' => $request->input('longitude'),
+            'akurasi_meter' => $request->input('akurasi_meter'),
+        ];
+
         $result = $service->submitCode(
             $mahasiswa,
             (string) $request->validated('kode_sesi'),
             $request->ip(),
-            $request->userAgent()
+            $request->userAgent(),
+            $gpsPayload
         );
 
         if (! $result['ok']) {
-            if (in_array($result['reason'] ?? '', ['invalid_code', 'expired', 'closed', 'not_participant'], true)) {
+            $reason = $result['reason'] ?? '';
+            if (in_array($reason, ['invalid_code', 'expired', 'closed', 'not_participant'], true)) {
                 RateLimiter::hit($userKey, self::DECAY_SECONDS);
                 RateLimiter::hit($ipKey, self::DECAY_SECONDS);
+
+                return back()
+                    ->withErrors(['kode_sesi' => $result['message']]);
+            }
+
+            if (in_array($reason, ['gps_required', 'gps_invalid', 'gps_accuracy', 'outside_radius', 'gps_misconfigured'], true)) {
+                return back()
+                    ->withInput($request->only('kode_sesi'))
+                    ->withErrors(['lokasi' => $result['message']]);
             }
 
             return back()

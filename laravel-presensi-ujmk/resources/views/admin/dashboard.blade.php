@@ -52,6 +52,56 @@
 </div>
 
 <div class="ujmk-card">
+    <div class="ujmk-toolbar">
+        <div>
+            <h2 class="mb-1">Early Warning System (EWS) · Kehadiran &lt; 75%</h2>
+            <p class="ujmk-sub small mb-0">
+                @if ($ewsCount > 0)
+                    Ditemukan <strong class="text-danger">{{ $ewsCount }}</strong> kasus ({{ $ewsMahasiswaCount }} mahasiswa) di bawah ambang batas kehadiran 75%.
+                @else
+                    Belum ada mahasiswa dengan kehadiran di bawah 75% pada sesi wajib tertutup.
+                @endif
+            </p>
+        </div>
+        <div class="ujmk-actions">
+            <a href="{{ route('admin.ews.csv') }}" class="ujmk-btn">Ekspor CSV</a>
+            <a href="{{ route('admin.ews.index') }}" class="ujmk-btn ujmk-btn-primary">Lihat EWS</a>
+        </div>
+    </div>
+
+    @if ($ewsPreview->isNotEmpty())
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr class="text-muted small">
+                        <th>NIM</th>
+                        <th>Mahasiswa</th>
+                        <th>Prodi / Kelas</th>
+                        <th>Mata Kuliah</th>
+                        <th class="text-center">Wajib</th>
+                        <th class="text-center">H / I / S / A</th>
+                        <th class="text-end">Persentase</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($ewsPreview as $row)
+                        <tr>
+                            <td class="fw-semibold text-nowrap">{{ $row['nim'] }}</td>
+                            <td>{{ $row['nama'] }}</td>
+                            <td class="small">{{ $row['program_studi'] }} · {{ $row['kelas'] }}</td>
+                            <td>{{ $row['mata_kuliah'] }}</td>
+                            <td class="text-center">{{ $row['total_sesi_ditutup'] }}</td>
+                            <td class="text-center text-nowrap">{{ $row['H'] }} / {{ $row['I'] }} / {{ $row['S'] }} / <span class="text-danger fw-semibold">{{ $row['A'] }}</span></td>
+                            <td class="text-end fw-bold text-danger text-nowrap">{{ $row['persentase_formatted'] }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
+</div>
+
+<div class="ujmk-card">
     <h2>Monitoring Program Studi</h2>
     <div class="table-responsive">
         <table class="table align-middle mb-0">

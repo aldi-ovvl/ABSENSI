@@ -25,6 +25,9 @@ class SubmitKodePresensiRequest extends FormRequest
     {
         return [
             'kode_sesi' => ['required', 'string', 'alpha_num', 'min:4', 'max:12'],
+            'latitude' => ['nullable'],
+            'longitude' => ['nullable'],
+            'akurasi_meter' => ['nullable'],
         ];
     }
 

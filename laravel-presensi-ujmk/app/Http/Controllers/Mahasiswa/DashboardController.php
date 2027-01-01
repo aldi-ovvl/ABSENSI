@@ -100,17 +100,6 @@ class DashboardController extends Controller
 
     public function modulePlaceholder(string $modul): View
     {
-        $map = [
-            'profil' => ['Profil Saya', 'Pengelolaan profil lengkap mahasiswa akan diaktifkan pada tahap berikutnya. Saat ini perubahan kata sandi sudah tersedia.'],
-        ];
-
-        abort_unless(array_key_exists($modul, $map), 404);
-
-        return view('shared.coming-soon', [
-            'title' => $map[$modul][0],
-            'subtitle' => $map[$modul][1],
-            'roleLabel' => 'Mahasiswa',
-            'backRoute' => 'mahasiswa.dashboard',
-        ]);
+        abort(404);
     }
 }

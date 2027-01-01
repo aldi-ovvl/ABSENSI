@@ -289,13 +289,15 @@ class SesiPresensiService
     /**
      * Validasi kode presensi yang dimasukkan mahasiswa (server-side, constant-time compare).
      *
+     * @param  array{latitude?: mixed, longitude?: mixed, akurasi_meter?: mixed}|null  $gpsPayload
      * @return array{ok: bool, reason?: string, message: string, presensi?: Presensi, sesi?: SesiPresensi}
      */
     public function submitCode(
         Mahasiswa $mahasiswa,
         string $rawCode,
         ?string $ipAddress = null,
-        ?string $userAgent = null
+        ?string $userAgent = null,
+        ?array $gpsPayload = null
     ): array {
         $normalized = $this->normalizeCode($rawCode);
         if ($normalized === '') {
@@ -336,7 +338,7 @@ class SesiPresensiService
             ];
         }
 
-        return DB::transaction(function () use ($candidate, $mahasiswa, $ipAddress, $userAgent): array {
+        return DB::transaction(function () use ($candidate, $mahasiswa, $ipAddress, $userAgent, $gpsPayload): array {
             $sesi = SesiPresensi::query()
                 ->with(['jadwal.kelasMataKuliah.mataKuliah', 'jadwal.kelasMataKuliah.kelas'])
                 ->whereKey($candidate->id)
@@ -407,13 +409,28 @@ class SesiPresensiService
                 ];
             }
 
+            $gpsValidation = app(GpsAttendanceService::class)->validateSubmissionLocation($gpsPayload);
+            if (! $gpsValidation['ok']) {
+                return [
+                    'ok' => false,
+                    'reason' => $gpsValidation['reason'] ?? 'gps_invalid',
+                    'message' => $gpsValidation['message'] ?? 'Validasi lokasi GPS gagal.',
+                ];
+            }
+
+            $gpsData = $gpsValidation['data'];
+
             try {
                 $presensi = Presensi::query()->create([
                     'sesi_presensi_id' => $sesi->id,
                     'mahasiswa_id' => $mahasiswa->id,
                     'status' => 'H',
-                    'metode' => 'kode',
+                    'metode' => $gpsData !== null ? 'gps' : 'kode',
                     'waktu_presensi' => $now,
+                    'latitude' => $gpsData['latitude'] ?? null,
+                    'longitude' => $gpsData['longitude'] ?? null,
+                    'akurasi_meter' => $gpsData['akurasi_meter'] ?? null,
+                    'jarak_meter' => $gpsData['jarak_meter'] ?? null,
                     'ip_address' => $ipAddress ? substr($ipAddress, 0, 45) : null,
                     'user_agent' => $userAgent ? substr($userAgent, 0, 255) : null,
                 ]);

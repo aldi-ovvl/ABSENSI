@@ -312,6 +312,63 @@ class AttendanceReportService
     }
 
     /**
+     * Membangun daftar Early Warning System (EWS) untuk mahasiswa dengan persentase kehadiran
+     * di bawah ambang batas resmi (75%) berdasarkan sesi wajib berstatus ditutup.
+     *
+     * @param  array{
+     *     program_studi_id?: int|string|null,
+     *     kelas_id?: int|string|null
+     * }  $filters
+     * @return array{
+     *     rows: Collection<int, array<string, mixed>>,
+     *     summary: array<string, mixed>,
+     *     total_sesi_unik: int,
+     *     total_kasus: int,
+     *     total_mahasiswa: int,
+     *     ambang_batas: float
+     * }
+     */
+    public function buildEws(array $filters = []): array
+    {
+        $recap = $this->buildRecap([
+            'program_studi_id' => $filters['program_studi_id'] ?? null,
+            'kelas_id' => $filters['kelas_id'] ?? null,
+        ], null);
+
+        $threshold = AttendanceCalculationService::THRESHOLD_PERSEN;
+
+        $ewsRows = $recap['rows']
+            ->filter(fn (array $row): bool => $row['total_sesi_ditutup'] > 0
+                && $row['persentase'] !== null
+                && $row['persentase'] < $threshold)
+            ->sort(function (array $a, array $b): int {
+                $cmp = $a['persentase'] <=> $b['persentase'];
+                if ($cmp !== 0) {
+                    return $cmp;
+                }
+
+                foreach (['program_studi', 'kelas', 'mata_kuliah', 'nim'] as $field) {
+                    $cmp = strnatcasecmp((string) $a[$field], (string) $b[$field]);
+                    if ($cmp !== 0) {
+                        return $cmp;
+                    }
+                }
+
+                return 0;
+            })
+            ->values();
+
+        return [
+            'rows' => $ewsRows,
+            'summary' => $this->calculator->summarizeResults($ewsRows->pluck('stat')),
+            'total_sesi_unik' => $recap['total_sesi_unik'],
+            'total_kasus' => $ewsRows->count(),
+            'total_mahasiswa' => $ewsRows->pluck('mahasiswa_id')->unique()->count(),
+            'ambang_batas' => $threshold,
+        ];
+    }
+
+    /**
      * @param  Collection<int, array<string, mixed>>  $items
      */
     public function paginateCollection(Collection $items, int $perPage, Request $request): LengthAwarePaginator

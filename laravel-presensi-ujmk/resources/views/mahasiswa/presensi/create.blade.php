@@ -31,8 +31,30 @@
                 <p class="small text-muted mb-0">Sisa percobaan sebelum pembatasan sementara: <strong>{{ $sisaPercobaan }} kali</strong>.</p>
             @endif
 
-            <form method="POST" action="{{ route('mahasiswa.presensi.store') }}" class="d-flex flex-column gap-3" novalidate>
+            @if (! empty($gpsSettings['enabled']))
+                <div class="p-3 rounded-4 border small" style="background:#FBEFF2;border-color:#F0CDD7!important;">
+                    <strong>Validasi Lokasi GPS Aktif</strong><br>
+                    <span class="ujmk-sub">
+                        Saat Anda menekan tombol presensi, browser akan meminta izin lokasi satu kali (radius maks. <strong>{{ $gpsSettings['radius_meter'] }} m</strong>, akurasi maks. <strong>{{ number_format($gpsSettings['max_accuracy_meter'], 0, ',', '.') }} m</strong>). Aplikasi tidak melacak lokasi secara terus-menerus.
+                    </span>
+                </div>
+            @endif
+
+            @error('lokasi')<div class="ujmk-alert" role="alert">{{ $message }}</div>@enderror
+            <div id="gps-client-error" class="ujmk-alert d-none" role="alert"></div>
+
+            <form
+                id="form-presensi-kode"
+                method="POST"
+                action="{{ route('mahasiswa.presensi.store') }}"
+                class="d-flex flex-column gap-3"
+                data-gps-enabled="{{ ! empty($gpsSettings['enabled']) ? '1' : '0' }}"
+                novalidate
+            >
                 @csrf
+                <input type="hidden" name="latitude" id="gps-latitude" value="">
+                <input type="hidden" name="longitude" id="gps-longitude" value="">
+                <input type="hidden" name="akurasi_meter" id="gps-accuracy" value="">
                 <div>
                     <label for="kode_sesi" class="ujmk-lbl">Kode Presensi <span class="text-danger">*</span></label>
                     <input
@@ -52,11 +74,74 @@
                     >
                     @error('kode_sesi')<div class="ujmk-err">{{ $message }}</div>@enderror
                 </div>
-                <button type="submit" class="ujmk-btn ujmk-btn-primary" @disabled($terkunciDetik > 0)>Kirim Kode &amp; Catat Hadir</button>
+                <button id="btn-submit-presensi" type="submit" class="ujmk-btn ujmk-btn-primary" @disabled($terkunciDetik > 0)>Kirim Kode &amp; Catat Hadir</button>
             </form>
             <p class="small ujmk-sub mb-0">
                 Presensi dicatat atas akun login <strong>{{ $mahasiswa->nama_lengkap }} ({{ $mahasiswa->nim }})</strong> dengan status Hadir (H). Mahasiswa tidak dapat mengubah status presensinya sendiri.
             </p>
+            @if (! empty($gpsSettings['enabled']))
+                <script>
+                    (function () {
+                        const form = document.getElementById('form-presensi-kode');
+                        if (!form || form.dataset.gpsEnabled !== '1') return;
+
+                        const latInput = document.getElementById('gps-latitude');
+                        const lonInput = document.getElementById('gps-longitude');
+                        const accInput = document.getElementById('gps-accuracy');
+                        const errBox = document.getElementById('gps-client-error');
+                        const btn = document.getElementById('btn-submit-presensi');
+                        let submittingWithLocation = false;
+
+                        function showGpsError(msg) {
+                            errBox.textContent = msg;
+                            errBox.classList.remove('d-none');
+                            btn.disabled = false;
+                            btn.textContent = 'Kirim Kode & Catat Hadir';
+                        }
+
+                        form.addEventListener('submit', function (event) {
+                            if (submittingWithLocation) return;
+
+                            event.preventDefault();
+                            errBox.classList.add('d-none');
+
+                            const code = (document.getElementById('kode_sesi').value || '').trim();
+                            if (!code) {
+                                showGpsError('Kode presensi wajib diisi.');
+                                return;
+                            }
+
+                            if (!navigator.geolocation) {
+                                showGpsError('Browser Anda tidak mendukung layanan lokasi GPS. Gunakan perangkat atau browser lain yang mendukung GPS.');
+                                return;
+                            }
+
+                            btn.disabled = true;
+                            btn.textContent = 'Mengambil lokasi GPS...';
+
+                            navigator.geolocation.getCurrentPosition(
+                                function (position) {
+                                    latInput.value = String(position.coords.latitude);
+                                    lonInput.value = String(position.coords.longitude);
+                                    accInput.value = String(position.coords.accuracy);
+                                    submittingWithLocation = true;
+                                    form.submit();
+                                },
+                                function (err) {
+                                    if (err && err.code === 1) {
+                                        showGpsError('Izin lokasi GPS ditolak. Aktifkan izin lokasi di browser lalu coba kembali.');
+                                    } else if (err && err.code === 3) {
+                                        showGpsError('Permintaan lokasi GPS melewati batas waktu. Pastikan GPS perangkat aktif lalu coba kembali.');
+                                    } else {
+                                        showGpsError('Lokasi GPS tidak tersedia saat ini. Pastikan GPS perangkat aktif dan coba kembali.');
+                                    }
+                                },
+                                { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+                            );
+                        });
+                    })();
+                </script>
+            @endif
         </div>
     </div>
 

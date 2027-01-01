@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DosenController;
+use App\Http\Controllers\Admin\EwsController;
 use App\Http\Controllers\Admin\JadwalPerkuliahanController;
 use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\KelasMataKuliahController;
 use App\Http\Controllers\Admin\LaporanPresensiController;
 use App\Http\Controllers\Admin\MahasiswaController;
 use App\Http\Controllers\Admin\MataKuliahController;
+use App\Http\Controllers\Admin\PengaturanGpsController;
 use App\Http\Controllers\Admin\PesertaKelasController;
 use App\Http\Controllers\Admin\ProgramStudiController;
 use App\Http\Controllers\Admin\UserController;
@@ -23,6 +25,7 @@ use App\Http\Controllers\Mahasiswa\PengajuanIzinController as MahasiswaPengajuan
 use App\Http\Controllers\Mahasiswa\PresensiController as MahasiswaPresensiController;
 use App\Http\Controllers\Mahasiswa\RiwayatPresensiController as MahasiswaRiwayatPresensiController;
 use App\Http\Controllers\PengajuanIzinBuktiController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -44,6 +47,13 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
+
+    // Tahap 4C — Profil Pengguna (Admin, Dosen, Mahasiswa)
+    Route::middleware('password.changed')->group(function () {
+        Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+        Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+        Route::get('/profil/foto', [ProfileController::class, 'avatar'])->name('profile.avatar');
+    });
 
     // Area ADMIN (termasuk monitoring program studi & 9 modul CRUD data master Tahap 2)
     Route::prefix('admin')
@@ -116,7 +126,13 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::get('/laporan/export-csv', [LaporanPresensiController::class, 'exportCsv'])->name('laporan.csv');
             Route::get('/laporan/cetak', [LaporanPresensiController::class, 'print'])->name('laporan.print');
 
-            // Placeholder tersisa (Tahap berikutnya: EWS)
+            // Tahap 4C — Pengaturan GPS & Early Warning System (EWS)
+            Route::get('/pengaturan/gps', [PengaturanGpsController::class, 'edit'])->name('pengaturan.gps.edit');
+            Route::put('/pengaturan/gps', [PengaturanGpsController::class, 'update'])->name('pengaturan.gps.update');
+            Route::get('/ews', [EwsController::class, 'index'])->name('ews.index');
+            Route::get('/ews/export-csv', [EwsController::class, 'exportCsv'])->name('ews.csv');
+
+            // Placeholder lama tetap mengembalikan 404 agar tautan usang tidak memicu error
             Route::get('/modul/{modul}', [AdminDashboardController::class, 'modulePlaceholder'])->name('modul');
         });
 

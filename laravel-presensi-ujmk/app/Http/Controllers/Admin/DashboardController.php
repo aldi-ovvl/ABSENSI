@@ -11,6 +11,7 @@ use App\Models\MataKuliah;
 use App\Models\ProgramStudi;
 use App\Models\User;
 use App\Services\AttendanceCalculationService;
+use App\Services\AttendanceReportService;
 use App\Services\SesiPresensiService;
 use Illuminate\View\View;
 
@@ -18,7 +19,8 @@ class DashboardController extends Controller
 {
     public function index(
         SesiPresensiService $sesiService,
-        AttendanceCalculationService $calculator
+        AttendanceCalculationService $calculator,
+        AttendanceReportService $reportService
     ): View {
         $sesiService->closeExpiredSessions();
 
@@ -50,6 +52,7 @@ class DashboardController extends Controller
             ->get();
 
         $overall = $calculator->calculateOverall($kelasMataKuliahModels);
+        $ews = $reportService->buildEws();
 
         $penugasanList = $kelasMataKuliahModels
             ->map(function (KelasMataKuliah $item) use ($calculator) {
@@ -73,22 +76,14 @@ class DashboardController extends Controller
             'rataMemenuhiBatas' => $overall['memenuhi_batas'],
             'programStudiList' => $programStudiList,
             'penugasanList' => $penugasanList,
+            'ewsCount' => $ews['total_kasus'],
+            'ewsMahasiswaCount' => $ews['total_mahasiswa'],
+            'ewsPreview' => $ews['rows']->take(5),
         ]);
     }
 
     public function modulePlaceholder(string $modul): View
     {
-        $map = [
-            'ews' => ['Early Warning System', 'Monitoring mahasiswa berisiko kehadiran rendah akan diaktifkan pada tahap berikutnya.'],
-        ];
-
-        abort_unless(array_key_exists($modul, $map), 404);
-
-        return view('shared.coming-soon', [
-            'title' => $map[$modul][0],
-            'subtitle' => $map[$modul][1],
-            'roleLabel' => 'Admin',
-            'backRoute' => 'admin.dashboard',
-        ]);
+        abort(404);
     }
 }
