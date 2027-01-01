@@ -11,7 +11,7 @@
     </div>
     <div>
         <h1>Dashboard Admin</h1>
-        <p class="ujmk-sub">Ringkasan data akademik dan monitoring seluruh program studi (Tahap 2: Data Master Aktif).</p>
+        <p class="ujmk-sub">Ringkasan data akademik dan monitoring seluruh program studi.</p>
     </div>
 </div>
 

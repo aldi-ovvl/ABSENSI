@@ -11,13 +11,13 @@
     </div>
     <div>
         <h1>{{ $title }}</h1>
-        <p class="ujmk-sub">Area {{ $roleLabel }} · Tahap 1 (Fondasi Sistem)</p>
+        <p class="ujmk-sub">Area {{ $roleLabel }}</p>
     </div>
 </div>
 
 <div class="ujmk-card">
-    <span class="ujmk-badge">Tahap Berikutnya</span>
-    <h2>Modul disiapkan dalam fondasi database</h2>
+    <span class="ujmk-badge">Segera Hadir</span>
+    <h2>Modul sedang disiapkan</h2>
     <p class="ujmk-sub">{{ $subtitle }}</p>
     <div>
         <a href="{{ route($backRoute) }}" class="ujmk-btn ujmk-btn-primary">Kembali ke Dashboard</a>
